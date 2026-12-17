@@ -1,0 +1,1058 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>좌표 건축실 · 블록으로 배우는 X Y Z</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192b44;background:#eef3fa;font:15px/1.45 "Pretendard","맑은 고딕","Malgun Gothic",sans-serif;letter-spacing:-.3px;word-break:keep-all;--edge:#dae3ef;--blue:#275be2;--ink:#192b44;--dim:#516580;--soft:#edf3ff;--side:clamp(354px,28vw,420px);--x:#ce393f;--y:#00865b;--z:#395ad7}
+button,select,input,textarea{color:inherit;font:inherit;letter-spacing:inherit}
+button,select{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:700;padding:0 12px;height:38px;background:#fff;border:1px solid var(--edge);border-radius:9px;transition:background .14s,border-color .14s;white-space:nowrap}
+button:hover:not(:disabled){background:#edf4ff;color:#184dbd;border-color:#a8c0ec}button:active:not(:disabled){transform:translateY(1px)}
+button[aria-pressed=true],button.on{background:var(--soft);color:var(--blue);border-color:#a8c6ff}
+button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #7fa4ff;outline-offset:1px}
+svg{flex:none;vertical-align:middle}button.ico{width:36px;padding:0}button.flat{border-color:transparent;background:transparent}
+button.primary{color:white;background:var(--blue);border-color:var(--blue)}button.primary:hover:not(:disabled){background:#1848cd;color:white;border-color:#1848cd}
+.flex,header,nav,.bar,.toolbar,.actions,.segments,.tabs,.row,.h3{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.spacer{flex:1}.divider{width:1px;height:22px;background:var(--edge);margin:0 6px}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+header{padding:0 24px;height:68px;flex:none;background:white;border-bottom:1px solid var(--edge)}
+.logo{display:flex;gap:10px;align-items:center;margin-right:10px}h1{font-size:22px;letter-spacing:-1.2px;margin:0;white-space:nowrap}.subtitle{color:#546783;font-size:14px;font-weight:600}
+nav{flex:none;height:74px;padding:0 22px;gap:8px;background:white;border-bottom:1px solid var(--edge);overflow:auto;scrollbar-width:thin}
+nav button{font-size:16px;height:45px;border-color:transparent;padding:0 16px;gap:9px;color:#374b66}
+nav button.ins{color:#2756ca;background:#ebf1ff;border-color:#aac2ff;box-shadow:0 2px 4px #275be209}
+nav .sep{width:1px;height:27px;background:var(--edge);margin:0 8px;flex:none}.navico{width:27px;height:28px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) var(--side);min-height:0;gap:14px;padding:14px;max-width:2600px;width:100%;align-self:center}
+#scene,aside{border:1px solid #d5e0ee;border-radius:17px;overflow:hidden;background:white;box-shadow:0 3px 12px #42658b07}
+#scene{display:flex;flex-direction:column;position:relative;min-height:0}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 48% 48%,#fcfdff,#eff6ff 72%,#ebf3fc)}
+canvas{width:100%;height:100%;position:absolute;inset:0;touch-action:none;cursor:grab;display:block}canvas:active{cursor:grabbing}
+.toolbar{position:absolute;top:16px;left:16px;right:16px;pointer-events:none;justify-content:space-between;flex-wrap:wrap}
+.toolbar>*,.float{pointer-events:auto}.float{background:#fffffff5;border:1px solid #d6e2f2;box-shadow:0 3px 10px #3655820c;border-radius:11px;padding:4px;display:flex;align-items:center;gap:2px}
+.float button,.segments button{border-color:transparent;background:transparent;height:32px;font-size:14px;border-radius:7px;padding:0 12px;color:#405370}
+.float button.on,.segments button.on{color:#1e50d0;background:#e6eeff;border-color:#e6eeff}
+#layers{position:absolute;top:69px;left:16px;font-weight:700;font-size:14px;max-width:90%;gap:8px;padding:6px 10px}
+#level{width:120px;accent-color:#325edc}#laytxt{min-width:56px;text-align:center}
+#zoom{position:absolute;bottom:16px;right:16px}#zoom button{width:34px;padding:0}
+#hover{position:absolute;pointer-events:none;background:#12243f;color:white;padding:7px 11px;border-radius:7px;font-size:14px;white-space:nowrap;z-index:5}
+#tip{position:absolute;bottom:23px;left:20px;color:#526581;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;pointer-events:none}
+#slice{margin-left:3px}#info{padding:15px 21px 17px;border-top:1px solid var(--edge);background:white;flex:none}
+#formula{font-size:21px;font-weight:800;letter-spacing:-.5px;display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-variant-numeric:tabular-nums}
+#formula small{font-size:13px;font-weight:700;margin-right:5px;color:#596b83}#formula i{font-style:normal;color:#71819a;margin:0 2px;font-weight:500}#formula b{color:#2455d9;font-size:23px}#formula .type{font-size:14px;font-weight:800;background:#eaf1ff;color:#224fc4;border-radius:7px;padding:5px 11px;margin-right:5px}
+#hint{color:#445a78;font-size:15px;margin-top:6px;line-height:1.55}
+#net{font-size:14px;color:#415771;font-weight:700;white-space:nowrap}
+#net b{color:#172b4a;font-weight:800}#x{color:var(--x)}#y{color:var(--y)}#z{color:var(--z)}
+aside{display:flex;flex-direction:column}aside .tabs{flex:none;padding:0 18px;border-bottom:1px solid var(--edge);gap:20px}
+.tabs button{border:none;padding:0 3px;height:54px;font-size:16px;border-radius:0;border-bottom:3px solid transparent;color:var(--dim);padding-top:3px}
+.tabs button.on{border-bottom-color:var(--blue);color:var(--blue);background:transparent}.live{font-weight:700;font-size:12px;color:#00734f;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.live:before{content:"";width:7px;height:7px;border-radius:100%;background:#0ab77e;box-shadow:0 0 0 3px #e1f9f0}
+#edit,#coding{min-height:0;overflow:auto;scrollbar-width:thin;flex:1}
+#edit{padding:17px 18px 20px}.h3{margin:0 0 11px;font-weight:800;font-size:16px}
+select{outline:0;border:1px solid #cfdced;border-radius:8px;padding:7px 22px 7px 9px;background:white;font-weight:600;font-size:14px}
+#posMode{max-width:140px}#anchorBar{background:#f1f6fc;padding:9px;border-radius:9px;margin-bottom:8px;color:#344e6c;font-size:13px}#anchorBar .flex{gap:5px}#anchorBar input{width:0;flex:1;text-align:center;border:1px solid #c1cde0;border-radius:5px;padding:5px;font-weight:700}#anchorBar p{margin:5px 0 0;line-height:1.35}
+#coords{display:grid;grid-template-columns:52px repeat(3,minmax(0,1fr));align-items:center;gap:8px}
+.axis{font-size:13px;font-weight:700;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px}.axis b{font-size:17px}
+.ab{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:700}.ab b{border-radius:6px;color:white;background:#224cae;display:inline-grid;place-items:center;font-size:13px;width:20px;height:20px}.ab.b b{background:#c64c13}
+.num{display:flex;align-items:stretch;background:#f7f9fe;border:1px solid #cdd9eb;border-radius:8px;height:43px;overflow:hidden}
+.num:focus-within{border-color:#527fe8;background:#fff;box-shadow:0 0 0 2px #e5edff}
+.num input{font-family:Consolas,"맑은 고딕",monospace;font-size:19px;font-weight:700;letter-spacing:-1px;line-height:1;width:0;text-align:center;flex:1;min-width:0;outline:0;border:0;background:transparent;padding:0 1px}
+.num span{display:flex;flex-direction:column;border-left:1px solid #dee6f1}
+.num button{width:20px;height:50%;font-size:14px;padding:0;border-radius:0;border:none;background:transparent;color:#546982;line-height:1}
+.num button:first-child{border-bottom:1px solid #dee6f1}.num button:hover{color:#184dbd;background:#dceaff}
+.sub{color:var(--dim);font-size:13px;font-weight:600}
+#pal{margin:10px 0 15px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#pal button{padding:0;height:43px;border-radius:9px;background:#f7f9fc}
+#pal button.on{border-color:#3e6fe8;background:#eaf2ff;box-shadow:inset 0 0 0 1px #3e6fe8}
+#pal button:hover{background:#e8eef9}#pal svg{width:32px;height:32px}
+#matBox{margin-top:17px}.h3 .sub{color:#31548d;font-size:14px}
+#fill{display:flex;align-items:center;gap:12px;margin:4px 0 14px}#fill select{flex:1;min-width:0}#fill strong{font-size:15px}
+.actions{display:flex;gap:8px}.actions button{flex:1;height:42px;padding:0 9px}
+hr{border:0;border-top:1px solid #dde5f0;margin:17px 0 12px}
+#commands{display:grid;gap:6px;margin-bottom:10px}.op{display:flex;align-items:center;gap:5px;border-radius:9px;background:#f6f8fc;border:1px solid #e0e8f3;padding:2px 4px 2px 1px}.op.cur{border-color:#8caef9;background:#edf3ff}.op.future{opacity:.63}
+.op button{padding:0 5px;background:transparent;border-color:transparent;gap:6px;height:40px}.op .opsel{flex:1;min-width:0;justify-content:flex-start;font-size:14px;text-align:left;line-height:1.3}
+.opsel>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.opsel small{display:block;color:#526a8e;font-size:12px;letter-spacing:-.2px;font-weight:500}.op .opnum{color:#557095;font-size:12px;font-weight:700;padding-left:2px}
+.op .ico{width:24px}.op svg{flex:none}.op .del:hover{color:#ca393e;background:#fff0ed;border-color:#ffdddd}
+#steps{display:flex;justify-content:space-between;align-items:center;gap:2px;margin-bottom:10px}
+#steps button{height:32px;font-size:13px;padding:0 7px;gap:3px}#steps strong{font-size:15px}
+#cycling{display:flex;align-items:center;gap:4px}#cycling b{color:#214ec2;font-size:14px;min-width:44px;text-align:center}
+#coding{display:flex;flex-direction:column;padding:16px;gap:10px}#coding p{margin:0;color:#435a7a;font-size:14px}
+textarea{width:100%;min-height:220px;flex:1;resize:vertical;border-radius:12px;border:2px solid #182c4a;padding:14px 12px;background:#14263f;color:#d4edff;font:15px/1.6 Consolas,monospace;tab-size:4}
+#error,#codeMsg{font-size:13px;color:#ad321c;line-height:1.5;font-weight:700;margin-top:6px}#codeMsg:empty,#error:empty{display:none}
+#toast{position:fixed;z-index:9;bottom:31px;left:50%;transform:translateX(-50%);background:#192c48;color:white;border-radius:12px;padding:12px 20px;font-weight:600;box-shadow:0 4px 18px #22355420;pointer-events:none;max-width:90vw}
+dialog{border:0;border-radius:17px;padding:24px;box-shadow:0 20px 80px #192a4855;color:var(--ink);width:min(600px,93vw);max-height:87vh}dialog::backdrop{background:#11233f69}dialog h2{font-size:21px;margin:0}dialog h3{font-size:16px;margin:16px 0 4px;color:#1f50c2}dialog p{margin:0;line-height:1.65;color:#405570}dialog a{color:#2353be}
+kbd{background:#eff3f9;border:1px solid #d9e2f0;border-radius:4px;padding:2px 4px}#project .actions{margin:18px 0 7px}
+#playStrip{display:flex;align-items:center;position:absolute;bottom:12px;left:12px;max-width:calc(100% - 150px);gap:6px;font-size:14px}
+#playStrip strong{padding:0 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#playStrip button{padding:0 8px}
+[hidden]{display:none!important}
+@media(min-width:1650px) and (min-height:890px){#edit{padding:23px}.num{height:48px}#coords{gap:12px}.num input{font-size:22px}#pal button{height:53px}#pal svg{height:38px;width:38px}.h3{font-size:18px}#info{padding:23px}#formula{font-size:24px}#hint{font-size:17px}#matBox{margin-top:25px}.op .opsel{height:48px;font-size:16px}.opsel small{font-size:14px}#fill{margin-bottom:21px}.actions button{height:46px}}
+@media(max-height:820px) and (min-width:801px){header{height:55px}nav{height:59px}nav button{height:40px}main{padding:10px;gap:10px}#edit{padding:12px 15px}.tabs button{height:44px}.h3{margin-bottom:6px}#coords{row-gap:5px}.num{height:37px}#matBox{margin-top:12px}#pal{margin:5px 0 10px;gap:5px}#pal button{height:36px}#pal svg{width:28px;height:28px}#fill{margin-bottom:9px}.actions button{height:37px}hr{margin:12px 0 8px}#info{padding:10px 16px}#steps{margin-bottom:6px}.toolbar{top:10px;left:10px;right:10px}#layers{top:58px}}
+@media(max-width:1180px){nav{padding:0 12px;gap:3px}nav button{padding:0 11px;font-size:15px}.subtitle{display:none}header{padding:0 15px}.float button{font-size:13px;padding:0 9px}#tip{font-size:12px}#formula{font-size:18px;gap:4px}#formula b{font-size:20px}#net{font-size:13px}}
+@media(max-width:1000px){nav button{padding:0 9px;font-size:14px;gap:5px}.toolbar{gap:4px;top:9px;left:9px;right:9px}.toolbar .float button{padding:0 7px}.moreLabel,.tinyHide{display:none}#tip{left:10px}.h3{font-size:15px}.toolbar .float{gap:0;padding:3px}#tip{max-width:calc(100% - 165px)}#net{display:none}.navico{width:23px}#info{padding:11px}.toolbar .float svg{width:16px}.divider{margin:0 1px}}
+@media(max-width:800px){#app{height:auto;min-height:100dvh;overflow:visible}main{display:flex;flex-direction:column;padding:8px;gap:8px}#scene{min-height:460px;height:64dvh}aside{min-height:535px}#edit,#coding{overflow:visible}header{height:58px;padding:0 9px;gap:4px}header h1{font-size:18px}.logo{gap:6px;margin:0}.logo>svg{width:31px}.subtitle,.tinyHide,.hideSm{display:none}header button{padding:0 7px;height:35px;font-size:13px;gap:4px}header button.ico{width:30px}nav{height:auto;flex-wrap:wrap;padding:6px 8px;gap:4px}nav button{height:36px;flex-grow:1;padding:0 8px}#coding{min-height:565px}#tip{font-size:11px}#formula{font-size:16px}#hint{font-size:14px}#layers{top:58px}#pal button{height:47px}}
+@media(max-width:530px){#scene{min-height:411px;height:57dvh}header .divider,nav .sep,#tip,.navico+.space{display:none}nav button{padding:0 7px;gap:3px}#formula{font-size:16px;gap:4px}#formula small{font-size:11px;margin-right:2px}#formula b{font-size:17px}.toolbar .float button{padding:0 6px}#playStrip{bottom:55px;left:7px;max-width:94%;gap:0}#zoom{right:7px;bottom:7px}.toolbar .float svg{display:none}#edit{padding:13px}.logo+span{display:none}.toolbar .float button.ico svg{display:block}#layers{top:53px}#hint{font-size:13px}}
+#pickHint{position:absolute;top:62px;left:50%;transform:translateX(-50%);font-size:14px;background:#17355f;padding:7px 12px;color:white;max-width:94%;z-index:4}
+button.ab{background:transparent;border-color:transparent;gap:4px;padding:0;height:35px}
+button.ab.on{box-shadow:0 0 0 2px #91b6ff}
+#near{color:#1752c5;font-size:13px}
+#toast{bottom:auto;top:15px}
+#pinNote{color:#4c6585;font-size:13px;margin-top:9px}
+@media(max-width:460px){#full{display:none}header h1{font-size:16px}.logo>svg{width:26px}header button.ico{width:23px}header button{padding:0 5px}header{gap:2px;padding:0 6px}.logo{gap:3px}}
+@media(max-width:370px){header .logo>svg,#files+.ico{display:none}}
+
+/* Original voxel scenery and pixel-edged controls */
+body{--blue:#19653a;--ink:#263632;--edge:#b3bcae;--soft:#e0f2cb;--dim:#475d52;color:var(--ink);background:#c5d0c2}
+#app{background:linear-gradient(140deg,#d9e2d4,#b6c6b7)}
+header{color:#fafdff;border-bottom:3px solid #111e1d;background:linear-gradient(90deg,#203533,#233c3b);box-shadow:inset 0 -3px #435753}
+header .subtitle{color:#c2d7cd}header h1{font-weight:900;letter-spacing:-1px;text-shadow:0 2px #12201a}
+header .divider{background:#61736a}
+button,select,.num,.op,#anchorBar,#formula .type,.ab b,.actions button,#pal button,.float,.float button,textarea,dialog,#toast,#hover,#pickHint{border-radius:3px}
+button,select{color:#293932;background:#fbfaf2;border:1px solid #9ba79a;box-shadow:inset 0 2px #fff, inset 0 -3px #d2d6c9}
+button:hover:not(:disabled){background:#e7f5cc;border-color:#337a30;color:#1b5b26}
+header button{background:#38504c;color:#fff;border-color:#142525;box-shadow:inset 0 2px #58716a,inset 0 -3px #1a2e2b}
+header button:disabled{opacity:.63}
+nav{background:#f6f5ec;box-shadow:inset 0 -3px #cbcec1;border-bottom:1px solid #839384}
+nav button,.tabs button,.float button,button.ab,button.flat,.op button,.num button{background:transparent;box-shadow:none}
+nav button{color:#314a43}nav button.ins,.primary,button.primary{border:1px solid #235023;background:#3d892f;color:white;text-shadow:0 1px #22531d;box-shadow:inset 0 3px #78bf50,inset 0 -4px #28651e}
+nav button.ins svg{filter:drop-shadow(0 1px 0 #fff6)}
+button.primary:hover:not(:disabled){background:#347525;border-color:#20461c}
+#scene,aside{border-radius:6px;border:2px solid #566d5c;box-shadow:0 3px 0 #81927f; background:#fffef9}
+#stage{background:#a9dbf9}
+.float{border:2px solid #405954;background:#fffef6f7;box-shadow:0 3px 0 #34595044}
+.float button.on,.tabs button.on,.op.cur,#pal button.on{color:#205621;background:#dfefc7;border-color:#74a459}
+#pal button.on{box-shadow:inset 0 0 0 1px #3c8628}
+.tabs button.on{border-bottom-color:#43842b;background:transparent}
+#pal button{background:#f0f1e8;border-color:#c6ccbe}
+.num{background:white;border-color:#abb8aa;box-shadow:inset 0 2px #e2e7df}
+#coords .ab b{background:#1f558c}#coords .b b{background:#b14b16}
+.op{background:#f1f3eb;border-color:#cdd3c6}
+.opsel small,.h3 .sub,.op .opnum,#hint,#net{color:#425951}
+#info{background:#fffef7;border-color:#90a38d}
+#formula .type{color:#245621;background:#dfefc7}#formula b,#net b{color:#215f28}
+#tip{color:#17382b;background:#f4fff1e8;border:1px solid #658d7480;border-radius:3px;padding:4px 8px;bottom:16px}
+#playStrip{min-width:0}#playStrip button{padding:0 7px}
+#near{color:#205c2e}#near.on{background:#c7e6ad}
+#originToggle{padding:0 9px}
+#layers{top:70px}#level{accent-color:#387e2d}
+#pal button.on{background:#dbf3bb}
+#pinNote{color:#4c6554}
+#hover{background:#132a24eb;border:1px solid #d5e0b5}
+#edit{scrollbar-color:#98af91 #f6f6ea}
+#zoom button{padding:0}
+@media(max-width:1150px){#view button,.toolbar .float button{padding:0 7px}#tip{max-width:calc(100% - 164px)}#near{font-size:12px}}
+@media(max-width:1050px){.toolbar .float svg{display:none}.toolbar .float button{padding:0 5px}#view button{padding:0 6px}.toolbar{gap:3px}}
+@media(max-width:530px){#view button,.toolbar .float button{font-size:12px;padding:0 5px}#view:has(#near:not([hidden])) [data-view="3"]{display:none}#layers{top:54px}#originToggle{padding:0 4px}#playStrip{bottom:7px;max-width:calc(100% - 133px)}#playStrip button{padding:0 4px}}
+
+#compare{margin-left:10px;height:33px;font-size:14px}#comparison{width:min(865px,94vw)}#compareViews{display:flex;gap:12px;margin:20px 0 16px}#compareViews svg{width:100%;height:auto;display:block}#compareViews section{flex:1;text-align:center;background:#f6f8ed;padding:15px 3px 3px;border:1px solid #c0cbbf;font-weight:bold}#compareViews section+section{background:#eff8e8}
+@media(max-width:800px){#compare svg{display:none}#compare{margin:0;padding:0 6px}#comparison{padding:15px}#compareViews{gap:3px}}
+@media(max-width:490px){#compare{font-size:12px;padding:0 4px}header button svg{width:14px}#compareViews section{font-size:12px}header #files,header #help{width:26px}#compareViews{flex-direction:column}#compareViews section svg{max-height:210px}}
+@media(max-width:414px){header #help{display:none}}
+@media(max-width:385px){header #files{display:none}header .logo>svg{width:22px}}
+@media(max-width:500px){header{height:auto;min-height:52px;padding:7px 5px;flex-wrap:wrap}header #help,header #files{display:inline-flex}header .logo{margin-right:auto}header .spacer{display:none}header .logo>svg{display:none}header #undo,header #redo{padding:0 3px;font-size:12px}header #compare{font-size:12px}header h1{font-size:15px}}
+@media(max-width:560px){#playStrip #first{display:none}#playStrip strong{font-size:12px}#playStrip #prev,#playStrip #next{padding:0 3px}}
+</style>
+<body>
+<div id="app">
+<header>
+<div class="logo"><svg width="41" height="43" viewBox="0 0 40 44" aria-hidden="true"><path fill="#603c29" d="M2 12 20 2l18 10v20L20 42 2 32z"/><path fill="#a06640" d="m2 12 18 10v20L2 32z"/><path fill="#689d36" d="M2 12v8l6 3v3l5 3v-3l7 4 7-4v3l6-3v-4l5-3v-7L20 2z"/><path fill="#a8d963" d="M2 12 20 2l18 10-18 10z"/><path fill="#8bb546" d="m10 9 6-3 5 3-6 3zm8 6 5-3 5 3-5 3z"/><path fill="#cf8952" d="m3 26 4 2v4l-4-2zm11 6 4 2v4l-4-2z"/></svg><h1>좌표 건축실</h1></div><span class="subtitle">Minecraft Education</span><button id="compare" title="수학과 마인크래프트의 좌표축 비교" data-i="box">축 비교</button><div class="spacer"></div>
+<button id="undo" title="취소하기 (Ctrl+Z)" data-i="undo">취소하기</button><button id="redo" title="되살리기 (Ctrl+Y)" data-i="redo">되살리기</button><span class="divider"></span>
+<button id="files" aria-label="저장 및 열기" data-i="folder" title="저장 및 불러오기"><span class="moreLabel">저장 · 열기</span></button><button class="ico" id="help" title="수업 도움말" aria-label="수업 도움말" data-i="help"></button><button class="ico" id="full" title="전체 화면" aria-label="전체 화면" data-i="full"></button>
+</header>
+<nav aria-label="수업 예제" id="examples"></nav>
+<main>
+<div id="scene">
+<div id="stage"><canvas id="world" aria-label="블록 좌표 그래프. 드래그로 회전하고 블록을 눌러 좌표 확인"></canvas>
+<div class="toolbar"><div id="view" class="float"><button data-view="0" class="on" data-i="box">입체</button><button data-view="1">위</button><button data-view="2">앞</button><button data-view="3">옆</button><button id="near" hidden title="도로의 앞 25칸만 확대합니다">앞 25칸</button></div>
+<div class="float"><button id="grid" class="on" data-i="grid" aria-pressed="true">눈금</button><button id="originToggle" title="원점을 화면 중심에 두고 양쪽 범위 맞추기" aria-pressed="false">원점 중심</button><button id="tags" class="on" data-i="pin" aria-pressed="true">좌표</button><button id="slice" data-i="layers" aria-pressed="false">단면</button></div></div>
+<div id="layers" hidden class="float"><label for="level">높이 Y</label><input type="range" id="level"><span id="laytxt"></span><button id="uncut" title="단면 닫기" data-i="close" class="ico"></button></div>
+<div id="pickHint" class="float" hidden></div><div id="hover" hidden></div>
+<div id="tip" data-i="mouse">드래그로 회전 · 휠로 확대<span class="tinyHide"> · 블록을 눌러 좌표 확인</span></div>
+<div id="playStrip" class="float" hidden><button id="first" title="첫 명령만 표시">처음</button><button id="prev" title="이전 단계" data-i="left"></button><strong id="curstep"></strong><button id="next" title="다음 단계" data-i="right"></button><button id="allSteps">전체</button></div>
+<div id="zoom" class="float"><button id="minus" data-i="minus" aria-label="축소" title="축소"></button><button id="plus" data-i="plus" aria-label="확대" title="확대"></button><span class="divider"></span><button id="fit" data-i="fit" title="화면에 맞추기" aria-label="화면에 맞추기"></button></div>
+</div>
+<div id="info"><div class="row between"><div id="formula"></div><div id="net"></div></div><div id="hint"></div></div>
+</div>
+<aside>
+<div class="tabs"><button id="tabBlocks" class="on" data-i="blocks">블록 코딩</button><button id="tabCode" data-i="code">Python</button><div class="spacer"></div><span class="live">실시간</span></div>
+<div id="edit">
+<div class="h3 between"><span id="title">블록 채우기</span><select id="posMode" aria-label="좌표 방식"><option value="world">월드 좌표</option><option value="pos">상대 좌표 ~</option></select></div>
+<div id="anchorBar" hidden><div class="flex">플레이어 위치 <input id="px" aria-label="플레이어 X"><input id="py" aria-label="플레이어 Y"><input id="pz" aria-label="플레이어 Z"></div><p id="converted"></p></div>
+<div id="coords"><span></span><div class="axis" id="x"><b>X</b> 가로</div><div class="axis" id="y"><b>Y</b> 높이</div><div class="axis" id="z"><b>Z</b> 세로</div></div>
+<div id="pinNote">A 또는 B를 누른 뒤 눈금에서 위치를 찍어 보세요.</div><div id="error" role="alert"></div>
+<div id="matBox" class="h3 between">블록 종류 <span id="matName" class="sub"></span></div>
+<div id="pal"></div>
+<div id="fill"><strong>채우기 방식</strong><select id="mode" aria-label="채우기 방식"><option value="REPLACE">교체하기 · 전체 채우기</option><option value="OUTLINE">외곽선 · 내부 유지</option><option value="HOLLOW">속 비우기 · 내부 제거</option><option value="FRAME">모서리만 · 뼈대</option></select></div>
+<div class="actions"><button id="replay" data-i="play" class="primary">다시 재생</button><button id="add" data-i="plus">명령 추가</button></div><hr>
+<div id="steps"><strong>명령 순서 <span class="sub" id="total"></span></strong><div class="flex"><button id="step" data-i="step">한 단계씩</button><button id="clear" class="flat" data-i="trash">비우기</button></div></div><div id="commands"></div>
+<div class="sub" id="listHint">명령을 선택하면 좌표를 고칠 수 있어요.</div>
+</div>
+<div id="coding" hidden>
+<div class="row between"><strong>MakeCode Python</strong><button id="copy" data-i="copy">복사</button></div>
+<p>숫자를 고치면 그림이 바뀝니다. 한 줄씩 명령을 추가해 보세요.</p>
+<textarea id="source" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="MakeCode Python 편집기"></textarea><div id="codeMsg" role="alert"></div>
+<div class="actions"><button id="apply" class="primary" data-i="play">코드 재생</button><button id="restore" data-i="undo">다시 불러오기</button></div>
+<p id="codeHelp"></p><button id="exportPy" data-i="down">Python 파일 저장</button></div>
+</aside></main></div>
+<dialog id="comparison"><div class="flex between"><h2>같은 원점, 다른 높이축</h2><button class="ico" data-close data-i="close" aria-label="닫기"></button></div>
+<div id="compareViews"></div><p>왼쪽 수학 그림에서는 높이가 <b>Z</b>입니다. 마인크래프트에서 위로 한 칸 쌓으려면 두 번째 수인 <b>Y</b>를 1 늘립니다. 두 그림 모두 세 축이 만나는 원점은 <b>(0, 0, 0)</b>입니다.</p>
+<h3>한 칸 위로 올라가면</h3><p>수학 그림에서는 (0, 0, 1), 마인크래프트에서는 (0, 1, 0)입니다.</p><div class="actions" style="margin-top:18px"><button id="originDemo" class="primary">원점에서 시작</button><button data-close>그림으로 돌아가기</button></div></dialog>
+<dialog id="guide"><div class="flex between"><h2>좌표 건축실 사용법</h2><button class="ico" data-close data-i="close" aria-label="닫기"></button></div>
+<h3>1. 한 번에 한 축씩 바꿔 보세요</h3><p>‘점’에서 시작하세요. 끝의 X를 10으로 바꾸면 선, 이어서 Z를 10으로 바꾸면 평면, Y를 5로 바꾸면 입체가 됩니다. 각 예제 버튼은 현재 그림을 바꾸며 취소하기로 돌아갈 수 있습니다.</p>
+<h3>2. 축의 방향과 블록 수를 비교하세요</h3><p>+X는 동쪽, +Y는 위, +Z는 남쪽입니다. 위에서 보면 북쪽이 위입니다. 월드 좌표는 고정된 위치이고, 상대 좌표는 플레이어의 발 위치에서 더한 값입니다. 한 블록은 주소 (x, y, z)에서 양의 방향으로 한 칸씩 차지합니다. 원점 블록의 맞은편 꼭짓점은 (1, 1, 1)입니다. 시작과 끝 입력칸은 놓을 블록의 주소이므로, A와 B가 모두 (0, 0, 0)이면 1개이고 B를 (1, 1, 1)로 바꾸면 8개입니다. 두 끝을 모두 세므로 0부터 10까지는 11칸입니다. 잔디 바닥의 눈금은 블록 한 칸마다 표시되며, 넓은 범위에서는 간격이 늘어납니다. 멀리 떨어진 월드에서는 기준점이 바뀔 수 있어요. 원점 중심을 누르면 실제 (0, 0, 0)이 보입니다.</p>
+<h3>3. 집 안을 들여다보세요</h3><p>‘단면’을 누르면 정한 높이까지 보입니다. 외곽선은 여섯 면을 만들고 기존 내부를 그대로 둡니다. 속 비우기는 내부까지 공기로 바꿉니다. 모서리만은 선분을 조합한 뼈대입니다. 납작한 범위의 외곽선은 한 층 전체입니다.</p>
+<h3>4. 명령을 쌓아 보세요</h3><p>‘명령 추가’는 현재 명령을 복사해 끝에 붙입니다. 나중 명령이 앞선 블록을 덮을 수 있습니다. 도로와 집은 ‘한 단계씩’으로 설명하세요. 수식은 선택한 명령, 전체 수는 현재까지 쌓은 블록입니다.</p>
+<h3>5. 화면을 조작하고 저장하세요</h3><p>드래그로 회전하고 휠이나 두 손가락으로 확대합니다. Shift와 드래그로 화면을 이동합니다. 블록을 누르면 좌표가 고정됩니다. 빈 곳을 누르면 사라집니다. <kbd>Ctrl + Z</kbd> 취소, <kbd>Ctrl + Y</kbd> 되살리기. 저장 메뉴에서 작업 파일과 그림을 받을 수 있습니다.</p>
+<h3>6. 게임에서 사용하려면</h3><p>게임과 별개로 동작하는 모형입니다. Python 탭에서 전체 코드를 복사해 Minecraft Education의 새 평지 월드에서 C → MakeCode → Python에 붙여넣고 실행하세요. 채팅에 <b>go</b>를 입력합니다. 월드 좌표는 실제 지면 높이와 주변 건물을 먼저 확인하세요. 이곳의 취소하기는 게임에 영향을 주지 않습니다.</p>
+<h3>지원 범위</h3><p>정수 좌표, 팔레트의 재료, 두 끝점의 좌표 방식이 같은 blocks.place와 blocks.fill을 지원합니다. 직접 입력할 때는 숫자를 쓰세요. 명령당 32,768칸, 총 100,000칸까지 시뮬레이션합니다. 실제 게임은 월드 높이와 불러온 구역에 따라 달라집니다.</p>
+<p style="margin-top:12px"><a target="_blank" rel="noopener" href="https://minecraft.makecode.com/reference/blocks/fill">MakeCode 채우기 공식 설명</a></p></dialog>
+<dialog id="project"><div class="flex between"><h2>저장 · 열기</h2><button data-close class="ico" data-i="close" aria-label="닫기"></button></div>
+<div class="actions"><button id="save" data-i="down" class="primary">작업 저장</button><button id="open" data-i="folder">작업 열기</button></div><p>명령과 플레이어 기준점을 JSON 파일로 저장합니다. 다음 시간에 같은 파일을 열어 이어서 수업하세요.</p><div class="actions"><button id="png" data-i="image">그림 저장</button><button id="savePy" data-i="code">Python 저장</button></div><input type="file" accept=".json" hidden id="file"></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+
+
+const $=id=>document.getElementById(id),$$=s=>[...document.querySelectorAll(s)],axes='XYZ',fmt=n=>n.toLocaleString('ko-KR'),clone=o=>JSON.parse(JSON.stringify(o)),snap=o=>JSON.stringify(o);
+const paths={undo:'M9 4 3 10l6 6M3 10h11a7 7 0 0 1 7 7v2',redo:'m15 4 6 6-6 6m6-6H10a7 7 0 0 0-7 7v2',folder:'M3 19V5h6l2 3h10v11zM3 11h18',help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4.5 2.6q-1.5.7-1.5 2.4m0 3v.1',full:'M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5',box:'M12 2 22 7.5v10L12 23 2 17.5v-10zM2 7.5 12 13l10-5.5M12 13v10',grid:'M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18',pin:'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13M15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',close:'m6 6 12 12m0-12L6 18',minus:'M5 12h14',plus:'M5 12h14M12 5v14',fit:'M8 3H3v5m13-5h5v5m0 8v5h-5M8 21H3v-5M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',left:'m15 5-7 7 7 7',right:'m9 5 7 7-7 7',mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v4',blocks:'m12 2 5 3v6l5 3v5l-5 3-5-3-5 3-5-3v-5l5-3V5zM7 5l5 3 5-3M12 8v6m0 0 5-3m-5 3-5-3m5 3v5M2 14l5 3v5m15-8-5 3v5',code:'m7 6-6 6 6 6m10-12 6 6-6 6m-4-15-3 18',play:'M6 4 20 12 6 20z',stop:'M5 5h14v14H5z',step:'M5 5l10 7-10 7zM19 5v14',trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 4v7m4-7v7',copy:'M8 8h12v13H8zM4 16V3h11',down:'M12 3v12m-6-6 6 6 6-6M3 17v4h18v-4',image:'M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M16 9h.1',up:'m5 15 7-7 7 7',lower:'m5 9 7 7 7-7'};
+function icon(k,size=18){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(['play','stop'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'}
+$$('[data-i]').forEach(b=>b.insertAdjacentHTML('afterbegin',icon(b.dataset.i)));
+const types={
+BLUE_CONCRETE:['파란 콘크리트','#458afa'],ORANGE_CONCRETE:['주황 콘크리트','#ff9441'],LIME_CONCRETE:['연두 콘크리트','#86ca40'],RED_CONCRETE:['빨간 콘크리트','#ee5a53'],GOLD_BLOCK:['금 블록','#ffcc3f'],DIAMOND_BLOCK:['다이아몬드 블록','#49dcd8'],
+BLACK_CONCRETE:['검은 콘크리트','#393f4b'],BLOCK_OF_QUARTZ:['석영 블록','#f8f6ec'],STONE_BRICKS:['석재 벽돌','#a6afbb'],BRICKS:['벽돌','#c86448'],PLANKS_OAK:['참나무 판자','#d7a56a'],AIR:['공기 · 지우기','#eff5ff']
+};
+const modes=['REPLACE','OUTLINE','HOLLOW','FRAME'],mNames=['교체하기','외곽선','속 비우기','모서리만'];
+const mats=Object.keys(types),blue=mats[0];
+function tint(hex,f){return '#'+hex.slice(1).match(/../g).map(s=>Math.min(255,Math.round(parseInt(s,16)*f)).toString(16).padStart(2,'0')).join('')}
+function cube(m,size=30){
+const h=types[m][1],a=m==='AIR',extra=['STONE_BRICKS','BRICKS','PLANKS_OAK'].includes(m)?'<path d="M2 13l12 7 12-7M2 18l12 7 12-7M8 12v5m12 0v5" fill="none" stroke="#ffffff99"/>':m==='GOLD_BLOCK'||m==='DIAMOND_BLOCK'?'<path d="M7 7l7-4 7 4-7 4zM4 12l3 2v6l-3-2z" fill="#fff6"/>':'<path d="M3 11l3 1.7v3L3 14zM10 20l3 1.7v3L10 23zM19 16l4-2v4l-4 2z" fill="#ffffff22"/>';
+return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 28 30" aria-hidden="true"><g stroke="'+(a?'#7d94b0':tint(h,.61))+'" stroke-width=".8" stroke-linejoin="round" '+(a?'stroke-dasharray="2 2"':'')+'><path d="M2 8l12-7 12 7-12 7z" fill="'+tint(h,1.11)+'"/><path d="M2 8l12 7v14L2 22z" fill="'+(a?'none':tint(h,.86))+'"/><path d="M26 8l-12 7v14l12-7z" fill="'+(a?'none':tint(h,.69))+'"/></g>'+extra+'</svg>'}
+function navicon(i){let s=['<circle cx="14" cy="14" r="6.5" fill="#438af6" stroke="#205ac4" stroke-width="2"/>','<path d="M5 21 23 7" stroke="#397ade" stroke-width="3"/><g fill="#2765d5"><circle cx="5" cy="21" r="4"/><circle cx="23" cy="7" r="4"/></g>','<path d="M1 14 14 6l13 8-13 8z" fill="#73afff" stroke="#245cc4" stroke-width="1.5"/><path d="m5 11 13 8m-9-11 13 8M5 17l13-8M10 20l13-8" stroke="#336ece"/>','','<g fill="none" stroke="#285cc4" stroke-width="1.7" stroke-linejoin="round"><path d="m14 1 12 7v13l-12 7-12-7V8zM2 8l12 7 12-7M14 15v13"/><path d="m2 21 12-7 12 7M14 1v13" stroke-dasharray="2 2"/></g>','<path d="M8 3h12l7 22H1z" fill="#475976"/><path d="M14 4v21" stroke="#ffdc68" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M10 4 4 25M18 4l6 21" stroke="white"/>','<path d="M4 12 14 3l10 9v13H4z" fill="#fac76b"/><path d="M1 13 14 1l13 12-2 2L14 6 3 15z" fill="#dd633e"/><path d="M10 16h7v9h-7z" fill="#835239"/>'][i];
+return i===3?cube(blue,27):'<svg class="navico" viewBox="0 0 28 29" aria-hidden="true">'+s+'</svg>'}
+const lessonNames=['점','선','평면','입체','외곽선','도로와 인도','집 짓기'];
+const p=(x,y,z)=>[x,y,z],cmd=(a,b,m=blue,mode='REPLACE',name='',ref='world')=>({a,b,m,mode,name,ref});
+function lesson(i){
+let ops=[],anchor=[0,0,0];
+if(i<5)ops=[cmd(p(0,0,0),p(i?10:0,i>=3?5:0,i>=2?10:0),blue,i===4?'OUTLINE':'REPLACE')];
+if(i===5){
+ anchor=[16,-60,0];
+ ops=[[0,12,6,'검은 도로'],[0,0,7,'왼쪽 흰 선'],[12,12,7,'오른쪽 흰 선'],[6,6,4,'노란 중앙선'],[-1,-4,8,'왼쪽 인도'],[13,16,8,'오른쪽 인도']].map(([a,b,t,n])=>cmd([a,-61,0],[b,-62,200],mats[t],'REPLACE',n));
+ ops.push(cmd([1,-1,0],[5,5,5],mats[1],'OUTLINE','인도 옆 집','pos'));
+}
+if(i===6){
+ ops=[cmd([0,0,0],[10,5,8],mats[9],'OUTLINE','집의 외곽선'),cmd([1,0,1],[9,0,7],mats[10],'REPLACE','나무 바닥'),cmd([4,1,8],[5,3,8],'AIR','REPLACE','출입구'),cmd([1,2,8],[2,3,8],mats[5],'REPLACE','왼쪽 창'),cmd([7,2,8],[8,3,8],mats[5],'REPLACE','오른쪽 창'),cmd([10,2,2],[10,3,6],mats[5],'REPLACE','옆 창')];
+ for(let k=0;k<5;k++)ops.push(cmd([-1+k,6+k,-1],[11-k,6+k,9],k===0?mats[10]:mats[3],'REPLACE','지붕 '+(k+1)+'층'));
+ ops.push(cmd([8,8,2],[9,11,3],mats[8],'REPLACE','굴뚝'));
+}
+return {ops,anchor,lesson:i,sel:0,limit:ops.length}
+}
+let zeroView=false;const tiles=new Map();let state=lesson(0),undoStack=[],redoStack=[],groupKey=null,groupTime=0,base=state;
+const op=()=>state.ops[state.sel],addVec=(a,b)=>a.map((v,i)=>v+b[i]),subVec=(a,b)=>a.map((v,i)=>v-b[i]);
+const absPts=(o,s=state)=>[o.a,o.b].map(a=>o.ref==='world'?a.slice():addVec(a,s.anchor));
+function dims(o){return o.a.map((v,i)=>Math.abs(o.b[i]-v)+1)}
+function volume(d){return d[0]*d[1]*d[2]}
+function shape(o){return ['점','선','평면','입체'][dims(o).filter(v=>v>1).length]}
+function check(s){
+ if(!Array.isArray(s.ops)||s.ops.length>120)throw Error('명령은 120개까지 넣을 수 있어요.');
+ const coord=a=>Array.isArray(a)&&a.length===3&&a.every(x=>Number.isInteger(x)&&Math.abs(x)<=9999);
+ if(!coord(s.anchor))throw Error('플레이어 위치에 −9999부터 9999까지 정수를 입력하세요.');
+ let n=0;
+ for(let o of s.ops){
+  if(!coord(o.a)||!coord(o.b))throw Error('각 칸에 −9999부터 9999까지 정수를 입력하세요.');
+  if(!mats.includes(o.m)||!modes.includes(o.mode)||!['pos','world'].includes(o.ref))throw Error('지원하는 블록과 좌표 방식을 확인하세요.');
+  const v=volume(dims(o));if(v>32768)throw Error('한 명령은 최대 32,768칸입니다. 구간을 나눠 주세요.');n+=v
+ }
+ if(n>100000)throw Error('전체 범위가 100,000칸을 넘습니다. 범위를 줄여 주세요.');
+ return s
+}
+const join=a=>a.join(','),tuple=a=>'('+a.join(', ')+')',min3=(a,b)=>a.map((x,i)=>Math.min(x,b[i])),max3=(a,b)=>a.map((x,i)=>Math.max(x,b[i]));
+function piece(o,s=state){
+ let [a,b]=absPts(o,s),lo=min3(a,b),hi=max3(a,b),inside=[],ed=[],n=0;
+ let order=[0,2,1].filter(k=>lo[k]!==hi[k]);if(order.length===0)order=[0];let u=order[0],v=order[1]??(u===0?2:0),w=3-u-v;
+ let dir=a.map((t,i)=>Math.sign(b[i]-t)||1),d=dims(o);
+ for(let j=0;j<d[w];j++)for(let k=0;k<d[v];k++)for(let l=0;l<d[u];l++){
+  let pt=a.slice();pt[u]+=dir[u]*l;pt[v]+=dir[v]*k;pt[w]+=dir[w]*j;
+  let edges=+ (l===0||l===d[u]-1) + (k===0||k===d[v]-1) + (j===0||j===d[w]-1);
+  if(o.mode==='FRAME'&&edges<2||o.mode==='OUTLINE'&&!edges)continue;
+  let m=o.mode==='HOLLOW'&&!edges?'AIR':o.m;
+  ed.push([pt,m,join(pt)]);if(edges||o.mode==='REPLACE')n++;
+ }
+ return {ed,n,lo,hi,a,b,d}
+}
+function frameLines(o){
+ let keys=new Set(),lines=[];
+ for(let i=0;i<3;i++){
+ if(o.a[i]===o.b[i])continue;
+ let v=(i+1)%3,w=(i+2)%3;
+ for(let u of [o.a[v],o.b[v]])for(let t of [o.a[w],o.b[w]]){
+ let a=o.a.slice();a[v]=u;a[w]=t;let b=a.slice();b[i]=o.b[i];let key=join(a)+'/'+join(b);
+ if(!keys.has(key)){keys.add(key);lines.push({...o,a,b,mode:'REPLACE'})}
+ }}
+ return lines.length?lines:[{...o,mode:'REPLACE'}]
+}
+function python(s=state){
+ let lines=['def on_go():'];
+ for(let o of s.ops){
+ for(let c of (o.mode==='FRAME'?frameLines(o):[o])){
+ let a=c.ref+tuple(c.a),b=c.ref+tuple(c.b);
+ if(a===b)lines.push('    blocks.place('+c.m+', '+a+')');
+ else lines.push('    blocks.fill('+c.m+',','        '+a+',','        '+b+',','        FillOperation.'+c.mode+')');
+ }}
+ if(!s.ops.length)lines.push('    pass');
+ return lines.join('\n')+'\n\nplayer.on_chat("go", on_go)\n';
+}
+function parse(text){
+ let s=text.replace(/#[^\n]*/g,'').trim().replace(/^def\s+on_go\s*\(\s*\)\s*:\s*/,'').replace(/\s*player\.on_chat\s*\(\s*["']go["']\s*,\s*on_go\s*\)\s*$/,'').trim(),ops=[];
+ if(s==='pass')return [];if(!s)throw Error('실행할 블록 명령을 입력하세요.');
+ const point='(world|pos)\\s*\\(\\s*([+-]?\\d+)\\s*,\\s*([+-]?\\d+)\\s*,\\s*([+-]?\\d+)\\s*\\)';
+ let pl=new RegExp('^blocks\\.place\\s*\\(\\s*(\\w+)\\s*,\\s*'+point+'\\s*\\)'),fl=new RegExp('^blocks\\.fill\\s*\\(\\s*(\\w+)\\s*,\\s*'+point+'\\s*,\\s*'+point+'(?:\\s*,\\s*FillOperation\\.(\\w+))?\\s*\\)');
+ while(s){
+ let m=fl.exec(s)||pl.exec(s);
+ if(!m)throw Error((ops.length+1)+'번째 명령을 확인하세요. blocks.place와 blocks.fill에 정수를 입력합니다.');
+ if(!mats.includes(m[1]))throw Error(m[1]+' 블록이 팔레트에 없습니다.');
+ if(m[6]&&m[2]!==m[6])throw Error('한 명령의 시작과 끝은 같은 좌표 방식으로 입력하세요.');
+ let a=m.slice(3,6).map(Number),b=m[6]?m.slice(7,10).map(Number):a.slice();
+ ops.push(cmd(a,b,m[1],m[10]||'REPLACE','',m[2]));s=s.slice(m[0].length).trim();
+ if(ops.length>120)throw Error('명령은 최대 120개입니다.');
+ }
+ check({...state,ops});return ops;
+}
+
+
+const cv=$('world'),ctx=cv.getContext('2d'),colors=['#d94350','#008d60','#4059da'],pi=Math.PI;
+let CW=800,CH=600,dpr=1,cam={},map=new Map(),parts=[],bounds,selected,visibleCount=0,frameId=0,anim=0,cut=null,grid=true,tags=true,pin=null,hits=[],proj,paintScale=1,animActive=false;
+function camera(view=0){
+ const road=state.lesson===5,house=state.lesson===6;
+ // Look from the negative X/Z quadrant so that the three edges meet at the visible origin.
+ const angles=[[road?.99:house?.785398:-2.51,road?.58:house?.50:.55],[0,pi/2],[0,0],[pi/2,0]][view];
+ cam={az:angles[0],el:angles[1],dx:0,dy:0,zoom:1,view,focus:false};viewButtons()
+}
+function viewButtons(){$$('#view button').forEach((b,i)=>b.classList.toggle('on',i===cam.view))}
+function details(){
+ const k=op(),piece0=selected;
+ $('net').innerHTML=state.ops.length>1?'전체 <b>'+fmt(map.size)+'</b>개':'';
+ if(!k){$('formula').textContent='빈 좌표판';$('hint').textContent='명령 추가를 눌러 원점에 블록 하나를 놓아 보세요.';return}
+ const {d,n}=piece0,sh=shape(k),mode=k.mode,vol=volume(d);
+ let name=mode==='REPLACE'?sh:mNames[modes.indexOf(mode)],unit=k.m==='AIR'?'칸 지우기':'블록';
+ let eq=d.map((v,i)=>'<span style="color:'+colors[i]+'"><small style="color:inherit">'+axes[i]+'</small>'+fmt(v)+'</span>').join('<i>×</i>');
+ if(mode==='FRAME')eq='뼈대';
+ else if(vol>n)eq+=' <i>−</i> '+fmt(vol-n);
+ $('formula').innerHTML='<span class="type">'+name+'</span>'+eq+' <i>=</i> <b>'+fmt(n)+' '+unit+'</b>';
+ const changed=[0,1,2].filter(k=>d[k]>1),j=changed[0],flat=d.indexOf(1);
+ let hint='';
+ if(sh==='점')hint='한 블록의 범위는 '+tuple(piece0.a)+' → '+tuple(farVertex(piece0.a))+'입니다. 가로·높이·세로가 모두 1칸입니다.';
+ if(sh==='선')hint=axes[j]+'만 달라집니다. '+k.a[j]+'부터 '+k.b[j]+'까지 양 끝을 포함하면 '+fmt(d[j])+'칸입니다.';
+ if(sh==='평면')hint=axes[flat]+'가 '+k.a[flat]+'로 고정되고 '+axes[changed[0]]+'와 '+axes[changed[1]]+'가 달라져요. 시작과 끝을 모두 세어 보세요.';
+ if(sh==='입체')hint='세 좌표가 모두 달라집니다. 한 층에 '+fmt(d[0]*d[2])+'개씩 '+d[1]+'층을 쌓았습니다.';
+ if(d.every(v=>v===2)&&mode==='REPLACE')hint='A와 B는 블록의 주소입니다. 각 축에서 시작과 끝을 모두 세므로 2 × 2 × 2 = 8개입니다.';
+ if(mode==='OUTLINE'||mode==='HOLLOW')hint=vol===n?'두께가 2칸 이하면 모든 블록이 겉면에 있어요.':(mode==='OUTLINE'?'여섯 면만 만들고 안쪽 '+fmt(vol-n)+'칸은 그대로 둡니다.':'여섯 면을 만들고 안쪽 '+fmt(vol-n)+'칸은 공기로 바꿉니다.')+' ‘단면’으로 안을 보세요.';
+ if(mode==='FRAME')hint='바깥 면까지 채우는 외곽선과 달리 모서리를 따라 블록을 놓습니다.';
+ if(k.m==='AIR')hint='공기로 교체한 곳이 뚫립니다. 문이나 창문을 만들 때 사용해 보세요.';
+ if(state.lesson===5&&state.sel<6)hint='X는 '+k.a[0]+'부터 '+k.b[0]+'까지 '+d[0]+'칸, Y는 '+d[1]+'층, Z는 '+d[2]+'칸입니다. '+(state.sel===0?'‘한 단계씩’으로 도로 위에 선을 그려 보세요.':'나중에 놓은 블록이 먼저 놓인 곳을 바꿔요.');
+ if(k.ref==='pos'&&sh!=='점')hint='플레이어 '+tuple(state.anchor)+' 기준입니다. 실제 범위는 '+tuple(piece0.a)+' → '+tuple(piece0.b)+'입니다.';
+ $('hint').textContent=hint;
+}
+// Minecraft addresses name cells, not both corners. The lattice is integer-valued.
+function farVertex(q){return q.map(t=>t+1)}
+function cellCenter(q){return q.map(t=>t+.5)}
+function compose(){
+ parts=state.ops.map(o=>piece(o));selected=parts[state.sel];map=new Map();let lo=null,hi;
+ for(let i=0;i<state.limit;i++){
+ let a=parts[i];lo=lo?min3(lo,a.lo):a.lo.slice();hi=hi?max3(hi,a.hi):a.hi.slice();applyEd(map,a.ed);
+ }
+ bounds=lo?{lo,hi}:{lo:[0,0,0],hi:[0,0,0]};
+ pin=null;$('hover').hidden=true;updateLayer();details();drawSoon()
+}
+function applyEd(model,ed,from=0,to=ed.length){
+ for(let i=from;i<to;i++){let [q,m,t]=ed[i];if(m==='AIR')model.delete(t);else model.set(t,ed[i])}
+}
+function updateLayer(){
+ if(cut!==null)cut=Math.max(bounds.lo[1],Math.min(bounds.hi[1],cut));
+ $('layers').hidden=cut===null;$('slice').classList.toggle('on',cut!==null);$('slice').setAttribute('aria-pressed',cut!==null);
+ $('level').min=bounds.lo[1];$('level').max=bounds.hi[1];
+ if(cut!==null){$('level').value=cut;$('laytxt').textContent='≤ '+cut}
+}
+function resize(){
+ let r=cv.getBoundingClientRect();CW=r.width;CH=r.height;dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(CW*dpr);cv.height=Math.round(CH*dpr);drawSoon();
+}
+function drawSoon(){if(!frameId)frameId=requestAnimationFrame(()=>{frameId=0;render(map)})}
+function render(model){
+ if(!CW||!CH)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,CW,CH);
+ let {az,el,zoom,dx,dy}=cam,ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el);
+ const U=[ca,0,-sa],V=[sa*se,-ce,ca*se],D=[sa*ce,se,ca*ce];
+ const titleSpace=(CW<540?53:65)+(cut===null?0:33),footSpace=CW<540&&state.ops.length>1?93:54;
+ const isPoint=selected&&state.ops.length===1&&shape(op())==='점',nearOK=state.lesson===5&&bounds.hi[2]-bounds.lo[2]>=25;
+ $('originToggle').classList.toggle('on',zeroView);$('originToggle').setAttribute('aria-pressed',zeroView);
+ $('near').hidden=!nearOK;
+ $('near').classList.toggle('on',nearOK&&cam.focus);
+ 
+ const near=nearOK&&cam.focus;
+ const small=CW<600,fs=small?12:14;
+ let lo=bounds.lo.slice(),hi=bounds.hi.slice();
+ if(near)hi[2]=lo[2]+24;
+ const point=isPoint||!state.ops.length;
+ const basis=[0,0,0].map((t,i)=>zeroView||(lo[i]<=0&&hi[i]>=0)||Math.min(Math.abs(lo[i]),Math.abs(hi[i]))<=24?0:lo[i]);
+ pointBasis=basis.slice();
+ let by=basis[1];
+ const gy=lo[1]<0?lo[1]:by;
+ const floor=gy,originY=by;gridPlane=floor;
+ const edgeLo=[],edgeHi=[];
+ for(let k of [0,2]){
+   let length=hi[k]-lo[k]+1,padding=length>90?3:length>=5?1:2;
+   edgeLo[k]=Math.min(lo[k]-padding,basis[k]-(point?6:2));
+   edgeHi[k]=Math.max(hi[k]+1+padding,basis[k]+(point?6:2));
+   if(point||zeroView){
+    let half=Math.max(edgeHi[k]-basis[k],basis[k]-edgeLo[k]);
+    edgeLo[k]=basis[k]-half;edgeHi[k]=basis[k]+half
+   }
+ }
+ if(point){let half=Math.max(edgeHi[0]-basis[0],edgeHi[2]-basis[2]);for(let k of [0,2]){edgeLo[k]=basis[k]-half;edgeHi[k]=basis[k]+half}}
+ let xm=edgeLo[0],xp=edgeHi[0],zm=edgeLo[2],zp=edgeHi[2];
+ const topY=Math.max(hi[1]+1,originY+(point?5:2.4)),lowY=Math.min(originY-(point?5:2),floor-.6);
+ const back=cam.view===2||cam.view===3;
+ let extent=[];
+ function ext(x,y,z){extent.push([x*U[0]+z*U[2],x*V[0]+y*V[1]+z*V[2]])}
+ for(let x of [xm,xp])for(let z of [zm,zp]){ext(x,floor,z);ext(x,floor-.6,z)}
+ for(let x of [lo[0],hi[0]+1])for(let z of [lo[2],hi[2]+1])ext(x,hi[1]+1,z);
+ ext(basis[0],topY,basis[2]);ext(basis[0],lowY,basis[2]);
+ for(let x of [xm,xp])for(let z of [zm,zp])ext(x,originY,z);
+ let bmin=[0,1].map(k=>Math.min(...extent.map(t=>t[k]))),bmax=[0,1].map(k=>Math.max(...extent.map(t=>t[k])));
+ const padX=small?45:66,padY=small?34:45;
+ const availableH=Math.max(105,CH-titleSpace-footSpace);
+ let scale=Math.min(85,Math.max(75,CW-padX*2)/Math.max(1,bmax[0]-bmin[0]),Math.max(74,availableH-padY*2)/Math.max(1,bmax[1]-bmin[1]))*zoom;
+ const ox=CW/2+dx-(bmin[0]+bmax[0])*.5*scale,oy=titleSpace+availableH/2+dy-(bmin[1]+bmax[1])*.5*scale;
+ const P=(x,y,z)=>[ox+scale*(x*U[0]+z*U[2]),oy+scale*(x*V[0]+y*V[1]+z*V[2])];
+ proj=P;paintScale=scale;hits=[];
+ function ln(a,b,col,w=1,dash=[]){
+  ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(...a);ctx.lineTo(...b);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke();ctx.setLineDash([])
+ }
+ function polygon(pts,fill,stroke,width=1){
+ ctx.beginPath();ctx.moveTo(...pts[0]);for(let q=1;q<pts.length;q++)ctx.lineTo(...pts[q]);ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.stroke()}
+ }
+ function text(t,a,b,c,s=fs,w=700){
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=c;ctx.font=w+' '+s+'px "Malgun Gothic", sans-serif';ctx.fillText(t,a,b)
+ }
+ function rect(x,y,w,h,r,c,stroke){
+ ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=c;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}
+ }
+
+ const stride=val=>{let n=Math.max(1,val),s=Math.pow(10,Math.floor(Math.log10(n)));return (n<=s?s:n<=s*2?2*s:n<=s*5?5*s:10*s)};
+
+ function landscape(){
+  let sky=ctx.createLinearGradient(0,0,0,CH);
+  sky.addColorStop(0,'#87c6f4');sky.addColorStop(.63,'#d8f2ff');sky.addColorStop(1,'#e5f5de');
+  ctx.fillStyle=sky;ctx.fillRect(0,0,CW,CH);
+  let u=Math.max(5,Math.round(CW/110));
+  function cloud(x,y,s){
+   x=Math.floor(x);y=Math.floor(y);
+   for(let [a,b,w,h] of [[0,2,18,2],[3,1,10,2],[6,0,4,2],[13,2,4,1]]){
+    ctx.fillStyle='#e2f3ff';ctx.fillRect(x+a*s,y+(b+1)*s,w*s,h*s)
+   }
+   for(let [a,b,w,h] of [[0,2,18,2],[3,1,10,2],[6,0,4,2],[13,2,4,1]]){
+    ctx.fillStyle='#f8fcff';ctx.fillRect(x+a*s,y+b*s,w*s,h*s)
+   }
+  }
+  cloud(.04*CW,.146*CH,u);cloud(.74*CW,.17*CH,u);cloud(.51*CW,.065*CH,Math.floor(u*.65));cloud(-.06*CW,.44*CH,Math.floor(u*.55));cloud(.92*CW,.39*CH,Math.floor(u*.7));
+  for(let j=0;j<3;j++){
+   ctx.fillStyle=['#b6d9d3','#a1cabe','#85b39a'][j];
+   for(let i=0;i<=CW/u;i++){
+    let f=i*u/CW,h=.315+.044*j-.061*Math.pow(Math.abs(2*f-1),2)+.022*Math.sin(.46*i+4*j)+.019*Math.sin(.23*i+j)+.01*Math.cos(.92*i);
+    let y=Math.round(h*CH/u)*u;ctx.fillRect(i*u,y,u,CH-y)
+   }
+  }
+  function tree(x,y,k){
+   ctx.fillStyle='#69896a';ctx.fillRect(x-k,y-6*k,k*2,k*6);
+   for(let j=0;j<3;j++){
+    let w=(4-j)*k;ctx.fillStyle=['#5d976e','#6ca774','#7cb77a'][j];
+    ctx.fillRect(x-w,y-(7+j*2)*k,w*2,3*k)
+   }
+  }
+  for(let [x,y,s] of [[.028,.37,.67],[.088,.39,.5],[.935,.39,.74],[.995,.38,1],[.86,.385,.45]])tree(Math.floor(CW*x),Math.floor(CH*y),Math.max(3,Math.floor(u*s)));
+  let h=CH*.389;
+  for(let i=0;i<CW;i+=u*2){
+   let y=Math.round((h+8*Math.sin(i/CW*12)+4*Math.cos(i/CW*17))/u)*u;ctx.fillStyle='#96c66d';ctx.fillRect(i,y,u*2,CH-y)
+   ctx.fillStyle='#b7d98b';ctx.fillRect(i,y,2*u,u);
+   for(let t=0;t<Math.ceil(CH/u)*.32;t++){ctx.fillStyle=t%2?'#8abe63':'#9ecc74';ctx.fillRect(i+u*(t%2),y+u*(1+((i/u*3+t*13)%Math.floor(CH/u))),u,u)}
+  }
+ }
+ landscape();
+ const baseCorner=P(xm,floor,zm),ex=P(xp,floor,zm),ez=P(xm,floor,zp);
+ function texture(face,w,h,dirt){
+  const [a,b,c,d]=face;
+  let fw=Math.max(1,Math.round(w)),fh=Math.max(1,Math.round(h)),key=[fw,fh,dirt].join('/');
+  let temp=tiles.get(key);
+  if(!temp){
+   temp=document.createElement('canvas');let px=Math.min(12,Math.max(1,Math.floor(1550/Math.max(fw,fh))));
+   temp.width=Math.min(1550,fw*px);temp.height=Math.min(1550,fh*px);
+   let t=temp.getContext('2d'),seed=1708,rand=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+   const grass=['#8fc455','#93c759','#8ac050','#99cc5b','#86b94e','#90c353','#97c95a'];
+   t.fillStyle=dirt?'#91613f':'#91c655';t.fillRect(0,0,temp.width,temp.height);
+   for(let j=0;j<temp.height;j+=px)for(let i=0;i<temp.width;i+=px){
+    t.fillStyle=grass[Math.floor(rand()*grass.length)];t.fillRect(i,j,px,px);
+    for(let n=0;n<Math.max(1,px*px*.34);n++){
+     t.fillStyle=rand()>.45?'#c0e96746':'#427f3938';
+     t.fillRect(i+Math.floor(rand()*px),j+Math.floor(rand()*px),1,1)
+    }
+   }
+   if(dirt){
+    let cols=dirt===1?['#73442e','#855238','#935b3b','#a36e45','#62452e']:['#633c29','#734631','#815235','#935838','#5c3f29'];
+    for(let i=0;i<temp.width;i++){
+     let n=2+Math.floor(rand()*4);
+     for(let j=0;j<temp.height;j++){
+      t.fillStyle=j<n?(dirt===1?'#588636':'#476d32'):cols[Math.floor(rand()*cols.length)];t.fillRect(i,j,1,1)
+     }
+    }
+   }
+   if(tiles.size>16)tiles.clear();tiles.set(key,temp)
+  }
+  ctx.save();ctx.imageSmoothingEnabled=false;
+  ctx.transform((b[0]-a[0])/temp.width,(b[1]-a[1])/temp.width,(d[0]-a[0])/temp.height,(d[1]-a[1])/temp.height,a[0],a[1]);
+  ctx.drawImage(temp,0,0);ctx.restore();
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.lineTo(...d);ctx.closePath();ctx.strokeStyle='#284d32';ctx.lineWidth=1.4;ctx.stroke()
+ }
+ const xc=sa>0?xp:xm,zc=ca>0?zp:zm,depthD=Math.min(1.5,Math.max(.67,5/scale)),bh=floor-depthD;
+ if(!back){
+  let shadowFloor=[P(xm,bh,zm),P(xp,bh,zm),P(xp,bh,zp),P(xm,bh,zp)];
+  ctx.save();ctx.shadowColor='#224c286b';ctx.shadowBlur=12;
+  polygon(shadowFloor.map(([x,y])=>[x+4,y+4]),'#41692960');ctx.restore();
+ }
+ if(Math.abs(ca*ce)>.001)texture([P(xm,floor,zc),P(xp,floor,zc),P(xp,bh,zc),P(xm,bh,zc)],xp-xm,1,1);
+ if(Math.abs(sa*ce)>.001)texture([P(xc,floor,zm),P(xc,floor,zp),P(xc,bh,zp),P(xc,bh,zm)],zp-zm,1,2);
+ if(se>.001)texture([baseCorner,ex,P(xp,floor,zp),ez],xp-xm,zp-zm,0);
+ if(grid){
+  const gap=stride(4/scale);
+  if(!back){
+   for(let i=edgeLo[0];i<=edgeHi[0];i+=gap)ln(P(i,floor,zm),P(i,floor,zp),'#345b2c8a',.9);
+   for(let i=edgeLo[2];i<=edgeHi[2];i+=gap)ln(P(xm,floor,i),P(xp,floor,i),'#345b2c8a',.9)
+  }else{
+   let l=cam.view===2?0:2,vec=[...basis];let param=(u,v)=>{vec[l]=u;vec[1]=v;return P(...vec)};
+   for(let i=edgeLo[l];i<=edgeHi[l];i+=gap)ln(param(i,floor),param(i,topY),'#3a78a343');
+   for(let i=gy;i<=topY;i+=gap)ln(param(edgeLo[l],i),param(edgeHi[l],i),'#3a78a343')
+  }
+ }
+ let faces=[],activeCut=cut!==null?cut:Infinity;
+ const front=D.map(v=>v>=0?1:-1);
+ let shadow=new Set();
+ for(let [,item] of model){
+  const [q,m]=item;if(q[1]>activeCut||(near&&q[2]>hi[2]))continue;
+  let x=q[0],y=q[1],z=q[2],pt=P(...cellCenter(q));
+  if(scale>5&&!back&&shadow.size<10000)shadow.add(x+','+z);
+  if(pt[0]<-scale||pt[0]>CW+scale||pt[1]<-scale||pt[1]>CH+scale)continue;
+  for(let k=0;k<3;k++){
+    if(Math.abs(D[k])<.0001)continue;
+    let a=q.slice();a[k]+=front[k];
+    if(a[1]<=activeCut&&(!near||a[2]<=hi[2])&&model.has(join(a)))continue;
+    let u=(k+1)%3,v=(k+2)%3;if(k===1){u=0;v=2}
+    let t=q.slice();if(front[k]>0)t[k]++;
+    let p0=P(...t),p1=[p0[0]+scale*U[u],p0[1]+scale*V[u]],p3=[p0[0]+scale*U[v],p0[1]+scale*V[v]],p2=[p1[0]+scale*U[v],p1[1]+scale*V[v]];
+    faces.push({k,m,q,pts:[p0,p1,p2,p3],depth:x*D[0]+y*D[1]+z*D[2]})
+  }
+ }
+ if(shadow.size){
+  ctx.save();ctx.translate(0,0);ctx.beginPath();
+  for(let t of shadow){let [x,z]=t.split(',').map(Number);ctx.moveTo(...P(x,floor,z));ctx.lineTo(...P(x+1,floor,z));ctx.lineTo(...P(x+1,floor,z+1));ctx.lineTo(...P(x,floor,z+1));ctx.closePath()}
+  ctx.fillStyle='#173d2248';ctx.fill();ctx.restore()
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ let materialCache={};
+ function vals(m,k){
+   let u=m+k;if(materialCache[u])return materialCache[u];
+   let c=types[m][1],light=[.69,1.10,.86][k],main=tint(c,light);
+   return materialCache[u]=[main,tint(c,light*.7),tint(c,light*1.05),tint(c,light*.96)]
+ }
+ for(let f of faces){
+  let {pts,k,m,q}=f, [a,b,c,d]=pts,[fill,edge,bright,dark]=vals(m,k);
+  polygon(pts,fill,scale<5?fill:edge,scale<5?.55:Math.min(1.35,Math.max(.62,scale*.028)));
+  if(scale>=10&&faces.length<6500){
+    let tile=(u,v)=>[a[0]+u*(b[0]-a[0])+v*(d[0]-a[0]),a[1]+u*(b[1]-a[1])+v*(d[1]-a[1])];
+    let hash=Math.abs(q[0]*17+q[1]*7+q[2]*43+k*13);
+    if(m==='BRICKS'||m==='STONE_BRICKS'||m==='PLANKS_OAK'){
+     const col=m==='PLANKS_OAK'?'#86542eac':'#f4e7da94';
+     ln(tile(0,.5),tile(1,.5),col,Math.max(.7,scale*.046));if(m!=='PLANKS_OAK'){ln(tile(.28,0),tile(.28,.5),col,scale*.04);ln(tile(.75,.5),tile(.75,1),col,scale*.04)}
+    }else if(['DIAMOND_BLOCK','GOLD_BLOCK'].includes(m)){
+      ln(tile(.12,.12),tile(.9,.12),'#ffffff99',scale*.056);ln(tile(.12,.12),tile(.12,.8),'#ffffff66',scale*.056)
+    }else if(scale>17){
+      for(let i=0;i<4;i++){
+       let u=((hash*(i+1)+i*7)%6+1)/8,v=((hash*(i+5)+i*3)%6+1)/8;
+       polygon([tile(u,v),tile(u+.125,v),tile(u+.125,v+.125),tile(u,v+.125)],i%2?bright:dark)
+      }
+    }
+    ln(tile(.035,.04),tile(.965,.04),'#ffffff38',Math.min(1.5,scale*.037));ln(tile(.035,.04),tile(.035,.96),'#ffffff2b',Math.min(1.35,scale*.031))
+  }
+ }
+ hits=faces;
+
+
+ 
+ let O=P(basis[0],originY,basis[2]);
+ let dotBoxes=[];
+ const originReal=basis.every(x=>x===0);
+ const startZero=selected&&join(selected.a)===join(basis);
+ const unit=isPoint&&op().m!=='AIR'&&selected.a[1]<=activeCut;
+ const atOrigin=unit&&startZero;
+ function badge(t,x,y,w,h,c,ink='#fff',size=fs){
+   x=Math.round(x);y=Math.round(y);
+   rect(x-w/2,y-h/2,w,h,3,c,'#12271fa8');text(t,x,y,ink,size,800);
+   dotBoxes.push([x,y,w,h])
+ }
+ function overlap(x,y,w,h,boxes=dotBoxes){
+  return boxes.some(([u,v,a,b])=>Math.abs(x-u)<(w+a)/2+4&&Math.abs(y-v)<(h+b)/2+3)
+ }
+ function pointAt(k,i){let p=[basis[0],originY,basis[2]];p[k]=i;return P(...p)}
+ if(grid){
+  let ends=[],nums=[];
+  for(let k of [0,2,1]){
+   let u=U[k],v=V[k],len=Math.hypot(u,v);
+   if(len<.10)continue;
+   u/=len;v/=len;
+   let col=colors[k],p=scale*len;
+   let gap=stride((k===1?21:small?26:30)/p);if(atOrigin&&p>=24)gap=1;
+   for(let sign of [-1,1]){
+    let end=k===1?(sign===1?topY:lowY):(sign===1?edgeHi[k]:edgeLo[k]);
+    let length=Math.abs(end-basis[k])*p+13;
+    let dx=u*sign,dy=v*sign;
+    let E=[O[0]+length*dx,O[1]+length*dy],dash=k===1&&sign<0?[6,4]:[];
+    let black='#25373c55';
+    ln(O,E,'#ffffffcf',4.1,dash);ln(O,E,col,2.4,dash);
+    polygon([[E[0]+7*dx,E[1]+7*dy],[E[0]-5*dx+5*dy,E[1]-5*dy-5*dx],[E[0]-5*dx-5*dy,E[1]-5*dy+5*dx]],col,'#ffffffaa',.7);
+    ends.push([(sign>0?'+':'−')+axes[k],E[0]+dx*24,E[1]+dy*21,col]);
+    for(let i=gap;i<=Math.abs(end-basis[k])-.1;i+=gap){
+      let value=basis[k]+i*sign,a=pointAt(k,value);
+      if(a[0]<6||a[0]>CW-6||a[1]<50||a[1]>CH-20)continue;
+      let su=k===1?(sign>0?-1:1):-v*(sign>0?-1:1),sv=k===1?0:u*(sign>0?-1:1);
+      if(atOrigin&&k!==1&&sv<0){su*=-1;sv*=-1}
+      if(atOrigin&&k===1&&sign>0&&i!==1)su=1;
+      ln([a[0]-su*3,a[1]-sv*3],[a[0]+su*4,a[1]+sv*4],col,1.6);
+      nums.push([String(value),a[0]+su*(k===1?15:14),a[1]+sv*14,col,k])
+    }
+   }
+  }
+  for(let [t,x,y,c] of ends){
+    if(x< -12||y<36||x>CW+12||y>CH+12)continue;
+    x=Math.max(18,Math.min(CW-18,x));y=Math.max(50,Math.min(CH-16,y));
+    if(overlap(x,y,32,22))y+=20;
+    badge(t,x,y,small?29:34,small?20:23,c)
+  }
+  if(atOrigin){
+    for(let k=0;k<3;k++){
+     let target=pointAt(k,basis[k]+1);
+     if(Math.hypot(target[0]-O[0],target[1]-O[1])<7)continue;
+     ln(O,target,'#ffffffe6',5.6);ln(O,target,colors[k],3.3);
+     ctx.beginPath();ctx.arc(...target,4.3,0,2*pi);ctx.fillStyle=colors[k];ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=1.6;ctx.stroke()
+    }
+  }
+  if(unit&&!startZero){
+   let [x,y,z]=selected.a,w=P(x,originY,basis[2]),u=P(x,originY,z),h=P(x,y,z);
+   ln(w,u,'#192d39',2.2,[5,3]);ln(u,h,'#192d39',2.2,[5,3]);ln(u,P(basis[0],originY,z),'#192d39',2.2,[5,3]);
+  }
+  if(O[0]>0&&O[0]<CW&&O[1]>0&&O[1]<CH){
+    for(let [r,c] of [[9,'#1d2e38'],[7,'#ffe166'],[3,'#16252d']]){
+     ctx.beginPath();ctx.arc(...O,r,0,2*pi);ctx.fillStyle=c;ctx.fill()
+    }
+    const label=originReal?'원점 (0, 0, 0)':'기준 '+tuple(basis);
+    let w=(small?88:103)+(originReal?0:33);
+    let sgn=O[0]<CW*.38?1:-1;
+    let locs=[[sgn*(w/2+25),-4],[-sgn*(w/2+25),-4],[sgn*(w/2+20),32],[-sgn*(w/2+22),33],[sgn*(w/2+16),-36],[0,38]];
+    if(atOrigin){
+     let offset=w/2+Math.max(small?42:65,Math.min(CW*.22,scale*1.22));
+     locs.unshift([-offset,1],[offset,1]);
+    }
+    let loc=locs.map(([u,v])=>[O[0]+u,O[1]+v]).find(([x,y])=>x>w/2+2&&x<CW-w/2-2&&y>55&&y<CH-38&&!overlap(x,y,w,25));
+    if(loc){
+     ln([O[0]+Math.sign(loc[0]-O[0])*8,O[1]],loc,'#20322f',1.6);
+     badge(label,...loc,w,26,'#ffde68','#2f2811',small?12:14)
+    }
+  }
+  if(atOrigin)nums.sort((a,b)=>Number(b[0]==='1')-Number(a[0]==='1'));
+  for(let [s,x,y,c,k] of nums){
+    let w=7*s.length+5;
+    if(atOrigin&&s==='1'&&k!==1){
+     const t=pointAt(k,basis[k]+1);
+     if(Math.abs(U[k])>.35){x=t[0]+Math.sign(U[k])*6;y=t[1]+14;}
+    }
+    if(overlap(x,y,w,14)&&point&&k!==1){
+     let t=Math.sign((x-O[0])*U[k]+(y-O[1])*V[k]);
+     let xx=x-V[k]/Math.hypot(U[k],V[k])*28*t,yy=y+U[k]/Math.hypot(U[k],V[k])*28*t;
+     if(!overlap(xx,yy,w,14)&&Math.abs(yy-y)>1){x=xx;y=yy}
+    }
+    if(overlap(x,y,w,14)||Math.hypot(x-O[0],y-O[1])<21)continue;
+    if(atOrigin&&s==='1'){
+      rect(x-8,y-8,16,16,3,'#fff',c);text('1',x,y,c,12,800);dotBoxes.push([x,y,16,16])
+    }else{
+      rect(x-w/2,y-8,w,16,2,'#fffffff0');text(s,x,y,c,small?10.5:12,800);dotBoxes.push([x,y,w,14])
+    }
+  }
+ }
+ if(tags&&selected&&!animActive){
+  function tag(q,isB){
+    if(q[1]>activeCut||near&&q[2]>hi[2]||grid&&join(q)===join(basis))return;
+    let a=q.slice();
+    let dot=P(...a),col=isB?'#a74213':'#204682',t=tuple(q),fontSize=small?12:14;
+    if(dot[0]<0||dot[0]>CW||dot[1]<5||dot[1]>CH)return;
+    let w=fontSize*.56*t.length+36,h=small?25:29,r=dot[0]<CW*.5?-1:1;
+    let best=Infinity,pos;
+    for(let i of [1,1.55,2.2])for(let [u,v] of [[r*.64,-37],[-r*.64,-37],[r*.85,9],[-r*.85,9],[r*.68,38],[-r*.68,38],[0,-60],[0,60]]){
+     let x=dot[0]+u*w*i,y=dot[1]+v*i;
+     if(y<57||y>CH-54||x<w/2+5||x>CW-w/2-5)continue;
+     let score=overlap(x,y,w,h)?100:0;
+     score+=Math.hypot(x-dot[0],y-dot[1])*.05;
+     if(cut!==null&&y<120&&x<300)score+=150;
+     if(score<best){best=score;pos=[x,y]}
+    }
+    if(!pos)return;
+    let [x,y]=pos;
+    ln(dot,pos,'#fff',3);ln(dot,pos,col,1.8,[4,2]);
+    ctx.beginPath();ctx.arc(...dot,5,0,2*pi);ctx.fillStyle=col;ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
+    rect(x-w*.5,y-h*.5,w,h,3,'#fffef7',col);
+    rect(x-w*.5+4,y-10,20,20,2,col);text(isB?'B':'A',x-w*.5+14,y,'#fff',13);text(t,x+11,y,col,fontSize);
+    dotBoxes.push([x,y,w,h])
+  }
+  tag(selected.a,false);if(join(selected.a)!==join(selected.b))tag(selected.b,true);
+  if(unit){
+   const corner=farVertex(selected.a),dot=P(...corner),label=(small?'':'꼭짓점 ')+tuple(corner),fs=small?12:14;
+   ctx.font='bold '+fs+'px "Malgun Gothic",sans-serif';
+   const w=Math.ceil(ctx.measureText(label).width)+20,h=26;
+   let best=Infinity,pick;
+   const center=P(...cellCenter(selected.a));
+   if(dot[0]>=0&&dot[0]<=CW&&dot[1]>=5&&dot[1]<=CH-5){
+    for(let dx of [1,-1])for(let dy of [-34,32,-62,62,0])for(let extra of [28,68,108]){
+     let x=dot[0]+dx*(w/2+extra),y=dot[1]+dy;
+     if(y<65||y>CH-58||x<w/2+3||x>CW-w/2-3)continue;
+     let score=overlap(x,y,w,h)?120:0;
+     if(atOrigin&&Math.abs(x-O[0])<w/2+18)score+=28;
+     score+=Math.abs(dy+28)*.3+extra*.22+(dx<0?2:0);
+     if(dx*(center[0]-dot[0])>0&&Math.abs(center[1]-y)<scale*.65)score+=40;
+     if(cut!==null&&y<120&&x<310)score+=150;
+     if(score<best){best=score;pick=[x,y]}
+    }
+    if(pick&&best<115){
+      let end=[pick[0]+(pick[0]>dot[0]?-1:1)*w*.5,pick[1]];
+      ln(dot,end,'#fff',3);ln(dot,end,'#173b55',1.6);
+      badge(label,...pick,w,h,'#183b54','#fff',fs);
+    }
+    if(!grid||Math.hypot(dot[0]-O[0],dot[1]-O[1])>12){
+     ctx.beginPath();ctx.arc(...dot,4.6,0,2*pi);ctx.fillStyle='#fefcb8';ctx.fill();ctx.strokeStyle='#153348';ctx.lineWidth=2;ctx.stroke()
+    }
+   }
+  }
+ }
+ if(pin)showHit(pin);
+}
+function hit(x,y){
+ for(let i=hits.length-1;i>=0;i--){
+  let f=hits[i],[a,b,c,d]=f.pts,xx=x-a[0],yy=y-a[1],ux=b[0]-a[0],uy=b[1]-a[1],vx=d[0]-a[0],vy=d[1]-a[1],det=ux*vy-uy*vx;
+  let u=(xx*vy-yy*vx)/det,v=(ux*yy-uy*xx)/det;
+  if(u>=0&&u<=1&&v>=0&&v<=1)return f
+ }
+ return null
+}
+function showHit(f){
+ const h=$('hover');
+ if(!f){h.hidden=true;return}
+ let [x,y]=proj(...cellCenter(f.q));
+ if(x<0||x>CW||y<0||y>CH){h.hidden=true;return}
+ h.textContent=tuple(f.q)+'  ·  '+types[f.m][0];h.hidden=false;h.style.left=Math.min(CW-h.offsetWidth-5,Math.max(5,x-h.offsetWidth/2))+'px';
+ h.style.top=(y<110?y+20:y-38-Math.min(50,paintScale*.6))+'px';
+}
+
+
+let timer=0,picking=null,pointBasis=null,gridPlane=0;
+function pickMode(k){
+ picking=picking===k?null:k;
+ for(let t of ['a','b'])$('pick'+t).classList.toggle('on',picking===t);
+ $('pickHint').hidden=!picking;cv.style.cursor=picking?'crosshair':'';
+ if(picking)$('pickHint').textContent=picking.toUpperCase()+' 위치를 선택하세요. 눈금에서는 Y를 유지합니다.  (Esc 취소)'
+}
+function clickPick(x,y,f){
+ if(!picking||!op())return;
+ let k=picking,z=selected[k],v;
+ if(f)v=f.q.slice();
+ else{
+  let h=gridPlane,O=proj(0,h,0),a=proj(1,h,0),b=proj(0,h,1);
+  let u=a[0]-O[0],w=a[1]-O[1],l=b[0]-O[0],r=b[1]-O[1],det=u*r-w*l;
+  if(Math.abs(det)<.000001){say('눈금에 찍으려면 위 또는 입체 보기를 선택하세요.');return}
+  const cell=n=>Math.floor(n+1e-8);
+  v=[cell(((x-O[0])*r-(y-O[1])*l)/det),z[1],cell(((y-O[1])*u-(x-O[0])*w)/det)]
+ }
+ let s=clone(state),o=s.ops[s.sel],point=shape(o)==='점'&&k==='a';
+ o[k]=o.ref==='pos'?subVec(v,s.anchor):v;if(point)o.b=o.a.slice();
+ pickMode(null);commit(s)
+}
+function say(msg){
+ clearTimeout(timer);$('toast').textContent=msg;$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2450)
+}
+function stop(){
+ if(anim)cancelAnimationFrame(anim);
+ if(animActive){animActive=false; if(state.limit)$('curstep').textContent=state.limit===state.ops.length?'전체 '+state.limit+'단계':state.limit+' / '+state.ops.length+'  '+(state.ops[state.limit-1].name||types[state.ops[state.limit-1].m][0]);anim=0;$('replay').innerHTML=icon('play')+'다시 재생';drawSoon()}
+}
+function replay(single=false){
+ if(animActive){stop();return}
+ if(!state.ops.length)return;
+ if(state.limit!==state.ops.length&&!single){state.limit=state.ops.length;state.sel=state.limit-1;compose();refresh()}
+ if(frameId){cancelAnimationFrame(frameId);frameId=0}
+ let start=performance.now(),model=new Map(),i=0,j=0,speed=parts.length>1?800:1450;
+ if(single){i=state.sel;for(let k=0;k<i;k++)applyEd(model,parts[k].ed);speed=1300}
+ let len=single?i+1:state.limit,first=i;
+ animActive=true;pin=null;$('hover').hidden=true;$('replay').innerHTML=icon('stop')+'재생 멈춤';
+ function tick(t){
+  if(!animActive)return;
+  let run=Math.max(0,(t-start)/speed),goal=first+Math.floor(run);
+  while(i<len&&i<goal){applyEd(model,parts[i].ed,j);i++;j=0}
+  if(i===len){stop();refresh();return}
+  let n=Math.min(parts[i].ed.length,Math.floor(parts[i].ed.length*(run%1)*1.12)+1);
+  applyEd(model,parts[i].ed,j,n);j=n;
+  render(model);
+  if(!single&&parts.length>1)$('curstep').textContent=(i+1)+' / '+parts.length+'  '+(state.ops[i].name||types[state.ops[i].m][0]);
+  anim=requestAnimationFrame(tick)
+ }
+ anim=requestAnimationFrame(tick)
+}
+function commit(next,group='',resetView=false,keep=false,keepCode=false){
+ try{check(next)}catch(e){$(keepCode?'codeMsg':'error').textContent=e.message;return false}
+ $('error').textContent='';$('codeMsg').textContent='';
+ if(snap(next)===snap(state)){if(resetView){camera();cut=null;compose();refresh()}return true}
+ stop();
+ let time=Date.now();
+ if(!group||group!==groupKey||time-groupTime>950){
+    undoStack.push(clone(state));if(undoStack.length>150)undoStack.shift()
+ }
+ groupKey=group;groupTime=time;redoStack=[];state=next;
+ if(resetView){camera();cut=null}
+ else if(!keep){cam.dx=cam.dy=0;cam.zoom=1}
+ compose();refresh(keep,keepCode);return true
+}
+function historyStep(redo){
+ let a=redo?redoStack:undoStack,b=redo?undoStack:redoStack;
+ if(!a.length)return;
+ stop();b.push(clone(state));let before=state.lesson;state=a.pop();groupKey=null;
+ if(before!==state.lesson)camera();
+ cut=null;cam.focus=false;$('error').textContent='';$('codeMsg').textContent='';compose();refresh();say(redo?'변경을 되살렸습니다.':'이전 상태로 돌아왔습니다.')
+}
+function selectIndex(i,upto=false){
+ if(!state.ops.length)return;stop();groupKey=null;
+ state.sel=Math.min(state.ops.length-1,Math.max(0,i));
+ state.limit=upto?state.sel+1:Math.max(state.limit,state.sel+1);
+ cam.dx=cam.dy=0;cam.zoom=1;cut=null;
+ $('error').textContent='';compose();refresh();
+}
+function switchTab(isCode){
+ if(!isCode&&$('codeMsg').textContent){say('입력 오류가 있어 마지막 유효한 명령을 표시합니다.');$('codeMsg').textContent=''}
+ $('edit').hidden=isCode;$('coding').hidden=!isCode;
+ $('tabBlocks').classList.toggle('on',!isCode);$('tabCode').classList.toggle('on',isCode);
+ if(isCode)$('source').value=python();
+ groupKey=null
+}
+function setOp(fn){
+ let s=clone(state);if(!s.ops.length)s.ops=[cmd([0,0,0],[0,0,0])],s.limit=1,s.sel=0;
+ fn(s.ops[s.sel],s);return commit(s)
+}
+function diagram(math){
+ let s='<section>'+(math?'수학의 입체 좌표':'마인크래프트 좌표')+'<svg viewBox="0 0 350 276" role="img" aria-label="입체 좌표축 비교">';
+ let line=(a,b,c,w=1)=>'<path d="M'+a.join(' ')+'L'+b.join(' ')+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+ let p=(x,z)=>[175+12*(x-z),138+5*(x+z)];
+ for(let i=-5;i<=5;i++)s+=line(p(i,-5),p(i,5),'#a7baaa')+line(p(-5,i),p(5,i),'#a7baaa');
+ for(let i of [-1,1]){
+  for(let j=0;j<3;j++){
+   let [dx,dy,k,sign]=[[138,57,0,math?1:-1],[0,-104,math?2:1,1],[-138,57,math?1:2,-1]][j],col=colors[k];
+   let e=[175+i*dx,138+i*dy];s+=line([175,138],e,col,2.6);
+   s+='<path transform="translate('+e.join(' ')+') rotate('+(Math.atan2(i*dy,i*dx)*180/pi)+')" d="M4 0 -8 -4 -8 4Z" fill="'+col+'"/>';
+   s+='<text text-anchor="middle" x="'+(175+i*dx*1.15)+'" y="'+(144+i*dy*1.15)+'" font-size="18" fill="'+col+'">'+(sign*i>0?'+':'−')+axes[k]+'</text>'
+  }
+ }
+ return s+'<circle cx="175" cy="138" r="6" stroke="#222" stroke-width="2" fill="#ffdd59"/><rect x="94" y="127" fill="#ffdf72" width="69" height="21"/><text x="128" y="142" font-size="13" text-anchor="middle">(0, 0, 0)</text></svg></section>'
+}
+function init(){
+ $('compareViews').innerHTML=diagram(true)+diagram(false);
+ $('compare').onclick=()=>$('comparison').showModal();
+ $('originDemo').onclick=()=>{$('comparison').close();zeroView=false;grid=tags=true;for(let id of ['grid','tags']){$(id).classList.add('on');$(id).setAttribute('aria-pressed',true)}commit(lesson(0),'',true);switchTab(false)};
+ $('examples').innerHTML=lessonNames.map((t,i)=>(i===5?'<span class="sep"></span>':'')+'<button data-l="'+i+'">'+navicon(i)+t+'</button>').join('');
+ $$('#examples button').forEach((b,i)=>b.onclick=()=>{
+  stop();let n=lesson(i);
+  zeroView=false;if(i===5||i===6){n.sel=0;n.limit=n.ops.length}
+  if(commit(n,'',true)){if(i===4){cut=3;updateLayer();drawSoon()}$('edit').scrollTop=0; $('source').value=python();replay(false)}
+ });
+ for(let t of ['a','b']){
+  $('coords').insertAdjacentHTML('beforeend','<button class="ab '+t+'" id="pick'+t+'" title="그림에서 좌표 선택"><b>'+t.toUpperCase()+'</b>'+(t==='a'?'시작':'끝')+'</button>');
+  for(let i=0;i<3;i++){
+   let id=t+i,label=(t==='a'?'시작 ':'끝 ')+axes[i];
+   $('coords').insertAdjacentHTML('beforeend','<div class="num"><input type="text" inputmode="text" id="'+id+'" aria-label="'+label+'" autocomplete="off"><span><button tabindex="-1" data-adj="'+id+'" data-v="1" aria-label="'+label+' 증가">+</button><button tabindex="-1" data-adj="'+id+'" data-v="-1" aria-label="'+label+' 감소">−</button></span></div>');
+  }
+ }
+ for(let k of ['a','b'])$('pick'+k).onclick=()=>pickMode(k);
+ $('originToggle').onclick=()=>{zeroView=!zeroView;cam.dx=cam.dy=0;cam.zoom=1;cam.focus=false;drawSoon()};
+ $('near').onclick=()=>{stop();cam.focus=!cam.focus;zeroView=false;cam.dx=cam.dy=0;cam.zoom=1;drawSoon()};
+ $('pal').innerHTML=mats.map(m=>'<button title="'+types[m][0]+'" aria-label="'+types[m][0]+'" data-m="'+m+'">'+cube(m)+'</button>').join('');
+ $$('#pal button').forEach(b=>b.onclick=()=>setOp(o=>{o.m=b.dataset.m;o.name=''}));
+ $$('.num input,#anchorBar input').forEach(inp=>{
+   inp.addEventListener('focus',()=>inp.select());
+   inp.oninput=()=>readCoords(inp);
+   inp.onblur=()=>{if($('error').textContent){say($('error').textContent);$('error').textContent=''}if(op())inp.value=valOf(inp.id)};
+   inp.onkeydown=e=>{
+    if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();changeNum(inp.id,(e.key==='ArrowUp'?1:-1)*(e.shiftKey?10:1))}
+    if(e.key==='Enter'){inp.blur();groupKey=null}
+   };
+ });
+ $$('.num button').forEach(b=>{b.onclick=()=>changeNum(b.dataset.adj,+b.dataset.v)});
+ $('mode').onchange=()=>setOp(o=>{o.mode=$('mode').value;o.name=''});
+ $('posMode').onchange=()=>setOp((o,s)=>{
+  let a=$('posMode').value;if(o.ref!==a){
+   for(let k of ['a','b'])o[k]=a==='pos'?subVec(o[k],s.anchor):addVec(o[k],s.anchor);o.ref=a
+  }
+ });
+ $('add').onclick=()=>{
+   let s=clone(state);s.ops.push(op()?{...clone(op()),name:''}:cmd([0,0,0],[0,0,0]));s.sel=s.ops.length-1;s.limit=s.ops.length;
+   if(commit(s))say(s.ops.length>1?'명령을 복사했습니다. 새 좌표나 재료를 바꿔 보세요.':'원점에 첫 블록을 놓았습니다.')
+ };
+ $('clear').onclick=()=>commit({ops:[],sel:0,limit:0,anchor:[0,0,0],lesson:-1},'',true);
+ $('undo').onclick=()=>historyStep(false);$('redo').onclick=()=>historyStep(true);
+ $('replay').onclick=()=>replay(false);
+ $('step').onclick=()=>selectIndex(state.limit===state.ops.length?0:state.limit,true);
+ $('first').onclick=()=>selectIndex(0,true);$('prev').onclick=()=>selectIndex(state.limit-2,true);$('next').onclick=()=>selectIndex(state.limit,true);
+ $('allSteps').onclick=()=>selectIndex(state.ops.length-1,true);
+ $('tabCode').onclick=()=>switchTab(true);$('tabBlocks').onclick=()=>switchTab(false);
+ $('source').oninput=readCode;$('apply').onclick=()=>{if(readCode())replay()};
+ $('restore').onclick=()=>{$('source').value=python();$('codeMsg').textContent='';groupKey=null};
+ $('copy').onclick=async()=>{
+  if(!readCode())return;
+  let text=python();
+  try{await navigator.clipboard.writeText(text);say('MakeCode Python 코드를 복사했습니다.')}
+  catch(e){$('source').value=text;$('source').select();say(document.execCommand('copy')?'코드를 복사했습니다.':'Ctrl+C로 선택한 코드를 복사하세요.')}
+ };
+ $('files').onclick=()=>$('project').showModal();$('help').onclick=()=>$('guide').showModal();
+ $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+ $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{say('브라우저에서 F11을 눌러 주세요.')}};
+ $('save').onclick=()=>download('좌표_건축실.json',snap({format:'xyz-1',state}));
+ $('savePy').onclick=$('exportPy').onclick=()=>{if($('coding').hidden||readCode())download('coordinate_build.py',python())};
+ $('png').onclick=()=>{stop();render(map);let c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;let x=c.getContext('2d');x.fillStyle='#f2f7ff';x.fillRect(0,0,c.width,c.height);x.drawImage(cv,0,0);c.toBlob(b=>download('좌표_그림.png',b))};
+ $('open').onclick=()=>$('file').click();
+ $('file').onchange=async e=>{
+   try{
+    let f=e.target.files[0];if(!f)return;if(f.size>400000)throw Error();
+    let d=JSON.parse(await f.text()),s=d.state;if(d.format!=='xyz-1'||!Number.isInteger(s.lesson)||s.lesson< -1||s.lesson>6)throw Error();
+    check(s);
+    let ops=s.ops.map(o=>cmd(o.a,o.b,o.m,o.mode,String(o.name||'').slice(0,32),o.ref));
+    commit({ops,anchor:s.anchor,sel:0,limit:ops.length,lesson:s.lesson},'',true);
+    $('project').close();switchTab(false);say('작업을 불러왔습니다.')
+   }catch{say('좌표 건축실에서 저장한 JSON 파일을 선택하세요.');$('project').close()}finally{$('file').value=''}
+ };
+ window.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
+  if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){
+   e.preventDefault();historyStep(e.key.toLowerCase()==='y'||e.shiftKey)
+  }else if(e.key==='Escape'){stop();pickMode(null);pin=null;showHit(null)}
+  else if(!['TEXTAREA','INPUT','SELECT','BUTTON'].includes(e.target.tagName)&&state.ops.length>1&&['ArrowLeft','ArrowRight'].includes(e.key)){
+   e.preventDefault();selectIndex(state.limit+(e.key==='ArrowRight'?0:-2),true)
+  }
+ });
+ initCam();new ResizeObserver(resize).observe($('stage'));camera();compose();refresh();resize()
+}
+function valOf(id){return id[0]==='p'?state.anchor['xyz'.indexOf(id[1])]:op()[id[0]][+id[1]]}
+function changeNum(id,v){
+ let inp=$(id);inp.value=valOf(id)+v;
+ if(!readCoords(inp,false)){inp.value=valOf(id);say($('error').textContent);$('error').textContent=''}
+}
+function readCoords(inp,coalesce=true){
+ let s=clone(state);if(!op())return;
+ const id=inp.id,x=inp.value.trim().replace(/−/g,'-');
+ if(!/^[+-]?\d+$/.test(x)){$('error').textContent='좌표는 음수, 0, 양의 정수로 입력하세요.';return false}
+ if(id[0]==='p')s.anchor['xyz'.indexOf(id[1])]=Number(x);
+ else{
+ let t=s.ops[s.sel],lock=id[0]==='a'&&shape(t)==='점';
+ t[id[0]][+id[1]]=Number(x);if(lock){t.b=t.a.slice();$('b'+id[1]).value=x}
+}
+ return commit(s,coalesce?id:'',false,true)
+}
+function readCode(){
+ try{
+  let src=$('source').value;
+  if(src===python()){$('codeMsg').textContent='';return true}
+  let ops=parse(src);
+  let n=ops.findIndex((o,i)=>!state.ops[i]||snap({...state.ops[i],name:''})!==snap(o));
+  if(n<0&&ops.length===state.ops.length){$('codeMsg').textContent='';return true}
+  return commit({...state,ops,sel:Math.max(0,n<0?ops.length-1:n),limit:ops.length},'py',false,false,true);
+ }catch(e){$('codeMsg').textContent=e.message;return false}
+}
+function download(name,content){
+ let u=URL.createObjectURL(content instanceof Blob?content:new Blob([content],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);
+ if($('project').open)$('project').close()
+}
+
+
+function refresh(keep=false,keepCode=false){
+ let o=op(),s=state,n=s.ops.length;
+ if(picking)pickMode(null);
+ $('picka').disabled=$('pickb').disabled=!o;
+ $('pinNote').textContent=o&&shape(o)==='점'?'A와 B는 블록 주소입니다. A를 바꾸면 한 블록이 이동해요.':'A 또는 B를 누른 뒤 눈금에서 위치를 찍어 보세요.';
+ $('undo').disabled=!undoStack.length;$('redo').disabled=!redoStack.length;
+ $$('#examples button').forEach((b,i)=>{
+ let active=n===1&&o.mode==='REPLACE'?['점','선','평면','입체'][i]===shape(o):n===1&&i===4&&o.mode==='OUTLINE'||n>1&&s.lesson===i&&i>=5;
+ b.classList.toggle('ins',active);b.setAttribute('aria-pressed',!!active)
+ });
+ $('title').textContent=o&&shape(o)==='점'?'블록 놓기':'블록 채우기';
+ $$('.num input,.num button,#mode,#posMode,#replay,#clear,#pal button').forEach(b=>b.disabled=!n);
+ $('anchorBar').hidden=!o||o.ref!=='pos';
+ $('posMode').value=o?o.ref:'world';$('mode').value=o?o.mode:'REPLACE';
+ $('matName').textContent=o?types[o.m][0]:'';
+ $$('#pal button').forEach(b=>{let on=!!o&&o.m===b.dataset.m;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ if(!keep)$$('.num input,#anchorBar input').forEach(i=>i.value=o?valOf(i.id):'');
+ if(o&&o.ref==='pos')$('converted').textContent='월드 '+tuple(selected.a)+' → '+tuple(selected.b);
+ $('playStrip').hidden=n<2;$('tip').hidden=n>=2;$('prev').disabled=s.limit<=1;$('next').disabled=s.limit>=n;
+ $('curstep').textContent=s.limit===n?'전체 '+n+'단계':s.limit+' / '+n+'  '+(s.limit?(s.ops[s.limit-1].name||types[s.ops[s.limit-1].m][0]):'');
+ $('total').textContent='('+n+')';$('step').disabled=n<2;
+ $('step').innerHTML=icon('step',16)+(n>1&&s.limit<n?'다음 단계':'한 단계씩');
+ $('listHint').textContent=!o?'새 명령을 추가해 보세요.':n===1?'명령 추가로 현재 블록 위에 다른 모양을 놓을 수 있어요.':'명령을 눌러 수정하고 화살표로 순서를 바꾸세요.';
+ let prevScroll=$('edit').scrollTop;
+ $('commands').innerHTML=s.ops.map((a,i)=>{
+ let nm=a.name||shape(a)+' · '+types[a.m][0],esc=nm.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ let btn=(act,t,ic,dis)=>'<button data-act="'+act+'" class="ico '+act+'" title="'+t+'" aria-label="'+(i+1)+'번 '+t+'" '+(dis?'disabled':'')+'>'+icon(ic,16)+'</button>';
+ return '<div class="op '+(i===s.sel?'cur ':'')+(i>=s.limit?'future':'')+'" data-id="'+i+'"><button data-act="pick" class="opsel"><span class="opnum">'+(i+1)+'</span>'+cube(a.m,24)+'<span>'+esc+'<small>'+tuple(a.a)+(shape(a)==='점'?'':' → '+tuple(a.b))+'</small></span></button>'+(n===1?'':btn('up','위로','up',i===0)+btn('down','아래로','lower',i===n-1))+btn('del','명령 삭제','close',false)+'</div>'
+ }).join('');
+ $('edit').scrollTop=prevScroll;
+ $('commands').onclick=e=>{
+   let b=e.target.closest('button');if(!b)return;let i=+b.closest('.op').dataset.id,a=b.dataset.act;
+   if(a==='pick'){selectIndex(i);if($('edit').scrollTop>100)$('edit').scrollTop=0;return}
+   let v=clone(s);
+   if(a==='del'){v.ops.splice(i,1);v.sel=Math.max(0,Math.min(i,v.ops.length-1))}
+   else{let j=i+(a==='up'?-1:1);v.ops.splice(j,0,v.ops.splice(i,1)[0]);v.sel=j}
+   v.limit=v.ops.length;commit(v)
+ };
+ if(!keepCode)$('source').value=python();
+ $('codeHelp').textContent='새 평지에서 C → MakeCode → Python에 붙여넣고 실행 후 채팅에 go를 입력하세요. '+(s.ops.some(k=>k.ref==='pos')?'상대 좌표는 실행할 때의 플레이어 위치가 기준입니다.':'월드의 실제 Y 높이를 확인하세요.')+(s.ops.some(k=>k.mode==='FRAME')?' 뼈대는 여러 선으로 변환됩니다.':'')
+}
+function initCam(){
+ $$('#view [data-view]').forEach(b=>b.onclick=()=>{stop();camera(+b.dataset.view);drawSoon()});
+ $('fit').onclick=()=>{stop();camera();pin=null;showHit(null);drawSoon()};
+ for(let id of ['grid','tags'])$(id).onclick=()=>{
+  let v=id==='grid'?(grid=!grid):(tags=!tags);$(id).setAttribute('aria-pressed',v);$(id).classList.toggle('on',v);drawSoon()
+ };
+ $('slice').onclick=()=>{stop();cut=cut===null?Math.floor((bounds.lo[1]+bounds.hi[1])/2):null;pin=null;showHit(null);updateLayer();drawSoon()};
+ $('uncut').onclick=()=>{cut=null;updateLayer();drawSoon()};
+ $('level').oninput=()=>{stop();cut=+$('level').value;pin=null;showHit(null);updateLayer();drawSoon()};
+ function zoom(scale,x=CW/2,y=CH/2){stop();let z=cam.zoom;cam.zoom=Math.max(.25,Math.min(45,z*scale));let ratio=cam.zoom/z;cam.dx=cam.dx*ratio+(1-ratio)*(x-CW/2);cam.dy=cam.dy*ratio+(1-ratio)*(y-CH/2);drawSoon()}
+ $('minus').onclick=()=>zoom(.8);$('plus').onclick=()=>zoom(1.25);
+ cv.onwheel=e=>{e.preventDefault();zoom(Math.exp(-Math.sign(e.deltaY)*.14),e.offsetX,e.offsetY)};
+ let touches=new Map(),drag=null,pinch=0;
+ const dist=()=>{let [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)};
+ cv.oncontextmenu=e=>e.preventDefault();
+ cv.onpointerdown=e=>{
+  cv.setPointerCapture(e.pointerId);touches.set(e.pointerId,{x:e.clientX,y:e.clientY});drag={x:e.clientX,y:e.clientY,dx:0,pan:e.shiftKey||e.button===2};
+  if(touches.size===2)pinch=dist()
+ };
+ cv.onpointermove=e=>{
+  if(!touches.has(e.pointerId)){if(!pin&&!animActive)showHit(hit(e.offsetX,e.offsetY));return}
+  touches.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!drag)return;
+  if(touches.size>1){let size=dist();if(size&&pinch)zoom(size/pinch);pinch=size;drag.dx=99;return}
+  let dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  drag.dx+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;
+  if(drag.dx<3)return;
+  stop();showHit(null);
+  if(drag.pan){cam.dx+=dx;cam.dy+=dy}
+  else{cam.az-=dx*.009;cam.el=Math.max(.08,Math.min(pi/2,cam.el+dy*.009));cam.view=-1;viewButtons()}
+  drawSoon()
+ };
+ cv.onpointerup=e=>{
+ if(drag&&drag.dx<5&&!animActive){let f=hit(e.offsetX,e.offsetY);if(picking){clickPick(e.offsetX,e.offsetY,f);touches.delete(e.pointerId);drag=null;return}pin=f&&(!pin||join(pin.q)!==join(f.q))?f:null;showHit(pin)}
+ touches.delete(e.pointerId);drag=null
+ };
+ cv.onpointercancel=()=>{touches.clear();drag=null};cv.onpointerleave=()=>{if(!pin)showHit(null)}
+}
+init();
+</script></body></html>

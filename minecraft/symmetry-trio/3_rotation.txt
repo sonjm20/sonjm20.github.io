@@ -1,0 +1,509 @@
+# ============================================================
+# 수학 대칭 탐험 — 회전대칭 도형 정원 (초등 5~6학년 중심)
+# Minecraft Education > C > MakeCode > Python
+# 새 크리에이티브 평지 월드의 중앙 지면에 서서 실행 후 build 입력.
+# 각 파일은 독립된 전체 코드입니다. 한 번에 하나만 붙여 넣으세요.
+#
+# 산맥 포함 정확히 300x300. X/Z 기준점 -150..149.
+# build/step1은 Y+1..+60을 지우고 지면 아래 2칸까지 교체합니다.
+# 기존 학교/다른 맵은 새 월드를 사용하여 보존하세요.
+# 대칭 중심은 기준 블록과 인접 3블록이 만나는 모서리입니다.
+# 수학 좌표 중심은 (X=-0.5, Z=-0.5). 반사는 x -> -x-1.
+#
+# build 전체 / step1 땅·산 / step2 배치·예시 / step3 입체 모형
+# task 중앙 활동판 일부 비우기 / answer 중앙 예시 복원
+# task/answer는 중앙 64x64 판과 그 위 20칸의 작품을 지웁니다.
+# 바깥 학생 작업장 4곳은 task/answer로 지워지지 않습니다.
+# lesson 활동 안내 / view 공중 / center 중앙 / plot1~plot4 작업장
+# stop 중단 / here 기준점 재설정 / help 도움말
+# ============================================================
+
+DESIGN = 3
+LOAD_DELAY = 500
+ox = 0
+oy = 0
+oz = 0
+origin_ready = False
+site_ready = False
+plan_ready = False
+busy = False
+cancelled = False
+failed = False
+camera_x = 10000
+camera_z = 10000
+
+
+
+def point(x, y, z):
+    return world(ox + x, oy + y, oz + z)
+
+
+def set_origin():
+    global ox, oy, oz, origin_ready, site_ready, plan_ready, camera_x, camera_z
+    p = player.position()
+    ox = Math.floor(p.get_value(Axis.X))
+    oy = Math.floor(p.get_value(Axis.Y)) - 1
+    oz = Math.floor(p.get_value(Axis.Z))
+    origin_ready = False
+    site_ready = False
+    plan_ready = False
+    if oy < -62 or oy > 199:
+        player.say("지면에 서서 다시 실행하세요. 기준 지면 높이는 -62~199입니다.")
+        return
+    origin_ready = True
+    camera_x = 10000
+    camera_z = 10000
+    player.say("중앙 기준점: " + str(ox) + ", " + str(oy) + ", " + str(oz))
+
+
+def load_area(x, z):
+    global camera_x, camera_z
+    if abs(camera_x - x) > 24 or abs(camera_z - z) > 24:
+        player.teleport(point(x, 70, z))
+        camera_x = x
+        camera_z = z
+        loops.pause(LOAD_DELAY)
+
+
+def already_matches(material, x1, y1, z1, x2, y2, z2):
+    mx = Math.floor((x1 + x2) / 2)
+    my = Math.floor((y1 + y2) / 2)
+    mz = Math.floor((z1 + z2) / 2)
+    return blocks.test_for_block(material, point(x1, y1, z1)) and blocks.test_for_block(material, point(x2, y2, z2)) and blocks.test_for_block(material, point(mx, my, mz))
+
+
+def fill_box(material, x1, y1, z1, x2, y2, z2):
+    global cancelled, failed, camera_x, camera_z
+    if cancelled:
+        return
+    xa = min(x1, x2)
+    xb = max(x1, x2)
+    ya = min(y1, y2)
+    yb = max(y1, y2)
+    za = min(z1, z2)
+    zb = max(z1, z2)
+    for xx in range(xa, xb + 1, 32):
+        for zz in range(za, zb + 1, 32):
+            if cancelled:
+                return
+            xe = min(xx + 31, xb)
+            ze = min(zz + 31, zb)
+            mx = Math.floor((xx + xe) / 2)
+            mz = Math.floor((zz + ze) / 2)
+            load_area(mx, mz)
+            for yy in range(ya, yb + 1, 16):
+                if cancelled:
+                    return
+                ye = min(yy + 15, yb)
+                ok = blocks.fill(material, point(xx, yy, zz), point(xe, ye, ze), FillOperation.REPLACE)
+                if cancelled:
+                    return
+                if not ok:
+                    ok = already_matches(material, xx, yy, zz, xe, ye, ze)
+                if not ok:
+                    player.teleport(point(mx, 70, mz))
+                    camera_x = mx
+                    camera_z = mz
+                    loops.pause(1200)
+                    if cancelled:
+                        return
+                    ok = blocks.fill(material, point(xx, yy, zz), point(xe, ye, ze), FillOperation.REPLACE)
+                    if not ok:
+                        ok = already_matches(material, xx, yy, zz, xe, ye, ze)
+                    if not ok:
+                        cancelled = True
+                        failed = True
+                        player.say("배치 실패. 건축 권한 / 구역 로딩을 확인하세요.")
+                        player.say("좌표: " + str(ox + xx) + ", " + str(oy + yy) + ", " + str(oz + zz))
+                        return
+
+
+def clear_ground():
+    fill_box(AIR, -150, 1, -150, 149, 60, 149)
+    fill_box(STONE, -150, -2, -150, 149, -1, 149)
+    fill_box(STONE, -150, 0, -150, 149, 0, 149)
+
+
+def make_mountains():
+    # 가까운 30x30 구역 안에서 작업한 뒤 다음 구역으로 이동합니다.
+    for bx in range(-150, 150, 30):
+        for bz in range(-150, 150, 30):
+            if cancelled:
+                return
+            if bx == -150 or bx == 120 or bz == -150 or bz == 120:
+                for x in range(bx, bx + 30, 3):
+                    for z in range(bz, bz + 30, 3):
+                        if cancelled:
+                            return
+                        h = mountain_height(x + 1, z + 1)
+                        if h > 0:
+                            if h > 1:
+                                fill_box(STONE, x, 1, z, x + 2, h - 1, z + 2)
+                            top = GRASS
+                            if h > 16:
+                                top = ANDESITE
+                            if h > 31:
+                                top = SNOW
+                            fill_box(top, x, h, z, x + 2, h, z + 2)
+
+
+
+def mountain_height(x, z):
+    # 봉우리도 같은 변환으로 서로 대응합니다. 3x3 지형 칸의 중심을 사용.
+    u = abs(x + 0.5)
+    v = abs(z + 0.5)
+    a = max(u, v)
+    b = min(u, v)
+    edge = 149.5 - a
+    width = 24 + 3 * Math.sin(b / 21)
+    if edge >= width:
+        return 0
+    t = max(0, 1 - abs(edge - width * 0.4) / (width * 0.6))
+    peak = 26 + 8 * Math.sin(b / 17) + 6 * Math.cos(a / 23)
+    return max(1, Math.floor(peak * t * t + 2 * t))
+
+
+def point_seed(i, j):
+    if j >= 1 and j <= 2 and i >= 2 and i <= 10:
+        return CYAN_CONCRETE
+    if i >= 9 and i <= 10 and j >= 3 and j <= 5:
+        return CYAN_CONCRETE
+    if i >= 7 and i <= 8 and j >= 5 and j <= 6:
+        return ORANGE_CONCRETE
+    if i >= 3 and i <= 4 and j == 4:
+        return PURPLE_CONCRETE
+    return -1
+
+
+def quarter_seed(i, j):
+    if i >= 9 and i <= 13 and j >= 1 and j <= 2:
+        return CYAN_CONCRETE
+    if i >= 12 and i <= 13 and j >= 3 and j <= 6:
+        return CYAN_CONCRETE
+    if i >= 9 and i <= 11 and j >= 5 and j <= 6:
+        return ORANGE_CONCRETE
+    return -1
+
+
+def model_color(i, j):
+    # 16x16 활동 칸. 대응 칸은 색까지 같게 만듭니다.
+    if DESIGN == 1:
+        u = min(i, 15 - i)
+        if j >= 2 and j <= 7 and u >= 9 - j:
+            return CYAN_CONCRETE
+        if j >= 8 and j <= 12 and u >= 5:
+            return ORANGE_CONCRETE
+        return -1
+    if DESIGN == 2:
+        if j < 8:
+            return point_seed(i, j)
+        return point_seed(15 - i, 15 - j)
+    for turn in range(4):
+        color = quarter_seed(i, j)
+        if color != -1:
+            return color
+        old_i = i
+        i = 15 - j
+        j = old_i
+    return -1
+
+
+def is_given(i, j):
+    if DESIGN == 1:
+        return i < 8
+    if DESIGN == 2:
+        return j < 8
+    return i >= 8 and j < 8
+
+
+def board_floor(x, z, challenge):
+    i = Math.floor((x + 32) / 4)
+    j = Math.floor((z + 32) / 4)
+    lx = (x + 32) % 4
+    lz = (z + 32) % 4
+    # 한 활동 칸은 4x4블록. 색칠된 칸을 붙여 넓이와 둘레도 셀 수 있습니다.
+    color = LIGHT_GRAY_CONCRETE
+    if lx == 0 or lx == 3 or lz == 0 or lz == 3:
+        color = WHITE_CONCRETE
+    sample = model_color(i, j)
+    shown = sample != -1 and (not challenge or is_given(i, j))
+    if shown:
+        color = sample
+    if DESIGN == 1 and (x == -1 or x == 0) and not shown:
+        color = YELLOW_CONCRETE
+    if DESIGN != 1 and (x == -1 or x == 0) and (z == -1 or z == 0):
+        color = SEA_LANTERN
+    return color
+
+
+def layout_floor(x, z):
+    u = abs(x + 0.5)
+    v = abs(z + 0.5)
+    # 회전 맵은 팔각형 작업장. 나머지는 테두리 안쪽 64x64 작업장.
+    if DESIGN == 3:
+        a = abs(u - 78)
+        b = abs(v - 78)
+        if max(a, b) < 34 and a + b < 54:
+            if max(a, b) >= 32 or a + b >= 50:
+                return BLOCK_OF_QUARTZ
+            return LIGHT_GRAY_CONCRETE
+    if DESIGN != 3 and u >= 44 and u < 112 and v >= 44 and v < 112:
+        if u < 46 or u >= 110 or v < 46 or v >= 110:
+            return BLOCK_OF_QUARTZ
+        if DESIGN == 1:
+            if z < 0:
+                return LIGHT_GRAY_CONCRETE
+            return POLISHED_ANDESITE
+        if DESIGN == 2:
+            if (x < 0) == (z < 0):
+                return LIGHT_GRAY_CONCRETE
+            return POLISHED_ANDESITE
+        return LIGHT_GRAY_CONCRETE
+    if u < 32 and v < 32:
+        return board_floor(x, z, False)
+    if DESIGN == 1:
+        if u < 40 and v < 40:
+            if u < 1:
+                return YELLOW_CONCRETE
+            if u >= 38 or v >= 38:
+                return CYAN_CONCRETE
+            return WHITE_CONCRETE
+        if u < 1:
+            return YELLOW_CONCRETE
+    if DESIGN == 2:
+        if max(u, v) < 48 and u + v < 68:
+            if max(u, v) >= 45 or u + v >= 65:
+                return PURPLE_CONCRETE
+            return WHITE_CONCRETE
+    if DESIGN == 3:
+        if abs(u + v - 67) <= 1:
+            return CYAN_CONCRETE
+        r2 = u * u + v * v
+        if r2 <= 60 * 60:
+            if r2 >= 58 * 58:
+                return ORANGE_CONCRETE
+            if r2 <= 46 * 46:
+                return WHITE_CONCRETE
+    if u < 6 or v < 6:
+        return POLISHED_ANDESITE
+    return STONE
+
+
+def paint_area(xa, za, xb, zb, kind):
+    # 가까운 24x24 구역을 먼저 완성해 플레이어 이동을 줄입니다.
+    for bx in range(xa, xb + 1, 24):
+        for bz in range(za, zb + 1, 24):
+            xe = min(bx + 23, xb)
+            ze = min(bz + 23, zb)
+            for z in range(bz, ze + 1):
+                if cancelled:
+                    return
+                start = bx
+                material = layout_floor(bx, z)
+                if kind > 0:
+                    material = board_floor(bx, z, kind == 1)
+                for x in range(bx + 1, xe + 2):
+                    next_material = -1
+                    if x <= xe:
+                        next_material = layout_floor(x, z)
+                        if kind > 0:
+                            next_material = board_floor(x, z, kind == 1)
+                    if material != next_material:
+                        fill_box(material, start, 0, z, x - 1, 0, z)
+                        start = x
+                        material = next_material
+
+
+def rotated_fill(material, x1, y1, z1, x2, y2, z2, direction):
+    for turn in range(direction):
+        old_x1 = x1
+        old_x2 = x2
+        x1 = -z2 - 1
+        x2 = -z1 - 1
+        z1 = old_x1
+        z2 = old_x2
+    fill_box(material, x1, y1, z1, x2, y2, z2)
+
+
+def make_solid_models():
+    # 네 방향의 같은 정육면체 뼈대: 꼭짓점 8, 모서리 12, 면 6 관찰용.
+    for direction in range(4):
+        if cancelled:
+            return
+        rotated_fill(BLOCK_OF_QUARTZ, -16, 0, -113, 15, 0, -82, direction)
+        # 8개의 수평 모서리와 4개의 수직 모서리.
+        for y in range(0, 16, 15):
+            for x in range(-8, 8, 15):
+                rotated_fill(CYAN_CONCRETE, x, y, -105, x, y, -90, direction)
+            for z in range(-105, -89, 15):
+                rotated_fill(CYAN_CONCRETE, -8, y, z, 7, y, z, direction)
+        for x in range(-8, 8, 15):
+            for z in range(-105, -89, 15):
+                rotated_fill(CYAN_CONCRETE, x, 1, z, x, 14, z, direction)
+                rotated_fill(SEA_LANTERN, x, 0, z, x, 0, z, direction)
+                rotated_fill(SEA_LANTERN, x, 15, z, x, 15, z, direction)
+
+
+def make_board(challenge):
+    # 중앙 활동판만 초기화하며 바깥 학생 작품은 유지합니다.
+    fill_box(AIR, -32, 1, -32, 31, 20, 31)
+    kind = 2
+    if challenge:
+        kind = 1
+    paint_area(-32, -32, 31, 31, kind)
+
+
+def lesson():
+    if DESIGN == 1:
+        player.say("선대칭: 노란 선을 기준으로 접었을 때 겹치는 도형을 만드세요.")
+        player.say("task: 왼쪽 예시만 남김. 오른쪽을 같은 색·같은 거리로 완성하세요.")
+        player.say("대응점에서 축까지의 거리를 칸으로 세어 설명해 보세요.")
+    elif DESIGN == 2:
+        player.say("점대칭: 중앙 표시를 중심으로 180도, 반바퀴 돌려 겹쳐 보세요.")
+        player.say("task: 위쪽 예시만 남김. 아래쪽에 대응하는 도형을 완성하세요.")
+        player.say("대응점을 이은 선분의 한가운데가 대칭의 중심인가요?")
+    else:
+        player.say("회전 확장: 중심을 기준으로 90도, 한 바퀴의 1/4만큼 돌려 보세요.")
+        player.say("task: 오른쪽 위 예시만 남김. 나머지 세 부분을 완성하세요.")
+        player.say("90도 돌려 겹치면 180도 돌려도 겹칠까요? 반사도 될까요?")
+    player.say("활동 한 칸=4x4블록. 같은 색으로 칸 전체를 채우세요. answer는 중앙 예시 복원입니다.")
+    player.say("학생 작업장: plot1~plot4 / 정육면체 모형: 꼭짓점·모서리·면을 관찰하세요.")
+
+
+def run_job(part):
+    global busy, cancelled, failed, camera_x, camera_z, site_ready, plan_ready
+    if busy:
+        player.say("건축 중입니다. 중단은 stop입니다.")
+        return
+    if not origin_ready:
+        set_origin()
+    if not origin_ready:
+        return
+    if part >= 2 and not site_ready:
+        player.say("먼저 build 또는 step1을 실행하세요.")
+        return
+    if part >= 4 and not plan_ready:
+        player.say("먼저 build 또는 step2를 실행하세요.")
+        return
+    busy = True
+    cancelled = False
+    failed = False
+    camera_x = 10000
+    camera_z = 10000
+    if part == 0 or part == 1:
+        player.say("1/3 회색 바닥과 대칭 산맥")
+        site_ready = False
+        plan_ready = False
+        clear_ground()
+        if not cancelled:
+            make_mountains()
+        if not cancelled:
+            site_ready = True
+    if not cancelled and (part == 0 or part == 2):
+        player.say("2/3 학생 작업장과 대칭 도형")
+        plan_ready = False
+        paint_area(-120, -120, 119, 119, 0)
+        if not cancelled:
+            plan_ready = True
+    if not cancelled and (part == 0 or part == 3):
+        player.say("3/3 정육면체 관찰 모형")
+        make_solid_models()
+    if not cancelled and (part == 4 or part == 5):
+        make_board(part == 4)
+    busy = False
+    if cancelled:
+        if not failed:
+            player.say("중단했습니다. 같은 단계로 이어서 다시 생성할 수 있습니다.")
+        return
+    player.teleport(point(0, 2, 0))
+    player.say("완료! view 공중 / task 활동 시작 / lesson 수업 안내")
+    if part == 0 or part == 4:
+        lesson()
+
+
+def on_build():
+    run_job(0)
+player.on_chat("build", on_build)
+
+def on_step1():
+    run_job(1)
+player.on_chat("step1", on_step1)
+
+def on_step2():
+    run_job(2)
+player.on_chat("step2", on_step2)
+
+def on_step3():
+    run_job(3)
+player.on_chat("step3", on_step3)
+
+def on_task():
+    run_job(4)
+player.on_chat("task", on_task)
+
+def on_answer():
+    run_job(5)
+player.on_chat("answer", on_answer)
+
+def on_lesson():
+    lesson()
+player.on_chat("lesson", on_lesson)
+
+def on_stop():
+    global cancelled
+    if busy:
+        cancelled = True
+        player.say("중단 요청을 받았습니다.")
+player.on_chat("stop", on_stop)
+
+def on_here():
+    if busy:
+        player.say("건축 중에는 기준점을 바꿀 수 없습니다.")
+        return
+    set_origin()
+player.on_chat("here", on_here)
+
+def on_center():
+    if origin_ready and not busy:
+        player.teleport(point(0, 2, 0))
+player.on_chat("center", on_center)
+
+def on_view():
+    if origin_ready and not busy:
+        player.teleport(point(0, 120, 0))
+        player.say("크리에이티브 비행을 켜고 아래를 내려다보세요.")
+player.on_chat("view", on_view)
+
+def move_to_plot(index):
+    if origin_ready and not busy:
+        x = -78
+        z = -78
+        if index == 2 or index == 4:
+            x = 77
+        if index == 3 or index == 4:
+            z = 77
+        player.teleport(point(x, 2, z))
+
+def on_plot1():
+    move_to_plot(1)
+player.on_chat("plot1", on_plot1)
+
+def on_plot2():
+    move_to_plot(2)
+player.on_chat("plot2", on_plot2)
+
+def on_plot3():
+    move_to_plot(3)
+player.on_chat("plot3", on_plot3)
+
+def on_plot4():
+    move_to_plot(4)
+player.on_chat("plot4", on_plot4)
+
+def on_help():
+    player.say("전체 build / 단계 step1 -> step2 -> step3 / 중단 stop / 새 기준점 here")
+    player.say("task 중앙 과제 / answer 중앙 예시 / lesson 안내 / view 공중 / center 중앙")
+    player.say("plot1~plot4 학생 작업장. task와 answer는 중앙 판만 다시 만듭니다.")
+player.on_chat("help", on_help)
+
+player.say("회전대칭 도형 정원 준비 완료. 새 빈 평지에서 build를 입력하세요.")

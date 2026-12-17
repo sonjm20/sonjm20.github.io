@@ -1,0 +1,682 @@
+# ============================================================
+# 신비한 대칭나라 / Minecraft Education > C > MakeCode > Python
+# 궁전 2개, 정원, 기하 도형 광장, 실제 NPC 8명, 퀴즈 8개를 담은 파일 하나.
+# 실제 바티칸/타지마할의 복제품이 아닌, 그 건축에서 영감을 받은 창작 맵입니다.
+#
+# [처음 만들기] 새 크리에이티브 평지 + 치트/건축 권한. 지면에 서서 ▶, kingdom.
+# 기준점 주위 X -80..80, Z -100..100 (161x201), Y -2..48을 교체합니다.
+# 기존 건축물이 없는 장소에서 사용하세요. 생성 중 이동은 구역 로딩용입니다.
+# 완료 메시지가 나올 때까지 기다리세요. stop으로 중단, kingdom으로 다시 생성.
+#
+# [퀴즈] NPC 5블록 이내로 다가가면 채팅에 문제가 나옵니다.
+# answer 6 처럼 정수 답을 입력. q는 다시 읽기, hint는 힌트, score는 진행도.
+# go 1 ~ go 8: NPC 앞으로 이동. home: 중앙. view: 공중 보기(비행을 먼저 켜세요).
+# resetquiz: 이 실행의 퀴즈 기록 초기화. 완성한 맵을 다시 만들지는 않습니다.
+#
+# [계속하기] anchor로 기준 좌표를 기록해 두세요.
+# 코드를 껐다 켜면 건물/NPC는 남지만 실행 메모리(기준점/점수)는 초기화됩니다.
+# 같은 맵에서 join X Y Z 입력: 기록한 '기준 지면' 좌표로 퀴즈만 다시 연결.
+# 이 코드를 실행한 현재 플레이어의 답만 채점합니다. 점수는 영구 저장되지 않습니다.
+# 멀티플레이에서는 각 학습자가 코드 실행 후 같은 좌표로 join 합니다.
+# 설치/이동/NPC 명령에는 권한이 필요합니다. 맵 복사본에서 개별 활동도 가능합니다.
+#
+# [NPC 방식] Education NPC를 실제로 소환합니다. 가까이 가면 코드가 채팅으로 출제.
+# 우클릭 기본 대화창에는 문제를 넣지 않습니다. 별도 행동 팩이 필요 없는 방식입니다.
+# NPC 소환이 거부되면 안내가 표시됩니다. 권한을 수정한 뒤 npcs로 다시 설치하세요.
+# NPC가 없더라도 go/q/answer로 지정된 학습 지점에서 문제를 풀 수 있습니다.
+#
+# 대칭축은 바닥 격자의 블록 '중심'을 지나는 선입니다. 궁전 본체는 좌우 대칭.
+# 도형 문제는 블록으로 근사한 원래의 수학적 도형에 대해 묻습니다.
+# ============================================================
+
+LOAD_DELAY = 650
+ox = 0
+oy = 0
+oz = 0
+ready = False
+built = False
+busy = False
+cancelled = False
+failed = False
+camera_x = 99999
+camera_z = 99999
+active = -1
+last_near = -1
+completed = [False, False, False, False, False, False, False, False]
+NPC_X = [-48, 48, -48, 48, -48, 48, -10, 10]
+NPC_Z = [30, 30, 0, 0, -30, -30, -36, 36]
+NPC_NAMES = ["SN1_거울지기", "SN2_직사각형학자", "SN3_정사각형기사", "SN4_삼각형요정", "SN5_별의항해사", "SN6_회전마법사", "SN7_물의정원사", "SN8_궁전건축가"]
+QUESTIONS = [
+    "1. 거울 문: 금색 대칭축에서 왼쪽 기둥 중심까지 6칸입니다. 대응하는 오른쪽 기둥 중심은 축에서 몇 칸 떨어져 있나요?",
+    "2. 직사각형 뜰: 가로와 세로의 길이가 다른 직사각형의 대칭축은 모두 몇 개인가요?",
+    "3. 정사각형 뜰: 정사각형의 대칭축은 대각선을 포함하여 모두 몇 개인가요?",
+    "4. 삼각형 뜰: 정삼각형이 아닌 이등변삼각형의 대칭축은 몇 개인가요? 블록 계단은 곧은 변으로 생각하세요.",
+    "5. 별의 좌표: 청록색 A는 중심 O에서 서쪽 4칸, 북쪽 2칸입니다. O에 대해 점대칭인 점은 O에서 동쪽으로 몇 칸 가야 하나요?",
+    "6. 회전 문양: 점대칭인 도형은 중심을 기준으로 몇 도 돌렸을 때 원래 도형과 겹치나요? 한 바퀴보다 작은 각도입니다.",
+    "7. 거울 연못: 두 대응점은 대칭축의 양쪽에서 각각 5칸씩 떨어져 있습니다. 두 점 사이의 거리는 몇 칸인가요?",
+    "8. 황금 궁전: 정면 중앙 문 왼쪽에 창문 4개가 있습니다. 좌우 대칭이 되게 오른쪽에도 창문을 만들면 창문은 모두 몇 개인가요?"
+]
+ANSWERS = [6, 2, 4, 1, 4, 180, 10, 8]
+HINTS = [
+    "접었을 때 겹치는 대응점은 대칭축까지의 거리가 같습니다.",
+    "가로와 세로로 한 번씩 접어 보세요. 길이가 다르면 대각선 접기는 겹치지 않습니다.",
+    "가로, 세로 방향뿐 아니라 꼭짓점과 꼭짓점을 잇는 선도 생각하세요.",
+    "위 꼭짓점과 밑변의 가운데를 잇는 선을 떠올려 보세요.",
+    "점대칭에서는 중심까지의 거리는 같고 방향은 반대입니다. 북쪽은 남쪽으로 바뀝니다.",
+    "반 바퀴 회전입니다. 한 바퀴는 360도입니다.",
+    "한 점에서 축까지 5칸, 축에서 다른 점까지 다시 5칸입니다.",
+    "왼쪽 4개와 오른쪽 4개를 더하세요. 중앙 문은 창문에서 제외합니다."
+]
+EXPLANATIONS = [
+    "대응점은 대칭축에서 같은 거리에 있습니다. 6칸과 6칸!",
+    "가로, 세로 2개입니다. 정사각형이 아닌 직사각형의 대각선은 대칭축이 아닙니다.",
+    "가로 1개, 세로 1개, 대각선 2개를 더하면 4개입니다.",
+    "정삼각형이 아닌 이등변삼각형은 꼭짓점과 밑변의 중점을 잇는 대칭축 1개입니다.",
+    "대응점은 동쪽 4칸, 남쪽 2칸에 있습니다. 중심 O는 두 점을 잇는 선분의 중점입니다.",
+    "점대칭은 중심을 기준으로 180도 회전하면 겹칩니다. 꼭 거울 대칭일 필요는 없습니다.",
+    "두 대응점 사이 거리는 5+5=10칸입니다. 대칭축이 그 선분을 수직으로 이등분합니다.",
+    "4+4=8개입니다. 창문의 위치, 크기, 모양도 서로 대응해야 합니다."
+]
+
+
+def point(x, y, z):
+    return world(ox + x, oy + y, oz + z)
+
+
+def say(message):
+    # @s만 대상으로 하여 다른 학생의 문제 창을 채팅으로 채우지 않습니다.
+    player.execute("tellraw @s {\"rawtext\":[{\"text\":\"" + message + "\"}]}")
+
+
+def load_area(x, z):
+    global camera_x, camera_z
+    if abs(camera_x - x) > 22 or abs(camera_z - z) > 22:
+        player.teleport(point(x + 0.5, 46, z + 0.5))
+        camera_x = x
+        camera_z = z
+        loops.pause(LOAD_DELAY)
+
+
+def matches(material, x1, y1, z1, x2, y2, z2):
+    return blocks.test_for_block(material, point(x1, y1, z1)) and blocks.test_for_block(material, point(x2, y2, z2)) and blocks.test_for_block(material, point(Math.floor((x1 + x2) / 2), Math.floor((y1 + y2) / 2), Math.floor((z1 + z2) / 2)))
+
+
+def box(material, x1, y1, z1, x2, y2, z2):
+    global cancelled, failed, camera_x, camera_z
+    if cancelled:
+        return
+    xa = min(x1, x2)
+    xb = max(x1, x2)
+    ya = min(y1, y2)
+    yb = max(y1, y2)
+    za = min(z1, z2)
+    zb = max(z1, z2)
+    for x in range(xa, xb + 1, 24):
+        for z in range(za, zb + 1, 24):
+            xe = min(x + 23, xb)
+            ze = min(z + 23, zb)
+            mx = Math.floor((x + xe) / 2)
+            mz = Math.floor((z + ze) / 2)
+            if cancelled:
+                return
+            load_area(mx, mz)
+            for y in range(ya, yb + 1, 16):
+                if cancelled:
+                    return
+                ye = min(y + 15, yb)
+                ok = blocks.fill(material, point(x, y, z), point(xe, ye, ze), FillOperation.REPLACE)
+                if not ok:
+                    ok = matches(material, x, y, z, xe, ye, ze)
+                if not ok and not cancelled:
+                    player.teleport(point(mx + 0.5, 46, mz + 0.5))
+                    camera_x = mx
+                    camera_z = mz
+                    loops.pause(1400)
+                    ok = blocks.fill(material, point(x, y, z), point(xe, ye, ze), FillOperation.REPLACE)
+                    if not ok:
+                        ok = matches(material, x, y, z, xe, ye, ze)
+                if not ok:
+                    cancelled = True
+                    failed = True
+                    say("건축 배치 실패: 권한과 구역 로딩을 확인한 뒤 kingdom으로 다시 시도하세요.")
+                    return
+
+
+def disk(material, cx, y, cz, radius):
+    for z in range(-radius, radius + 1):
+        width = Math.floor(Math.sqrt(radius * radius - z * z))
+        box(material, cx - width, y, cz + z, cx + width, y, cz + z)
+
+
+def frame(material, x1, z1, x2, z2, y):
+    box(material, x1, y, z1, x2, y, z1)
+    box(material, x1, y, z2, x2, y, z2)
+    box(material, x1, y, z1, x1, y, z2)
+    box(material, x2, y, z1, x2, y, z2)
+
+
+def dome(cx, cz, base_y, material, radii: List[number]):
+    for level in range(len(radii)):
+        radius = radii[level]
+        disk(material, cx, base_y + level, cz, radius)
+        if radius > 2:
+            disk(AIR, cx, base_y + level, cz, radius - 1)
+    top = base_y + len(radii)
+    box(GOLD_BLOCK, cx, top, cz, cx, top + 1, cz)
+    box(SEA_LANTERN, cx, top + 2, cz, cx, top + 2, cz)
+
+
+def column(cx, cz, bottom, height, material):
+    box(BLOCK_OF_QUARTZ, cx - 1, bottom, cz - 1, cx + 1, bottom, cz + 1)
+    box(material, cx, bottom + 1, cz, cx, bottom + height - 1, cz)
+    box(BLOCK_OF_QUARTZ, cx - 1, bottom + height, cz - 1, cx + 1, bottom + height, cz + 1)
+
+
+def topiary(x, z):
+    box(SMOOTH_SANDSTONE, x - 2, 1, z - 2, x + 2, 1, z + 2)
+    box(LOG_OAK, x, 2, z, x, 4, z)
+    box(GREEN_CONCRETE, x - 2, 4, z - 2, x + 2, 6, z + 2)
+    box(LIME_CONCRETE, x - 1, 7, z - 1, x + 1, 7, z + 1)
+
+
+def lamp(x, z):
+    box(BLOCK_OF_QUARTZ, x, 1, z, x, 3, z)
+    box(SEA_LANTERN, x, 4, z, x, 4, z)
+    box(GOLD_BLOCK, x, 5, z, x, 5, z)
+
+
+def make_land():
+    say("1/5 대칭나라의 땅과 산책길을 준비합니다.")
+    box(AIR, -80, 1, -100, 80, 48, 100)
+    box(STONE, -80, -2, -100, 80, -1, 100)
+    box(GRASS, -80, 0, -100, 80, 0, 100)
+    frame(SMOOTH_SANDSTONE, -77, -97, 77, 97, 0)
+    frame(BLOCK_OF_QUARTZ, -78, -98, 78, 98, 1)
+    frame(BLOCK_OF_QUARTZ, -78, -98, 78, 98, 2)
+    for entry_1 in [-76, 76]:
+        x = entry_1
+        for entry_2 in [-96, 96]:
+            z = entry_2
+            box(PURPUR_BLOCK, x - 3, 1, z - 3, x + 3, 8, z + 3)
+            box(BLOCK_OF_QUARTZ, x - 4, 9, z - 4, x + 4, 9, z + 4)
+            dome(x, z, 10, CYAN_CONCRETE, [3, 2, 1])
+    box(SMOOTH_SANDSTONE, -9, 0, -92, 9, 0, 98)
+    for entry_3 in [-30, 0, 30]:
+        z = entry_3
+        box(SMOOTH_SANDSTONE, -69, 0, z - 3, 69, 0, z + 3)
+    for entry_4 in [-48, 48]:
+        x = entry_4
+        box(SMOOTH_SANDSTONE, x - 3, 0, -55, x + 3, 0, 55)
+    box(AIR, -4, 1, 98, 4, 2, 98)
+    for entry_5 in [-7, 7]:
+        x = entry_5
+        box(PURPUR_BLOCK, x - 1, 1, 94, x + 1, 8, 96)
+        box(GOLD_BLOCK, x - 2, 9, 93, x + 2, 9, 97)
+    box(BLOCK_OF_QUARTZ, -7, 10, 94, 7, 11, 96)
+    for entry_6 in [-70, 70]:
+        x = entry_6
+        for entry_7 in [-82, -56, -27, 0, 27, 56, 82]:
+            z = entry_7
+            topiary(x, z)
+    for entry_8 in [-12, 12]:
+        x = entry_8
+        for entry_9 in [-88, -34, -18, 18, 34, 88]:
+            z = entry_9
+            lamp(x, z)
+
+
+def make_taj():
+    say("2/5 달빛 궁전: 흰 돔과 네 탑을 좌우 대칭으로 세웁니다.")
+    box(BLOCK_OF_QUARTZ, -30, 1, -85, 30, 1, -43)
+    box(CHISELED_QUARTZ_BLOCK, -28, 2, -83, 28, 2, -45)
+    # 두 단 계단: 남쪽에서 걸어서 입장할 수 있습니다.
+    box(BLOCK_OF_QUARTZ, -7, 1, -44, 7, 1, -42)
+    box(BLOCK_OF_QUARTZ, -7, 2, -45, 7, 2, -44)
+    box(BLOCK_OF_QUARTZ, -15, 3, -75, 15, 17, -53)
+    box(AIR, -14, 3, -74, 14, 16, -54)
+    for entry_10 in [-75, -53]:
+        z = entry_10
+        box(CYAN_STAINED_GLASS, -3, 5, z, 3, 12, z)
+        box(AIR, -3, 3, z, 3, 9, z)
+        box(AIR, -2, 10, z, 2, 11, z)
+        for entry_11 in [-11, -7, 7, 11]:
+            x = entry_11
+            box(CYAN_STAINED_GLASS, x - 1, 5, z, x + 1, 10, z)
+        for entry_12 in [-15, -5, 5, 15]:
+            x = entry_12
+            box(PILLAR_QUARTZ_BLOCK, x, 3, z, x, 17, z)
+    for entry_13 in [-15, 15]:
+        x = entry_13
+        for entry_14 in [-70, -64, -58]:
+            z = entry_14
+            box(CYAN_STAINED_GLASS, x, 5, z - 1, x, 11, z + 1)
+    frame(GOLD_BLOCK, -16, -76, 16, -52, 18)
+    dome(0, -64, 18, BLOCK_OF_QUARTZ, [7, 9, 10, 10, 9, 8, 7, 6, 4, 2, 1])
+    for entry_15 in [-21, 21]:
+        x = entry_15
+        for entry_16 in [-77, -51]:
+            z = entry_16
+            box(BLOCK_OF_QUARTZ, x - 2, 3, z - 2, x + 2, 9, z + 2)
+            dome(x, z, 10, BLOCK_OF_QUARTZ, [3, 3, 2, 1])
+    for entry_17 in [-27, 27]:
+        x = entry_17
+        for entry_18 in [-82, -46]:
+            z = entry_18
+            box(BLOCK_OF_QUARTZ, x - 1, 3, z - 1, x + 1, 22, z + 1)
+            for entry_19 in [8, 15, 22]:
+                y = entry_19
+                box(CHISELED_QUARTZ_BLOCK, x - 2, y, z - 2, x + 2, y, z + 2)
+            dome(x, z, 23, BLOCK_OF_QUARTZ, [2, 2, 1])
+    box(SEA_LANTERN, -1, 16, -65, 1, 16, -63)
+    box(BLOCK_OF_QUARTZ, -4, -1, -41, 4, 0, -14)
+    box(WATER, -3, 0, -40, 3, 0, -15)
+    # 대칭축에서 각각 5칸 떨어진 두 관찰점.
+    box(PINK_CONCRETE, -5, 0, -32, -5, 0, -32)
+    box(PINK_CONCRETE, 5, 0, -32, 5, 0, -32)
+    for entry_20 in [-27, 27]:
+        x = entry_20
+        for entry_21 in [-30, -16]:
+            z = entry_21
+            frame(BLOCK_OF_QUARTZ, x - 8, z - 5, x + 8, z + 5, 1)
+            box(GREEN_CONCRETE, x - 7, 1, z - 4, x + 7, 1, z + 4)
+            box(PINK_CONCRETE, x - 5, 2, z - 2, x - 4, 2, z + 2)
+            box(PINK_CONCRETE, x + 4, 2, z - 2, x + 5, 2, z + 2)
+            box(YELLOW_CONCRETE, x, 2, z - 2, x, 2, z + 2)
+
+
+def make_vatican():
+    say("3/5 황금 궁전: 중앙 돔, 여덟 창문, 대칭 회랑을 만듭니다.")
+    box(SMOOTH_SANDSTONE, -33, 1, 58, 33, 1, 85)
+    box(SMOOTH_SANDSTONE, -8, 1, 56, 8, 1, 58)
+    box(SMOOTH_SANDSTONE, -8, 1, 85, 8, 1, 87)
+    box(SANDSTONE, -29, 2, 62, 29, 16, 82)
+    box(AIR, -28, 2, 63, 28, 15, 81)
+    for entry_22 in [62, 82]:
+        z = entry_22
+        for entry_23 in [-23, -17, -11, -5, 5, 11, 17, 23]:
+            x = entry_23
+            box(CYAN_STAINED_GLASS, x - 1, 5, z, x + 1, 10, z)
+        box(AIR, -2, 2, z, 2, 9, z)
+        box(AIR, -1, 10, z, 1, 11, z)
+        for entry_24 in [-29, -26, -20, -14, -8, 8, 14, 20, 26, 29]:
+            x = entry_24
+            column(x, z - 1, 2, 13, PILLAR_QUARTZ_BLOCK)
+    for entry_25 in [4, 12, 17]:
+        y = entry_25
+        frame(BLOCK_OF_QUARTZ, -30, 61, 30, 83, y)
+    # 문을 가로지르는 장식띠는 입구 높이에서 다시 뚫습니다.
+    box(AIR, -2, 2, 61, 2, 9, 62)
+    box(AIR, -2, 2, 81, 2, 9, 83)
+    for level in range(6):
+        box(BLOCK_OF_QUARTZ, -10 + level * 2, 18 + level, 60, 10 - level * 2, 18 + level, 62)
+    dome(0, 73, 17, CYAN_CONCRETE, [9, 9, 9, 8, 8, 7, 6, 5, 4, 2, 1])
+    box(SEA_LANTERN, -1, 15, 72, 1, 15, 74)
+    # 좌우 회랑: 같은 좌표의 부호를 반전하여 배치합니다.
+    for entry_26 in [-1, 1]:
+        side = entry_26
+        for z in range(35, 59, 6):
+            x = side * (34 - Math.floor((z - 35) / 12) * 2)
+            column(x, z, 1, 8, PILLAR_QUARTZ_BLOCK)
+            box(SMOOTH_SANDSTONE, x - 2, 10, z - 3, x + 2, 10, z + 3)
+        box(SMOOTH_SANDSTONE, side * 21, 0, 35, side * 27, 0, 51)
+        disk(BLOCK_OF_QUARTZ, side * 24, 1, 44, 4)
+        disk(WATER, side * 24, 1, 44, 3)
+        box(BLOCK_OF_QUARTZ, side * 24, 2, 44, side * 24, 4, 44)
+        box(SEA_LANTERN, side * 24, 5, 44, side * 24, 5, 44)
+
+
+def court(cx, cz):
+    box(WHITE_CONCRETE, cx - 12, 0, cz - 12, cx + 12, 0, cz + 12)
+    frame(PURPUR_BLOCK, cx - 12, cz - 12, cx + 12, cz + 12, 0)
+
+
+def make_lessons():
+    say("4/5 도형 광장과 여덟 학습 지점을 꾸밉니다.")
+    disk(BLOCK_OF_QUARTZ, 0, 0, 0, 14)
+    disk(PURPUR_BLOCK, 0, 0, 0, 12)
+    for z in range(-10, 11):
+        width = 10 - abs(z)
+        box(CYAN_CONCRETE, -width, 0, z, width, 0, z)
+    box(GOLD_BLOCK, -10, 0, 0, 10, 0, 0)
+    box(GOLD_BLOCK, 0, 0, -10, 0, 0, 10)
+    box(SEA_LANTERN, -1, 0, -1, 1, 0, 1)
+    # 읽기용 기준점 서명. join이 다른 땅을 맵으로 잘못 인식하지 않게 합니다.
+    box(EMERALD_BLOCK, 0, -1, 0, 0, -1, 0)
+    box(LAPIS_LAZULI_BLOCK, 1, -1, 0, 1, -1, 0)
+    box(LAPIS_LAZULI_BLOCK, -1, -1, 0, -1, -1, 0)
+    for entry_27 in [-55, 55]:
+        x = entry_27
+        for entry_28 in [-48, -12, 48]:
+            z = entry_28
+            court(x, z)
+    # 1: 중심 간격이 정확히 6칸인 거울 기둥.
+    box(GOLD_BLOCK, -55, 0, 38, -55, 0, 58)
+    for entry_29 in [-61, -49]:
+        x = entry_29
+        column(x, 48, 1, 6, CYAN_CONCRETE)
+        box(SEA_LANTERN, x, 8, 48, x, 8, 48)
+    # 2: 가로와 세로 길이가 다른 직사각형. 그림 면의 대칭축은 2개.
+    box(YELLOW_CONCRETE, 47, 0, 44, 63, 0, 52)
+    # 3: 정사각형. 가로/세로/대각선, 총 네 대칭축.
+    box(CYAN_CONCRETE, -63, 0, -20, -47, 0, -4)
+    # 4: 정삼각형이 아닌 이등변삼각형. 세로 대칭축 하나.
+    for row in range(17):
+        half = Math.floor(row / 2)
+        box(PINK_CONCRETE, 55 - half, 0, -20 + row, 55 + half, 0, -20 + row)
+    # 5: 좌표 격자와 점대칭. A=(-4,-2), B=(4,2), 중심 O=(0,0).
+    for d in range(-10, 11, 2):
+        box(LIGHT_GRAY_CONCRETE, -65, 0, -48 + d, -45, 0, -48 + d)
+        box(LIGHT_GRAY_CONCRETE, -55 + d, 0, -58, -55 + d, 0, -38)
+    box(GRAY_CONCRETE, -65, 0, -48, -45, 0, -48)
+    box(GRAY_CONCRETE, -55, 0, -58, -55, 0, -38)
+    box(GOLD_BLOCK, -55, 0, -48, -55, 0, -48)
+    box(CYAN_CONCRETE, -59, 0, -50, -59, 0, -50)
+    box(PINK_CONCRETE, -51, 0, -46, -51, 0, -46)
+    # 6: 두 L자 조각은 180도 회전으로 겹칩니다.
+    box(CYAN_CONCRETE, 49, 0, -54, 57, 0, -52)
+    box(CYAN_CONCRETE, 49, 0, -51, 51, 0, -47)
+    box(CYAN_CONCRETE, 53, 0, -44, 61, 0, -42)
+    box(CYAN_CONCRETE, 59, 0, -49, 61, 0, -45)
+    box(GOLD_BLOCK, 55, 0, -48, 55, 0, -48)
+    # NPC 발판. 대응하는 장식 발판도 함께 두어 정원의 배치를 균형 있게 유지.
+    for entry_30 in [-48, 48]:
+        x = entry_30
+        for entry_31 in [-30, 0, 30]:
+            z = entry_31
+            frame(GOLD_BLOCK, x - 2, z - 2, x + 2, z + 2, 0)
+            box(SEA_LANTERN, x, 0, z, x, 0, z)
+    for entry_32 in [-10, 10]:
+        x = entry_32
+        for entry_33 in [-36, 36]:
+            z = entry_33
+            frame(GOLD_BLOCK, x - 2, z - 2, x + 2, z + 2, 0)
+            box(SEA_LANTERN, x, 0, z, x, 0, z)
+
+
+def npc_selector(i):
+    return "@e[type=npc,name=\"" + NPC_NAMES[i] + "\",x=" + str(ox + NPC_X[i]) + ",y=" + str(oy + 1) + ",z=" + str(oz + NPC_Z[i]) + ",r=5]"
+
+
+def install_npcs():
+    missing = 0
+    for i in range(8):
+        if cancelled:
+            return
+        load_area(NPC_X[i], NPC_Z[i])
+        exists = player.execute("testfor " + npc_selector(i))
+        if not exists:
+            command = "summon npc \"" + NPC_NAMES[i] + "\" " + str(ox + NPC_X[i] + 0.5) + " " + str(oy + 1) + " " + str(oz + NPC_Z[i] + 0.5)
+            ok = player.execute(command)
+            if not ok:
+                missing += 1
+    if missing > 0:
+        say("NPC " + str(missing) + "명 소환 실패. 치트/월드 빌더 권한을 확인하고 npcs를 입력하세요.")
+    else:
+        say("NPC 8명 배치 확인. 가까이 가면 채팅으로 대화를 시작합니다.")
+
+
+def reset_state():
+    global active, last_near
+    active = -1
+    last_near = -1
+    for i in range(8):
+        completed[i] = False
+
+
+def on_kingdom():
+    global ox, oy, oz, ready, built, busy, cancelled, failed, camera_x, camera_z
+    if busy:
+        say("지금 만드는 중입니다. 중단하려면 stop.")
+        return
+    if not ready:
+        p = player.position()
+        ox = Math.floor(p.get_value(Axis.X))
+        oy = Math.floor(p.get_value(Axis.Y)) - 1
+        oz = Math.floor(p.get_value(Axis.Z))
+        if oy < -62 or oy > 199:
+            say("지면에 서서 시작하세요. 기준 지면 Y는 -62~199 범위입니다.")
+            return
+        ready = True
+    busy = True
+    built = False
+    cancelled = False
+    failed = False
+    camera_x = 99999
+    camera_z = 99999
+    reset_state()
+    say("신비한 대칭나라 건축 시작. 구역 로딩을 위해 자동으로 이동합니다.")
+    make_land()
+    if not cancelled:
+        make_taj()
+    if not cancelled:
+        make_vatican()
+    if not cancelled:
+        make_lessons()
+    if not cancelled:
+        say("5/5 대칭나라의 안내 NPC를 배치합니다.")
+        install_npcs()
+    busy = False
+    if cancelled:
+        say("건축이 중단되었습니다. kingdom으로 같은 기준점에서 다시 만듭니다.")
+        return
+    built = True
+    player.teleport(point(0.5, 1, 10.5))
+    say("완성! NPC 8명의 문제를 풀고 빛의 인장을 모으세요. go 1로 첫 NPC에게 이동.")
+    show_anchor()
+
+
+def nearest():
+    p = player.position()
+    px = p.get_value(Axis.X) - ox
+    py = p.get_value(Axis.Y) - oy
+    pz = p.get_value(Axis.Z) - oz
+    if py < 0 or py > 5:
+        return -1
+    best = -1
+    best_distance = 25
+    for i in range(8):
+        dx = px - (NPC_X[i] + 0.5)
+        dz = pz - (NPC_Z[i] + 0.5)
+        distance = dx * dx + dz * dz
+        if distance <= best_distance:
+            best = i
+            best_distance = distance
+    return best
+
+
+def ask(i):
+    global active
+    active = i
+    if completed[i]:
+        say("[" + NPC_NAMES[i] + "] 이미 인장을 받았습니다. " + EXPLANATIONS[i])
+    else:
+        say("[" + NPC_NAMES[i] + "] " + QUESTIONS[i])
+        say("답: answer 숫자 / 힌트: hint / 다시 듣기: q")
+
+
+def watch_npcs():
+    global last_near
+    if built and not busy:
+        i = nearest()
+        if i != last_near:
+            last_near = i
+            if i >= 0:
+                ask(i)
+    loops.pause(700)
+
+
+def total_score():
+    count = 0
+    for i in range(8):
+        if completed[i]:
+            count += 1
+    return count
+
+
+def on_answer(value):
+    if busy or not built:
+        say("먼저 kingdom으로 만들거나 join으로 기존 맵에 연결하세요.")
+        return
+    i = nearest()
+    if i < 0:
+        say("NPC 발판에서 5블록 이내로 다가가 답하세요. go 1~go 8로 이동할 수 있습니다.")
+        return
+    if i != active:
+        ask(i)
+        return
+    if completed[i]:
+        say("이미 받은 인장입니다. score로 아직 남은 문제를 확인하세요.")
+        return
+    if value != Math.floor(value):
+        say("정수로 답하세요. 예: answer 6")
+        return
+    if value != ANSWERS[i]:
+        say("다시 살펴볼까요? " + HINTS[i])
+        return
+    completed[i] = True
+    say("정답! " + EXPLANATIONS[i])
+    say("빛의 인장 " + str(total_score()) + "/8")
+    if total_score() == 8:
+        say("축하합니다! 대칭나라의 수호자가 되었습니다. 선대칭은 접기, 점대칭은 반 바퀴 회전!")
+        player.execute("title @s title 대칭나라의 수호자")
+        player.execute("title @s subtitle 빛의 인장 8개 완성")
+
+
+def on_q():
+    if built and not busy:
+        i = nearest()
+        if i >= 0:
+            ask(i)
+        else:
+            say("NPC에게 가까이 다가가세요. go 1~go 8")
+
+
+def on_hint():
+    if built and not busy:
+        i = nearest()
+        if i >= 0:
+            say(HINTS[i])
+        else:
+            say("힌트를 들으려면 NPC에게 가까이 다가가세요.")
+
+
+def on_score():
+    if not built:
+        say("먼저 kingdom 또는 join을 사용하세요.")
+        return
+    say("현재 빛의 인장: " + str(total_score()) + "/8")
+    for i in range(8):
+        if not completed[i]:
+            say("남은 문제 " + str(i + 1) + " / " + NPC_NAMES[i])
+
+
+def on_go(number):
+    global last_near
+    if busy or not built:
+        say("먼저 건축을 완료하거나 join으로 연결하세요.")
+        return
+    if number != Math.floor(number) or number < 1 or number > 8:
+        say("go 1부터 go 8까지 입력하세요.")
+        return
+    i = number - 1
+    player.teleport(point(NPC_X[i] + 0.5, 1, NPC_Z[i] + 3.5))
+    last_near = i
+    ask(i)
+
+
+def on_home():
+    if built and not busy:
+        player.teleport(point(0.5, 1, 10.5))
+
+
+def on_view():
+    if built and not busy:
+        player.teleport(point(0.5, 118, 0.5))
+        player.execute("tp @s " + str(ox + 0.5) + " " + str(oy + 118) + " " + str(oz + 0.5) + " 180 90")
+
+
+def show_anchor():
+    if ready:
+        say("기준점 기록: join " + str(ox) + " " + str(oy) + " " + str(oz))
+
+
+def on_anchor():
+    show_anchor()
+
+
+def on_join(x, y, z):
+    global ox, oy, oz, ready, built, busy, cancelled, camera_x, camera_z
+    if busy:
+        return
+    if x != Math.floor(x) or y != Math.floor(y) or z != Math.floor(z) or y < -62 or y > 199:
+        say("기록한 정수 기준 좌표를 입력하세요. join X Y Z / 지면 Y=-62~199")
+        return
+    busy = True
+    ready = False
+    built = False
+    ox = x
+    oy = y
+    oz = z
+    camera_x = 99999
+    camera_z = 99999
+    load_area(0, 0)
+    valid = blocks.test_for_block(EMERALD_BLOCK, point(0, -1, 0)) and blocks.test_for_block(LAPIS_LAZULI_BLOCK, point(1, -1, 0)) and blocks.test_for_block(SEA_LANTERN, point(0, 0, 0))
+    busy = False
+    if not valid:
+        say("이 좌표에서 대칭나라 기준점을 찾지 못했습니다. anchor에 표시된 지면 좌표를 확인하세요.")
+        return
+    ready = True
+    built = True
+    cancelled = False
+    reset_state()
+    player.teleport(point(0.5, 1, 10.5))
+    say("기존 대칭나라에 연결했습니다. 이번 실행의 점수는 0/8입니다. go 1로 시작하세요.")
+
+
+def on_npcs():
+    global busy, cancelled, camera_x, camera_z
+    if not built or busy:
+        return
+    busy = True
+    cancelled = False
+    camera_x = 99999
+    camera_z = 99999
+    install_npcs()
+    busy = False
+    player.teleport(point(0.5, 1, 10.5))
+
+
+def on_resetquiz():
+    if built and not busy:
+        reset_state()
+        say("이번 실행의 퀴즈 기록을 초기화했습니다. 건물과 NPC는 그대로입니다.")
+
+
+def on_stop():
+    global cancelled
+    if busy:
+        cancelled = True
+        say("중단 요청을 받았습니다.")
+
+
+def on_help():
+    say("kingdom 건축 / go 1~8 NPC / answer 숫자 / q 다시 읽기 / hint 힌트 / score 인장")
+    say("home 중앙 / view 공중(먼저 비행) / anchor 기준점 / join X Y Z 다시 연결 / npcs 재설치 / resetquiz / stop")
+
+
+player.on_chat("kingdom", on_kingdom)
+player.on_chat("answer", on_answer)
+player.on_chat("q", on_q)
+player.on_chat("hint", on_hint)
+player.on_chat("score", on_score)
+player.on_chat("go", on_go)
+player.on_chat("home", on_home)
+player.on_chat("view", on_view)
+player.on_chat("anchor", on_anchor)
+player.on_chat("join", on_join)
+player.on_chat("npcs", on_npcs)
+player.on_chat("resetquiz", on_resetquiz)
+player.on_chat("stop", on_stop)
+player.on_chat("help", on_help)
+loops.forever(watch_npcs)
+say("신비한 대칭나라: 새 평지에서 kingdom / 기존 맵은 join X Y Z / 도움말 help")

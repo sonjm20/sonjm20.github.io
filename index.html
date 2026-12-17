@@ -164,11 +164,13 @@ html[data-theme="dark"] .b-ready,html[data-theme="dark"] .b-caution{color:#fff}
 .btn.sec:hover{background:var(--surface-tint)}
 .btn[disabled]{opacity:.45; cursor:default}
 details{margin-top:14px; border-top:1px solid var(--hairline); padding-top:12px}
-summary{cursor:pointer; color:var(--ink-muted); font-size:15px; list-style:none}
+summary{cursor:pointer; padding:8px 0; color:var(--ink-muted); font-size:15px; list-style:none}
 summary::-webkit-details-marker{display:none}
 summary::before{content:"▸ "; color:var(--ink-faint)}
 details[open] summary::before{content:"▾ "}
-details p{color:var(--ink-muted); margin:10px 0 2px}
+details ol{color:var(--ink-muted); margin:6px 0 2px; padding-left:22px}
+details p{display:flex; flex-wrap:wrap; gap:4px 16px; margin:10px 0 0}
+details a{color:var(--ink); text-underline-offset:3px; padding:6px 0}
 .empty{text-align:center; color:var(--ink-faint); font-size:16px; padding:56px 0}
 .empty[hidden]{display:none}
 footer{border-top:1px solid var(--hairline); margin-top:40px; padding:40px 0;
@@ -255,9 +257,18 @@ footer a{color:var(--ink); text-decoration:underline; text-underline-offset:3px}
     (m.chips||[]).slice(0,3).forEach(function(t){addChip(meta,t)});
     var acts=add(el,'div','acts');
     (m.links||[]).forEach(function(l,i){
-      var a=add(acts,'a','btn'+(i||m.status!=='play'?' sec':''),l[0]);
+      var a=add(acts,'a','btn'+(i||m.status==='soon'?' sec':''),l[0]);
       a.href=l[1]; a.setAttribute('aria-label',m.title+' '+l[0]);
     });
+    if(m.help){
+      var d=add(el,'details'); add(d,'summary','','사용 방법');
+      var ol=add(d,'ol');
+      m.help.forEach(function(t){add(ol,'li','',t)});
+      if(m.more){
+        var p=add(d,'p','more');
+        m.more.forEach(function(l){ add(p,'a','',l[0]).href=l[1]; });
+      }
+    }
     return { el:el, cat:m.cat, tags:all, text:[m.title,m.desc,st[0]].concat(m.chips||[],all).join(' ').toLowerCase() };
   });
 
