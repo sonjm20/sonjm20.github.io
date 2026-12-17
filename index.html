@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>보거스쌤의 수업놀이터</title>
+<meta name="description" content="수업에서 쓰는 게임과 활동 모음">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@700;800&family=Gothic+A1:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --ground:#EEF1F5; --card:#FFFFFF; --ink:#16222F; --muted:#536271; --rule:#D3DBE4;
+  --accent:#1F4F7A; --on-accent:#FFFFFF; --live:#22694D; --pc:#974B17;
+  --display:"Nanum Myeongjo",Georgia,serif;
+  --body:"Gothic A1","Malgun Gothic",system-ui,sans-serif;
+  --mono:Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --ground:#111A23; --card:#1A2632; --ink:#E8EEF4; --muted:#9AAAB8; --rule:#2A3A4A;
+    --accent:#8FBEE4; --on-accent:#111A23; --live:#63C79C; --pc:#E0A071;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--ground);color:var(--ink);font:16px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
+main{max-width:940px;margin:0 auto;padding:40px 16px 56px}
+header{border-bottom:2px solid var(--ink);padding-bottom:18px}
+h1{font:800 clamp(28px,5.2vw,40px)/1.2 var(--display);margin:0 0 8px}
+header p{margin:0;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0}
+#q{flex:1 1 220px;min-width:0;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule);border-radius:7px;padding:10px 12px}
+#q::placeholder{color:var(--muted);opacity:1}
+#count{color:var(--muted);font-size:14px}
+#list{display:grid;gap:12px;list-style:none;margin:0;padding:0}
+.item{background:var(--card);border:1px solid var(--rule);border-radius:9px;padding:18px}
+.top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2{font-size:18px;line-height:1.4;margin:0}
+.chip{font-size:12px;font-weight:700;padding:1px 8px;border:1px solid currentColor;border-radius:4px;color:var(--muted)}
+.play .chip{color:var(--live)}
+.pc .chip{color:var(--pc)}
+.desc{margin:4px 0 0}
+.tags{margin:2px 0 0;color:var(--muted);font-size:14px}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 16px;border:1px solid var(--accent);border-radius:7px;color:var(--accent);font-weight:700;text-decoration:none}
+.play .go{background:var(--accent);color:var(--on-accent)}
+.go:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+details{margin-top:12px;font-size:14px}
+summary{cursor:pointer;padding:6px 0}
+details p{margin:4px 0}
+pre{font:13px/1.6 var(--mono);background:var(--ground);border:1px solid var(--rule);border-radius:6px;padding:10px;margin:8px 0;overflow-x:auto}
+#empty{color:var(--muted);padding:20px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>보거스쌤의 수업놀이터</h1>
+    <p>수업에서 쓰는 게임과 활동을 모았습니다.</p>
+  </header>
+  <div class="tools">
+    <input id="q" type="search" aria-label="자료 찾기" placeholder="자료 찾기 (예: 사회, 딕싯)" autocomplete="off">
+    <span id="count" role="status"></span>
+  </div>
+  <ul id="list"></ul>
+  <p id="empty" hidden>찾는 자료가 없습니다. 다른 낱말로 찾아 보세요.</p>
+  <noscript>자료 목록을 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
+</main>
+<script src="materials.js"></script>
+<script>
+(function () {
+  var STATUS = {
+    play: { label: '바로 하기', link: '게임 열기' },
+    pc:   { label: '교실 PC 필요', link: 'GitHub에서 받기' },
+    soon: { label: '준비 중', link: 'GitHub에서 보기' }
+  };
+  var list = document.getElementById('list');
+  var q = document.getElementById('q');
+
+  function add(parent, tag, cls, text) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    if (text) el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  var items = (window.MATERIALS || []).map(function (m) {
+    var s = STATUS[m.status] || STATUS.soon;
+    var li = add(list, 'li', 'item ' + m.status);
+    var top = add(li, 'div', 'top');
+    add(top, 'h2', '', m.title);
+    add(top, 'span', 'chip', s.label);
+    add(li, 'p', 'desc', m.desc);
+    add(li, 'p', 'tags', (m.tags || []).join(' · '));
+    if (m.url) {
+      var a = add(li, 'a', 'go', s.link);
+      a.href = m.url;
+      a.setAttribute('aria-label', m.title + ' ' + s.link);
+    }
+    if (m.run) {
+      var d = add(li, 'details');
+      add(d, 'summary', '', '교실에서 실행하는 방법');
+      add(d, 'p', '', '선생님 PC에 Node.js를 설치하고, 받은 폴더에서 아래 명령을 차례로 실행합니다.');
+      add(d, 'pre', '', m.run.join('\n'));
+      add(d, 'p', '', '같은 와이파이에 연결된 학생 기기에서 http://선생님PC주소:3000 으로 접속합니다. 학교 네트워크 설정에 따라 막힐 수 있습니다.');
+    }
+    return { el: li, text: [m.title, m.desc, s.label].concat(m.tags || []).join(' ').toLowerCase() };
+  });
+
+  function render() {
+    var term = q.value.trim().toLowerCase(), shown = 0;
+    items.forEach(function (i) {
+      var hit = i.text.indexOf(term) !== -1;
+      i.el.hidden = !hit;
+      if (hit) shown++;
+    });
+    document.getElementById('count').textContent = term ? items.length + '개 중 ' + shown + '개' : items.length + '개';
+    document.getElementById('empty').hidden = shown > 0;
+  }
+  q.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>
