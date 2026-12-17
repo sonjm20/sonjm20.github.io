@@ -1,7 +1,7 @@
 // 자료 목록입니다. 자료를 추가하려면 { ... }, 한 덩어리를 복사해 내용을 바꾸세요.
 // 이 파일은 누구나 볼 수 있습니다. 학생 이름이나 비공개 링크를 적지 마세요.
 //
-// cat     game(게임) | quiz(퀴즈) | lesson(수업자료) | tool(교실 도구) | training(연수자료) 중 하나
+// cat     아래 CATEGORIES의 id 중 하나
 // status  play(바로 하기) | pc(교실 PC 필요) | soon(준비 중)
 // chips   카드에 보이는 태그. 3개까지
 // filters 필터와 검색에 쓰는 태그
@@ -12,6 +12,17 @@
 //   주제   AI·디지털, 세계와 문화, 수학 이야기, 발명·메이커, 환경
 // links   [버튼 글자, 주소]. 첫 번째가 주 버튼
 // stack   여러 자료를 묶은 카드면 true
+
+// 카테고리입니다. 한 줄을 추가하면 메뉴에 나타납니다. bg는 골랐을 때의 바탕색(아주 옅은 색)입니다.
+window.CATEGORIES = [
+  { id: "game",      name: "게임",         bg: "#f5faf6" },
+  { id: "quiz",      name: "퀴즈",         bg: "#f3f8ff" },
+  { id: "minecraft", name: "마인크래프트", bg: "#fef4f3" },
+  { id: "origami",   name: "종이접기",     bg: "#fff9f4" },
+  { id: "math",      name: "수학영재",     bg: "#fbf7ff" },
+  { id: "science",   name: "과학영재",     bg: "#f1fafb" }
+];
+
 window.MATERIALS = [
   {
     cat: "game",
@@ -50,11 +61,11 @@ window.MATERIALS = [
     links: [["GitHub에서 보기", "https://github.com/sonjm20/Trading-simulation-game"]]
   },
   {
-    cat: "lesson",
+    cat: "origami",
     title: "둘리와보거스TV",
     desc: "손으로 만들기와 보드게임 등 스마트폰 없이 노는 방법을 소개하는 유튜브 채널",
     status: "play",
-    chips: ["창체·실과", "만들기", "보드게임"],
+    chips: ["종이접기", "만들기", "보드게임"],
     filters: { 교과: ["창체·실과"], 준비물: ["바로 하기"] },
     links: [["유튜브 열기", "https://www.youtube.com/@tv-1946"]]
   }

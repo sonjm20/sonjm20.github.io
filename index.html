@@ -26,11 +26,6 @@
   --sh-hover:inset 0 0 0 1px var(--ring-strong), 0 2px 4px #0000000f, 0 10px 22px -8px #00000014;
   --font:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
 }
-html[data-cat="game"]    {--canvas:#f5faf6}
-html[data-cat="quiz"]    {--canvas:#f3f8ff}
-html[data-cat="lesson"]  {--canvas:#fff9f4}
-html[data-cat="tool"]    {--canvas:#fbf7ff}
-html[data-cat="training"]{--canvas:#fef4f3}
 html[data-theme="dark"]{
   --marker:#6e5aa6; --marker-soft:#3a3152; --marker-edge:#8e7ac4;
   --primary:#e1e5e8; --primary-hover:#fff; --on-primary:#0b151b;
@@ -97,6 +92,14 @@ html[data-theme="dark"] mark{color:#fff}
 html[data-theme="dark"] .cat:hover{background:#ffffff0f}
 .cat[aria-pressed="true"]{background:var(--marker); color:var(--ink)}
 html[data-theme="dark"] .cat[aria-pressed="true"]{color:#fff}
+
+/* 넓은 화면에서는 왼쪽 세로 메뉴 */
+.body>div{min-width:0}
+@media(min-width:1024px){
+  .wrap{max-width:1000px}
+  .body{display:grid; grid-template-columns:140px minmax(0,1fr); gap:32px; align-items:start; margin-top:28px}
+  .cats{flex-direction:column; align-items:flex-start; gap:6px; position:sticky; top:24px; overflow:visible; margin:-4px 0 0 -4px}
+}
 
 /* ── 태그 칩 ── */
 .tags{display:flex; flex-wrap:wrap; gap:10px 6px; align-items:center; margin-bottom:10px}
@@ -189,14 +192,9 @@ footer a{color:var(--ink); text-decoration:underline; text-underline-offset:3px}
     <input id="q" type="search" aria-label="자료 찾기" placeholder="자료 찾기 (예: 딕싯, 사회)" autocomplete="off">
   </div>
 
-  <div class="cats" id="cats">
-    <button class="cat" data-cat="all" aria-pressed="true">전체</button>
-    <button class="cat" data-cat="game" aria-pressed="false">게임</button>
-    <button class="cat" data-cat="quiz" aria-pressed="false">퀴즈</button>
-    <button class="cat" data-cat="lesson" aria-pressed="false">수업자료</button>
-    <button class="cat" data-cat="tool" aria-pressed="false">교실 도구</button>
-    <button class="cat" data-cat="training" aria-pressed="false">연수자료</button>
-  </div>
+  <div class="body">
+  <nav class="cats" id="cats" aria-label="카테고리"></nav>
+  <div>
 
   <div class="tags" id="tags"></div>
 
@@ -209,6 +207,9 @@ footer a{color:var(--ink); text-decoration:underline; text-underline-offset:3px}
   <noscript>자료 목록을 보려면 브라우저에서 JavaScript를 켜 주세요.</noscript>
 
   <p class="empty" id="empty" hidden>조건에 맞는 자료가 없습니다.</p>
+
+  </div>
+  </div>
 
   <footer>
     보거스쌤의 수업놀이터 · <a href="https://github.com/sonjm20">GitHub</a> · <a href="https://blog.naver.com/sonjm20">블로그</a> · <a href="https://www.youtube.com/@tv-1946">유튜브</a>
@@ -260,6 +261,12 @@ footer a{color:var(--ink); text-decoration:underline; text-underline-offset:3px}
     return { el:el, cat:m.cat, tags:all, text:[m.title,m.desc,st[0]].concat(m.chips||[],all).join(' ').toLowerCase() };
   });
 
+  var CATS=[{id:'all',name:'전체'}].concat(window.CATEGORIES||[]);
+  CATS.forEach(function(c){
+    var b=add($('cats'),'button','cat',c.name);
+    b.type='button'; b.dataset.cat=c.id;
+  });
+
   // 자료가 있는 태그만 필터로 보여 준다
   Object.keys(AXES).forEach(function(axis){
     var used=AXES[axis].filter(function(t){return items.some(function(i){return i.tags.indexOf(t)>-1})});
@@ -287,7 +294,8 @@ footer a{color:var(--ink); text-decoration:underline; text-underline-offset:3px}
     $('empty').textContent=bare?'아직 올린 자료가 없습니다.':'조건에 맞는 자료가 없습니다.';
     $('empty').hidden=n>0;
     $('reset').hidden=(cat==='all' && !tags.length && !term);
-    root.dataset.cat=cat;
+    var bg=CATS.filter(function(c){return c.id===cat})[0].bg;
+    if(bg) root.style.setProperty('--canvas',bg); else root.style.removeProperty('--canvas');
     document.querySelectorAll('.cat').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.cat===cat))});
     document.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',String(tags.indexOf(x.dataset.tag)>-1))});
   }
