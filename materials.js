@@ -48,5 +48,14 @@ window.MATERIALS = [
     chips: ["사회", "5~6학년", "2차시 이상"],
     filters: { 교과: ["사회"], 대상: ["5~6학년"], 시간: ["2차시 이상"], 주제: ["세계와 문화"] },
     links: [["GitHub에서 보기", "https://github.com/sonjm20/Trading-simulation-game"]]
+  },
+  {
+    cat: "lesson",
+    title: "둘리와보거스TV",
+    desc: "손으로 만들기와 보드게임 등 스마트폰 없이 노는 방법을 소개하는 유튜브 채널",
+    status: "play",
+    chips: ["창체·실과", "만들기", "보드게임"],
+    filters: { 교과: ["창체·실과"], 준비물: ["바로 하기"] },
+    links: [["유튜브 열기", "https://www.youtube.com/@tv-1946"]]
   }
 ];
