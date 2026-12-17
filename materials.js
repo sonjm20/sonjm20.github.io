@@ -1,34 +1,52 @@
 // 자료 목록입니다. 자료를 추가하려면 { ... }, 한 덩어리를 복사해 내용을 바꾸세요.
-// status: "play"(바로 하기) | "pc"(교실 PC 필요) | "soon"(준비 중)
 // 이 파일은 누구나 볼 수 있습니다. 학생 이름이나 비공개 링크를 적지 마세요.
+//
+// cat     game(게임) | quiz(퀴즈) | lesson(수업자료) | tool(교실 도구) | training(연수자료) 중 하나
+// status  play(바로 하기) | pc(교실 PC 필요) | soon(준비 중)
+// chips   카드에 보이는 태그. 3개까지
+// filters 필터와 검색에 쓰는 태그
+//   교과   수학, 과학, 사회, 국어, 창체·실과
+//   대상   1~2학년, 3~4학년, 5~6학년, 심화·영재, 교사
+//   준비물 바로 하기, 교실 PC, 태블릿, 인쇄물
+//   시간   10분, 1차시, 2차시 이상
+//   주제   AI·디지털, 세계와 문화, 수학 이야기, 발명·메이커, 환경
+// links   [버튼 글자, 주소]. 첫 번째가 주 버튼
+// stack   여러 자료를 묶은 카드면 true
 window.MATERIALS = [
   {
+    cat: "game",
     title: "부루마블 세계여행",
-    desc: "세계 여러 나라를 여행하는 보드게임",
-    tags: ["사회", "세계 여러 나라"],
+    desc: "세계 여러 나라를 여행하는 보드게임. 교실 TV에 띄워 함께 합니다.",
     status: "play",
-    url: "https://sonjm20.github.io/kids-world-tour/"
+    chips: ["사회", "1~2학년", "세계와 문화"],
+    filters: { 교과: ["사회"], 대상: ["1~2학년"], 준비물: ["바로 하기"], 주제: ["세계와 문화"] },
+    links: [["게임 열기", "https://sonjm20.github.io/kids-world-tour/"]]
   },
   {
+    cat: "game",
     title: "텔레스트레이션 온라인",
-    desc: "단어를 그림으로, 그림을 다시 단어로 전달하는 게임",
-    tags: ["3~8명", "그림"],
-    status: "pc",
-    url: "https://github.com/sonjm20/telestrations",
-    run: ["npm install", "npm start"]
+    desc: "단어를 그림으로, 그림을 다시 단어로 전달하는 게임. 처음 열 때 1분쯤 걸릴 수 있습니다.",
+    status: "play",
+    chips: ["3~8명", "그림", "1차시"],
+    filters: { 교과: ["국어"], 대상: ["3~4학년"], 준비물: ["바로 하기", "태블릿"], 시간: ["1차시"] },
+    links: [["게임 열기", "https://telestrations-no57.onrender.com/"]]
   },
   {
+    cat: "game",
     title: "딕싯 온라인",
     desc: "그림 카드에 어울리는 제시어를 만들고 맞히는 게임. 처음 열 때 1분쯤 걸릴 수 있습니다.",
-    tags: ["3~6명", "이야기"],
     status: "play",
-    url: "https://dixitgame.onrender.com/"
+    chips: ["3~6명", "이야기", "1차시"],
+    filters: { 교과: ["국어"], 대상: ["3~4학년"], 준비물: ["바로 하기", "태블릿"], 시간: ["1차시"] },
+    links: [["게임 열기", "https://dixitgame.onrender.com/"]]
   },
   {
+    cat: "game",
     title: "무역놀이 온라인",
     desc: "여럿이 함께하는 실시간 무역 학습 게임",
-    tags: ["사회", "5~6학년"],
     status: "soon",
-    url: "https://github.com/sonjm20/Trading-simulation-game"
+    chips: ["사회", "5~6학년", "2차시 이상"],
+    filters: { 교과: ["사회"], 대상: ["5~6학년"], 시간: ["2차시 이상"], 주제: ["세계와 문화"] },
+    links: [["GitHub에서 보기", "https://github.com/sonjm20/Trading-simulation-game"]]
   }
 ];
