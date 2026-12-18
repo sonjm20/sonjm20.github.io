@@ -24,5 +24,5 @@
 ## 마인크래프트 자료
 
 - `materials.js`의 `page`에 설명 페이지 경로를 넣으면 자료 카드가 현재 탭에서 열립니다. 기존 책갈피를 유지하기 위해 첫 번째 `links` 주소를 그대로 둡니다.
-- 여섯 월드의 글과 사진 설명은 각 하위 폴더의 `index.html`에 있습니다. 공통 서식과 첨부파일 동작은 `minecraft/guide.css`와 `minecraft/guide.js`에서 관리합니다.
+- 월드별 글과 사진 설명은 각 하위 폴더의 `index.html`에 있습니다. 공통 서식과 첨부파일 동작은 `minecraft/guide.css`와 `minecraft/guide.js`에서 관리합니다.
 - 코드를 바꾸면 TXT 원본과 페이지의 복사용 코드(`type="text/plain"`), 전체 받기 ZIP의 내용도 함께 맞춰 주세요. 좌표 건축실은 별도 프로그램입니다.

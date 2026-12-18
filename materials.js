@@ -73,6 +73,23 @@ window.MATERIALS = [
   },
   {
     cat: "minecraft",
+    title: "인천원당초등학교",
+    page: "minecraft/wondang-school/",
+    image: "minecraft/wondang-school/wondang_school_v2_preview.png",
+    desc: "정문 오르막과 계단식 화단을 지나 본관과 운동장을 둘러보는 학교 건축 맵입니다.",
+    status: "pc",
+    chips: ["우리 학교", "건축", "코딩"],
+    filters: { 교과: ["사회", "창체·실과"], 준비물: ["교실 PC"], 주제: ["AI·디지털"] },
+    links: [
+      ["건축 코드", "minecraft/wondang-school/wondang_school_v2.txt"],
+      ["MakeCode Python 원본", "minecraft/wondang-school/wondang_school_v2.py"],
+      ["전체 미리보기", "minecraft/wondang-school/wondang_school_v2_preview.png"],
+      ["오르막과 화단", "minecraft/wondang-school/wondang_school_v2_slope.png"],
+      ["학교 배치도", "minecraft/wondang-school/wondang_school_v2_plan.png"]
+    ]
+  },
+  {
+    cat: "minecraft",
     title: "시간의 협곡 탐사대",
     page: "minecraft/canyon/",
     image: "minecraft/canyon/camp.webp",
