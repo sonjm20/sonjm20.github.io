@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>경복궁 | 보거스쌤의 수업놀이터</title>
+<meta name="description" content="광화문의 세 입구를 지나 근정전까지 걸어가 보세요. 곧게 뻗은 길과 두 겹의 지붕, 연못 위 누각을 따라가며 궁궐을 어떻게 배치했는지 살펴봅니다.">
+<link rel="icon" href="../../assets/dice.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../guide.css">
+<script src="../guide.js" defer></script>
+</head>
+<body id="top" class="gyeongbokgung">
+<header><div class="wrap head">
+<a class="brand" href="../../index.html"><img src="../../assets/dice.svg" width="36" height="36" alt=""><span>보거스쌤의 수업놀이터</span></a>
+<a class="backlink" href="../../index.html?category=minecraft#library"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg><span>마인크래프트 </span>목록</a>
+<details id="attachments"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-9.3 9.3a6 6 0 0 1-8.5-8.5L13 2a4 4 0 1 1 5.7 5.7l-9.4 9.4a2 2 0 1 1-2.8-2.8l8.3-8.2"/></svg>첨부파일 <b>1</b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tray"><div class="trayhead"><strong>첨부파일 1개</strong><button type="button" id="dismiss" aria-label="첨부파일 닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><ul><li><a href="gyeongbokgung.txt" download aria-label="경복궁 건축 코드 다운로드"><span><strong>경복궁 건축 코드</strong><small>gyeongbokgung.txt · 18 KB</small></span><span class="dl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>받기</span></a></li></ul></div></details>
+</div></header>
+<main>
+<section id="intro"><div class="wrap cover"><div>
+<h2><span class="num">01</span>전체 설명</h2>
+<h1>경복궁</h1>
+<p class="meta">사회 · 역사<span>·</span>궁궐 건축</p>
+<p class="lead">광화문의 세 입구를 지나 근정전까지 걸어가 보세요. 곧게 뻗은 길과 두 겹의 지붕, 연못 위 누각을 따라가며 궁궐을 어떻게 배치했는지 살펴봅니다.</p>
+<a class="jump" href="#how">코드 사용법 바로 보기 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+</div><figure><button type="button" class="photo" data-photo="palace.webp" data-caption="광화문에서 근정전까지 한눈에 본 궁궐 · 건축 코드 기반 모형" aria-label="광화문에서 근정전까지 한눈에 본 궁궐 · 건축 코드 기반 모형 크게 보기" style="aspect-ratio:1.6941"><img fetchpriority="high" src="palace.webp" style="width:100.000%;left:0.000%;top:0.000%" width="1440" height="850" alt="광화문에서 근정전까지 한눈에 본 궁궐 · 건축 코드 기반 모형"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>광화문에서 근정전까지 한눈에 본 궁궐 · 건축 코드 기반 모형</figcaption></figure></div></section>
+<section class="wrap parts" id="parts"><h2><span class="num">02</span>부분별 설명</h2>
+<p class="intro">아래 그림은 첨부한 코드가 놓는 블록의 위치를 계산해 그렸습니다. 실제 게임에서는 블록의 질감과 빛이 다르게 보일 수 있어요.</p>
+<section class="part"><div><span class="partno">첫 번째 길</span><h3>광화문과 세 갈래 길</h3><p>가운데 입구와 양옆 입구의 폭과 높이를 비교하세요. 문 안쪽에는 임금이 걷는 가운데 길과 신하가 걷는 양옆 길이 놓입니다. Z 좌표가 커지는 방향으로 걸으면 흥례문과 근정문이 차례로 나타납니다.</p></div><figure><button type="button" class="photo" data-photo="gate.webp" data-caption="돌로 쌓은 광화문 아래 세 입구와 뒤편의 흥례문" aria-label="돌로 쌓은 광화문 아래 세 입구와 뒤편의 흥례문 크게 보기" style="aspect-ratio:1.5115"><img loading="lazy" src="gate.webp" style="width:100.000%;left:0.000%;top:0.000%" width="990" height="655" alt="돌로 쌓은 광화문 아래 세 입구와 뒤편의 흥례문"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>돌로 쌓은 광화문 아래 세 입구와 뒤편의 흥례문</figcaption></figure></section>
+<section class="part"><div><span class="partno">두 번째 길</span><h3>근정전과 회랑</h3><p>두 줄의 품계석을 따라 올라가며 바닥이 몇 단으로 높아지는지 세어 보세요. 근정전은 돌을 두 단 쌓은 월대 위에 있습니다. 안쪽에는 어좌와 병풍이 있고, 양옆에는 기둥이 이어진 긴 회랑이 보입니다.</p></div><figure><button type="button" class="photo" data-photo="hall.webp" data-caption="월대와 두 겹으로 쌓은 근정전 지붕" aria-label="월대와 두 겹으로 쌓은 근정전 지붕 크게 보기" style="aspect-ratio:1.5115"><img loading="lazy" src="hall.webp" style="width:100.000%;left:0.000%;top:0.000%" width="990" height="655" alt="월대와 두 겹으로 쌓은 근정전 지붕"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>월대와 두 겹으로 쌓은 근정전 지붕</figcaption></figure></section>
+<section class="part"><div><span class="partno">세 번째 길</span><h3>경회루와 연못</h3><p>근정전 옆으로 나가 돌다리를 찾아보세요. 물 위에 섬처럼 놓인 기단에서 돌기둥이 올라와 누마루를 받칩니다. 근정전과 달리 건물 아래로 시야가 트이는 까닭을 이야기해 보세요.</p></div><figure><button type="button" class="photo" data-photo="pond.webp" data-caption="연못의 기단 위로 솟은 돌기둥과 경회루 난간" aria-label="연못의 기단 위로 솟은 돌기둥과 경회루 난간 크게 보기" style="aspect-ratio:1.5115"><img loading="lazy" src="pond.webp" style="width:100.000%;left:0.000%;top:0.000%" width="990" height="655" alt="연못의 기단 위로 솟은 돌기둥과 경회루 난간"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>연못의 기단 위로 솟은 돌기둥과 경회루 난간</figcaption></figure></section>
+</section>
+<section id="how"><div class="wrap how">
+<h2><span class="num">03</span>코드와 월드 사용 방법</h2>
+<ol><li><h3>새 평지 준비하기</h3><p>Minecraft Education에서 건축 권한과 치트를 허용한 새 크리에이티브 평지 월드를 여세요. 기존 건물이 사라질 수 있으니 빈 월드에서 시작하세요.</p></li>
+<li><h3>코드 복사하기</h3><p>지면에 서서 C 키를 누르고 ‘MakeCode → 새 프로젝트 → Python’을 선택하세요. 아래에서 코드를 복사해 새 편집기의 기본 내용을 모두 지우고 붙여 넣으세요. 오른쪽 위 첨부파일에서 TXT로 내려받을 수도 있어요.</p><div class="copies"><button type="button" class="copy" data-copy="code-0" aria-label="경복궁 건축 코드 복사"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>코드 복사</button></div></li>
+<li><h3>건축 위치 정하기</h3><p>코드 앞의 <code>ox</code>, <code>oy</code>, <code>oz</code>를 건축할 위치에 맞추세요. X와 Z는 기준 위치, Y는 평지에 섰을 때 표시되는 Y 좌표보다 1 작은 값입니다. 코드가 현재 위치를 자동으로 따라가지 않습니다.</p></li>
+<li><h3>채팅으로 건축 시작하기</h3><p>편집기에서 실행(▶)을 누르고 게임으로 돌아오세요. 준비 메시지가 뜨면 T 키로 채팅을 열고 <code>all</code>을 입력하세요. 앞에 슬래시(/)를 붙이지 않습니다.</p></li>
+<li><h3>완성된 월드 둘러보기</h3><p>부분별로 짓고 싶다면 전체 건축 대신 <code>base</code> → <code>wall</code> → <code>gate</code> → <code>gate2</code> → <code>hall</code> → <code>pavilion</code> 순서로 한 단계씩 완성해 보세요.</p></li></ol>
+<p class="note"><strong>수업 팁</strong>건물은 기준점에서 +Z 방향으로 약 150블록 뻗습니다. <code>clear</code> 명령은 바닥과 지하 일부까지 지우므로 기존 작품이 있는 곳에서는 쓰지 마세요.</p>
+<button id="get-files" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-9.3 9.3a6 6 0 0 1-8.5-8.5L13 2a4 4 0 1 1 5.7 5.7l-9.4 9.4a2 2 0 1 1-2.8-2.8l8.3-8.2"/></svg>첨부파일 열기</button>
+</div></section>
+</main>
+<footer class="wrap"><a href="../../index.html?category=minecraft#library"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>마인크래프트 목록</a><a href="#top">맨 위로 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></footer>
+<dialog id="viewer" aria-label="그림 크게 보기"><form method="dialog"><button aria-label="닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form><img alt=""><p id="caption"></p></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="text/plain" id="code-0"># ============================================================
+#  경복궁 맵 자동 건축
+#  Minecraft Education 코드 빌더 (MakeCode - Python)
+# ============================================================
+#
+# [사용 방법]
+#  1) 코드 빌더 > MakeCode > 새 프로젝트 > 상단에서 Python 선택
+#  2) 편집기를 클릭하고 Ctrl+A → Delete 로 완전히 비우기
+#  3) 이 파일 전체를 한 번만 붙여넣기
+#  4) 아래 ox / oy / oz를 건축할 위치에 맞춘 뒤 실행 버튼(▶) 클릭
+#  5) 게임으로 돌아와 채팅창(T)에 all 입력 (슬래시 / 없이 입력)
+#
+# [명령어]
+#     all        전체 건축 (소요 시간은 환경에 따라 다름)
+#     base       바닥 + 삼도
+#     wall       궁장(담장)
+#     gate       광화문
+#     gate2      흥례문 + 근정문
+#     hall       근정전
+#     pavilion   경회루 + 연못
+#     clear      지정 영역 전체 지우기 (바닥과 지하 일부도 지워짐)
+#
+# [주의]
+#  - 기존 코드와 겹치지 않도록 새 프로젝트에서 사용하세요.
+#    반드시 빈 편집기에 붙여넣으세요.
+#  - 궁궐은 기준점에서 Z 좌표가 증가하는 방향(+Z)으로 약 150블록 뻗습니다.
+# ============================================================
+
+
+# ---------- 기준점 (건축할 위치에 맞게 수정) ----------
+# 현재 플레이어 위치를 자동으로 따라가지 않습니다.
+# 평평한 땅에 서 있을 때 표시되는 플레이어 Y 좌표보다 1 작은 값이 바닥 높이입니다.
+ox = 0        # 기준점 X
+oy = -61      # 기준점 Y (발밑 땅 블록의 높이)
+oz = 0        # 기준점 Z
+
+
+def at(x, y, z):
+    # 기준점 기준 상대좌표 → 실제 월드좌표
+    return world(ox + x, oy + y, oz + z)
+
+
+def build_roof(x1, y, z1, x2, z2, step):
+    # 계단형 기와지붕 (팔작지붕 느낌)
+    for i in range(step):
+        blocks.fill(GRAY_CONCRETE,
+                    at(x1 + i * 2, y + i, z1 + i * 2),
+                    at(x2 - i * 2, y + i, z2 - i * 2),
+                    FillOperation.REPLACE)
+    blocks.fill(BLACK_CONCRETE,
+                at(x1 + step * 2, y + step, z1 + step * 2),
+                at(x2 - step * 2, y + step, z2 - step * 2),
+                FillOperation.REPLACE)
+
+
+# ============================================================
+#  1. 바닥과 삼도(三道)
+# ============================================================
+def build_base():
+    # 궁궐 전체 바닥
+    blocks.fill(ANDESITE, at(-56, 0, -4), at(56, 0, 152), FillOperation.REPLACE)
+    # 어도(임금의 길) - 가운데
+    blocks.fill(POLISHED_ANDESITE, at(-4, 1, 8), at(4, 1, 80), FillOperation.REPLACE)
+    # 신하의 길 - 좌우
+    blocks.fill(STONE, at(-10, 1, 8), at(-6, 1, 80), FillOperation.REPLACE)
+    blocks.fill(STONE, at(6, 1, 8), at(10, 1, 80), FillOperation.REPLACE)
+    player.say("바닥과 삼도 완성")
+
+
+# ============================================================
+#  2. 궁장(담장)
+# ============================================================
+def build_wall():
+    # 앞쪽 (광화문 자리는 비움)
+    blocks.fill(STONE_BRICKS, at(-55, 1, 0), at(-16, 6, 1), FillOperation.REPLACE)
+    blocks.fill(STONE_BRICKS, at(16, 1, 0), at(55, 6, 1), FillOperation.REPLACE)
+    # 뒤쪽
+    blocks.fill(STONE_BRICKS, at(-55, 1, 149), at(55, 6, 150), FillOperation.REPLACE)
+    # 서쪽 / 동쪽
+    blocks.fill(STONE_BRICKS, at(-55, 1, 0), at(-54, 6, 150), FillOperation.REPLACE)
+    blocks.fill(STONE_BRICKS, at(54, 1, 0), at(55, 6, 150), FillOperation.REPLACE)
+
+    # 담장 위 기와
+    blocks.fill(GRAY_CONCRETE, at(-56, 7, -1), at(-16, 7, 2), FillOperation.REPLACE)
+    blocks.fill(GRAY_CONCRETE, at(16, 7, -1), at(56, 7, 2), FillOperation.REPLACE)
+    blocks.fill(GRAY_CONCRETE, at(-56, 7, 148), at(56, 7, 151), FillOperation.REPLACE)
+    blocks.fill(GRAY_CONCRETE, at(-56, 7, -1), at(-53, 7, 151), FillOperation.REPLACE)
+    blocks.fill(GRAY_CONCRETE, at(53, 7, -1), at(56, 7, 151), FillOperation.REPLACE)
+    player.say("궁장 완성")
+
+
+# ============================================================
+#  3. 광화문 (2층 문루 + 홍예문 3개)
+# ============================================================
+def build_gwanghwamun():
+    # 석축
+    blocks.fill(STONE_BRICKS, at(-15, 1, -3), at(15, 5, 7), FillOperation.REPLACE)
+
+    # 가운데 홍예문
+    blocks.fill(AIR, at(-3, 1, -3), at(3, 4, 7), FillOperation.REPLACE)
+    blocks.fill(AIR, at(-2, 5, -3), at(2, 5, 7), FillOperation.REPLACE)
+    # 좌우 홍예문
+    blocks.fill(AIR, at(-10, 1, -3), at(-6, 3, 7), FillOperation.REPLACE)
+    blocks.fill(AIR, at(-9, 4, -3), at(-7, 4, 7), FillOperation.REPLACE)
+    blocks.fill(AIR, at(6, 1, -3), at(10, 3, 7), FillOperation.REPLACE)
+    blocks.fill(AIR, at(7, 4, -3), at(9, 4, 7), FillOperation.REPLACE)
+
+    # 문루 바닥
+    blocks.fill(PLANKS_SPRUCE, at(-16, 6, -4), at(16, 6, 8), FillOperation.REPLACE)
+
+    # 회벽 먼저 (그 다음 기둥으로 덮어씀)
+    blocks.fill(WHITE_CONCRETE, at(-14, 7, -2), at(14, 10, -2), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-14, 7, 6), at(14, 10, 6), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-14, 7, -2), at(-14, 10, 6), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(14, 7, -2), at(14, 10, 6), FillOperation.REPLACE)
+
+    # 붉은 기둥 (단청)
+    for i in range(8):
+        blocks.fill(RED_CONCRETE, at(-14 + i * 4, 7, -2), at(-14 + i * 4, 10, -2), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(-14 + i * 4, 7, 6), at(-14 + i * 4, 10, 6), FillOperation.REPLACE)
+    blocks.fill(RED_CONCRETE, at(-14, 7, -2), at(-14, 10, 6), FillOperation.REPLACE)
+    blocks.fill(RED_CONCRETE, at(14, 7, -2), at(14, 10, 6), FillOperation.REPLACE)
+
+    # 단청 띠
+    blocks.fill(GREEN_CONCRETE, at(-14, 11, -2), at(14, 11, -2), FillOperation.REPLACE)
+    blocks.fill(GREEN_CONCRETE, at(-14, 11, 6), at(14, 11, 6), FillOperation.REPLACE)
+    blocks.fill(YELLOW_CONCRETE, at(-14, 11, -1), at(-14, 11, 5), FillOperation.REPLACE)
+    blocks.fill(YELLOW_CONCRETE, at(14, 11, -1), at(14, 11, 5), FillOperation.REPLACE)
+
+    # 지붕
+    build_roof(-17, 12, -5, 17, 9, 3)
+
+    # 조명
+    blocks.place(GLOWSTONE, at(-12, 6, 2))
+    blocks.place(GLOWSTONE, at(0, 6, 2))
+    blocks.place(GLOWSTONE, at(12, 6, 2))
+    player.say("광화문 완성")
+
+
+# ============================================================
+#  4. 흥례문 · 근정문
+# ============================================================
+def build_inner_gates():
+    # ---- 흥례문 (z = 35) ----
+    blocks.fill(STONE_BRICKS, at(-12, 1, 33), at(12, 1, 39), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-12, 2, 34), at(-5, 6, 34), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(5, 2, 34), at(12, 6, 34), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-12, 2, 38), at(-5, 6, 38), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(5, 2, 38), at(12, 6, 38), FillOperation.REPLACE)
+    for i in range(7):
+        blocks.fill(RED_CONCRETE, at(-12 + i * 4, 2, 34), at(-12 + i * 4, 6, 34), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(-12 + i * 4, 2, 38), at(-12 + i * 4, 6, 38), FillOperation.REPLACE)
+    blocks.fill(GREEN_CONCRETE, at(-12, 7, 34), at(12, 7, 38), FillOperation.REPLACE)
+    build_roof(-15, 8, 31, 15, 41, 2)
+
+    # ---- 근정문 (z = 65) ----
+    blocks.fill(STONE_BRICKS, at(-12, 1, 63), at(12, 1, 69), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-12, 2, 64), at(-5, 6, 64), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(5, 2, 64), at(12, 6, 64), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-12, 2, 68), at(-5, 6, 68), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(5, 2, 68), at(12, 6, 68), FillOperation.REPLACE)
+    for i in range(7):
+        blocks.fill(RED_CONCRETE, at(-12 + i * 4, 2, 64), at(-12 + i * 4, 6, 64), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(-12 + i * 4, 2, 68), at(-12 + i * 4, 6, 68), FillOperation.REPLACE)
+    blocks.fill(GREEN_CONCRETE, at(-12, 7, 64), at(12, 7, 68), FillOperation.REPLACE)
+    build_roof(-15, 8, 61, 15, 71, 2)
+
+    player.say("흥례문 · 근정문 완성")
+
+
+# ============================================================
+#  5. 근정전 (2단 월대 + 품계석 + 어좌 + 회랑)
+# ============================================================
+def build_geunjeongjeon():
+    # ---- 품계석 ----
+    for i in range(9):
+        blocks.fill(STONE, at(-12, 1, 72 + i * 2), at(-12, 2, 72 + i * 2), FillOperation.REPLACE)
+        blocks.fill(STONE, at(12, 1, 72 + i * 2), at(12, 2, 72 + i * 2), FillOperation.REPLACE)
+
+    # ---- 2단 월대 ----
+    blocks.fill(STONE_BRICKS, at(-24, 1, 90), at(24, 3, 124), FillOperation.REPLACE)
+    blocks.fill(STONE_BRICKS, at(-19, 4, 94), at(19, 6, 120), FillOperation.REPLACE)
+
+    # ---- 앞쪽 답도(계단) ----
+    blocks.fill(STONE, at(-6, 1, 87), at(6, 1, 89), FillOperation.REPLACE)
+    blocks.fill(STONE, at(-6, 2, 89), at(6, 2, 90), FillOperation.REPLACE)
+    blocks.fill(STONE, at(-6, 3, 90), at(6, 3, 92), FillOperation.REPLACE)
+    blocks.fill(STONE, at(-5, 4, 92), at(5, 4, 93), FillOperation.REPLACE)
+    blocks.fill(STONE, at(-5, 5, 93), at(5, 5, 94), FillOperation.REPLACE)
+
+    # ---- 1층 바닥 ----
+    blocks.fill(PLANKS_SPRUCE, at(-15, 7, 97), at(15, 7, 117), FillOperation.REPLACE)
+
+    # ---- 1층 회벽 (앞면 가운데는 열어둠) ----
+    blocks.fill(WHITE_CONCRETE, at(-14, 8, 98), at(-5, 13, 98), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(5, 8, 98), at(14, 13, 98), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-14, 8, 116), at(14, 13, 116), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-14, 8, 98), at(-14, 13, 116), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(14, 8, 98), at(14, 13, 116), FillOperation.REPLACE)
+
+    # ---- 1층 붉은 기둥 ----
+    for i in range(8):
+        blocks.fill(RED_CONCRETE, at(-14 + i * 4, 8, 98), at(-14 + i * 4, 13, 98), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(-14 + i * 4, 8, 116), at(-14 + i * 4, 13, 116), FillOperation.REPLACE)
+    for j in range(5):
+        blocks.fill(RED_CONCRETE, at(-14, 8, 100 + j * 4), at(-14, 13, 100 + j * 4), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(14, 8, 100 + j * 4), at(14, 13, 100 + j * 4), FillOperation.REPLACE)
+
+    # ---- 단청 띠 ----
+    blocks.fill(GREEN_CONCRETE, at(-14, 14, 98), at(14, 14, 98), FillOperation.REPLACE)
+    blocks.fill(GREEN_CONCRETE, at(-14, 14, 116), at(14, 14, 116), FillOperation.REPLACE)
+    blocks.fill(BLUE_CONCRETE, at(-14, 14, 99), at(-14, 14, 115), FillOperation.REPLACE)
+    blocks.fill(BLUE_CONCRETE, at(14, 14, 99), at(14, 14, 115), FillOperation.REPLACE)
+
+    # ---- 아래 지붕 (중층 지붕의 처마) ----
+    build_roof(-20, 15, 93, 20, 121, 2)
+
+    # ---- 2층 ----
+    blocks.fill(PLANKS_SPRUCE, at(-11, 18, 101), at(11, 18, 113), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-10, 19, 102), at(10, 21, 102), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-10, 19, 112), at(10, 21, 112), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-10, 19, 102), at(-10, 21, 112), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(10, 19, 102), at(10, 21, 112), FillOperation.REPLACE)
+    for k in range(6):
+        blocks.fill(RED_CONCRETE, at(-10 + k * 4, 19, 102), at(-10 + k * 4, 21, 102), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(-10 + k * 4, 19, 112), at(-10 + k * 4, 21, 112), FillOperation.REPLACE)
+    blocks.fill(GREEN_CONCRETE, at(-10, 22, 102), at(10, 22, 112), FillOperation.REPLACE)
+
+    # ---- 위 지붕 ----
+    build_roof(-15, 23, 98, 15, 116, 4)
+
+    # ---- 어좌 ----
+    blocks.fill(RED_CONCRETE, at(-4, 8, 110), at(4, 8, 114), FillOperation.REPLACE)
+    blocks.fill(GOLD_BLOCK, at(-2, 9, 112), at(2, 9, 113), FillOperation.REPLACE)
+    blocks.fill(GOLD_BLOCK, at(-2, 10, 113), at(2, 11, 113), FillOperation.REPLACE)
+    # 일월오봉도 (배경 병풍)
+    blocks.fill(BLUE_CONCRETE, at(-5, 9, 115), at(5, 13, 115), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(-4, 10, 115), at(-2, 12, 115), FillOperation.REPLACE)
+    blocks.fill(WHITE_CONCRETE, at(2, 10, 115), at(4, 12, 115), FillOperation.REPLACE)
+    blocks.fill(YELLOW_CONCRETE, at(-1, 12, 115), at(1, 13, 115), FillOperation.REPLACE)
+
+    # ---- 전각 조명 ----
+    blocks.place(GLOWSTONE, at(-12, 7, 102))
+    blocks.place(GLOWSTONE, at(12, 7, 102))
+    blocks.place(GLOWSTONE, at(-12, 7, 112))
+    blocks.place(GLOWSTONE, at(12, 7, 112))
+
+    # ---- 회랑 (근정전을 둘러싼 복도) ----
+    blocks.fill(STONE_BRICKS, at(-34, 1, 78), at(-32, 1, 132), FillOperation.REPLACE)
+    blocks.fill(STONE_BRICKS, at(32, 1, 78), at(34, 1, 132), FillOperation.REPLACE)
+    for m in range(14):
+        blocks.fill(RED_CONCRETE, at(-33, 2, 80 + m * 4), at(-33, 5, 80 + m * 4), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(33, 2, 80 + m * 4), at(33, 5, 80 + m * 4), FillOperation.REPLACE)
+    blocks.fill(GRAY_CONCRETE, at(-35, 6, 77), at(-31, 6, 133), FillOperation.REPLACE)
+    blocks.fill(GRAY_CONCRETE, at(31, 6, 77), at(35, 6, 133), FillOperation.REPLACE)
+    blocks.fill(BLACK_CONCRETE, at(-33, 7, 77), at(-33, 7, 133), FillOperation.REPLACE)
+    blocks.fill(BLACK_CONCRETE, at(33, 7, 77), at(33, 7, 133), FillOperation.REPLACE)
+
+    player.say("근정전 완성")
+
+
+# ============================================================
+#  6. 경회루 + 연못
+# ============================================================
+def build_gyeonghoeru():
+    # ---- 연못 ----
+    blocks.fill(STONE_BRICKS, at(-51, 1, 97), at(-21, 1, 133), FillOperation.REPLACE)
+    blocks.fill(AIR, at(-50, 0, 98), at(-22, 1, 132), FillOperation.REPLACE)
+    blocks.fill(WATER, at(-50, -1, 98), at(-22, 0, 132), FillOperation.REPLACE)
+
+    # ---- 섬(기단) ----
+    blocks.fill(STONE_BRICKS, at(-44, 0, 106), at(-28, 1, 126), FillOperation.REPLACE)
+
+    # ---- 1층 돌기둥 (경회루의 상징) ----
+    for a in range(5):
+        for b in range(6):
+            blocks.fill(STONE_BRICKS,
+                        at(-42 + a * 4, 2, 108 + b * 4),
+                        at(-42 + a * 4, 7, 108 + b * 4),
+                        FillOperation.REPLACE)
+
+    # ---- 2층 누마루 ----
+    blocks.fill(PLANKS_SPRUCE, at(-45, 8, 105), at(-27, 8, 127), FillOperation.REPLACE)
+    # 난간
+    blocks.fill(RED_CONCRETE, at(-45, 9, 105), at(-27, 9, 105), FillOperation.REPLACE)
+    blocks.fill(RED_CONCRETE, at(-45, 9, 127), at(-27, 9, 127), FillOperation.REPLACE)
+    blocks.fill(RED_CONCRETE, at(-45, 9, 105), at(-45, 9, 127), FillOperation.REPLACE)
+    blocks.fill(RED_CONCRETE, at(-27, 9, 105), at(-27, 9, 127), FillOperation.REPLACE)
+
+    # ---- 2층 기둥 ----
+    for c in range(5):
+        blocks.fill(RED_CONCRETE, at(-42 + c * 4, 9, 108), at(-42 + c * 4, 13, 108), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(-42 + c * 4, 9, 124), at(-42 + c * 4, 13, 124), FillOperation.REPLACE)
+    for d in range(5):
+        blocks.fill(RED_CONCRETE, at(-42, 9, 108 + d * 4), at(-42, 13, 108 + d * 4), FillOperation.REPLACE)
+        blocks.fill(RED_CONCRETE, at(-30, 9, 108 + d * 4), at(-30, 13, 108 + d * 4), FillOperation.REPLACE)
+    blocks.fill(GREEN_CONCRETE, at(-42, 14, 108), at(-30, 14, 124), FillOperation.REPLACE)
+
+    # ---- 지붕 ----
+    build_roof(-46, 15, 104, -26, 128, 4)
+
+    # ---- 돌다리 ----
+    blocks.fill(STONE, at(-28, 1, 114), at(-20, 1, 117), FillOperation.REPLACE)
+    blocks.fill(AIR, at(-28, 2, 114), at(-20, 4, 117), FillOperation.REPLACE)
+
+    # ---- 조명 ----
+    blocks.place(GLOWSTONE, at(-40, 8, 112))
+    blocks.place(GLOWSTONE, at(-32, 8, 112))
+    blocks.place(GLOWSTONE, at(-40, 8, 120))
+    blocks.place(GLOWSTONE, at(-32, 8, 120))
+
+    player.say("경회루 완성")
+
+
+# ============================================================
+#  7. 전체 지우기
+# ============================================================
+def clear_all():
+    for y in range(32, -4, -1):
+        blocks.fill(AIR, at(-60, y, -8), at(60, y, 156), FillOperation.REPLACE)
+    player.say("전체 지움")
+
+
+# ============================================================
+#  8. 전체 건축
+# ============================================================
+def build_all():
+    player.say("경복궁 건축 시작 - 잠시만 기다려 주세요")
+    build_base()
+    build_wall()
+    build_gwanghwamun()
+    build_inner_gates()
+    build_geunjeongjeon()
+    build_gyeonghoeru()
+    player.say("경복궁 완성! 광화문에서 Z 좌표가 증가하는 방향으로 걸어가 보세요")
+
+
+# ============================================================
+#  채팅 명령어 등록
+# ============================================================
+def on_base():
+    build_base()
+player.on_chat("base", on_base)
+
+
+def on_wall():
+    build_wall()
+player.on_chat("wall", on_wall)
+
+
+def on_gate():
+    build_gwanghwamun()
+player.on_chat("gate", on_gate)
+
+
+def on_gate2():
+    build_inner_gates()
+player.on_chat("gate2", on_gate2)
+
+
+def on_hall():
+    build_geunjeongjeon()
+player.on_chat("hall", on_hall)
+
+
+def on_pavilion():
+    build_gyeonghoeru()
+player.on_chat("pavilion", on_pavilion)
+
+
+def on_clear():
+    clear_all()
+player.on_chat("clear", on_clear)
+
+
+def on_all():
+    build_all()
+player.on_chat("all", on_all)
+
+player.say("준비 완료: 채팅에 all을 입력하면 경복궁을 건축합니다")
+</script>
+</body>
+</html>

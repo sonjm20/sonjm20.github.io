@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>평면 대칭 작품 | 보거스쌤의 수업놀이터</title>
+<meta name="description" content="나비의 양쪽 날개와 바람개비의 네 날개는 어떤 점이 다를까요? 여섯 작품을 바닥에 그린 뒤 하늘에서 내려다보며 접어서 겹치는 무늬와 돌려서 겹치는 무늬를 찾아보세요.">
+<link rel="icon" href="../../assets/dice.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+<link rel="stylesheet" href="../guide.css">
+<script src="../guide.js" defer></script>
+</head>
+<body id="top" class="symmetry-art">
+<header><div class="wrap head">
+<a class="brand" href="../../index.html"><img src="../../assets/dice.svg" width="36" height="36" alt=""><span>보거스쌤의 수업놀이터</span></a>
+<a class="backlink" href="../../index.html?category=minecraft#library"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg><span>마인크래프트 </span>목록</a>
+<details id="attachments"><summary><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-9.3 9.3a6 6 0 0 1-8.5-8.5L13 2a4 4 0 1 1 5.7 5.7l-9.4 9.4a2 2 0 1 1-2.8-2.8l8.3-8.2"/></svg>첨부파일 <b>3</b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="tray"><div class="trayhead"><strong>첨부파일 3개</strong><button type="button" id="dismiss" aria-label="첨부파일 닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></div><ul><li><a href="symmetry_six_small.txt" download aria-label="여섯 작품 건축 코드 다운로드"><span><strong>여섯 작품 건축 코드</strong><small>symmetry_six_small.txt · 18 KB</small></span><span class="dl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>받기</span></a></li>
+<li><a href="symmetry_art_2d.zip" download aria-label="도안 묶음 다운로드"><span><strong>도안 묶음</strong><small>symmetry_art_2d.zip · 430 KB</small></span><span class="dl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>받기</span></a></li>
+<li><a href="preview.png" download aria-label="작품 미리보기 다운로드"><span><strong>작품 미리보기</strong><small>preview.png · 130 KB</small></span><span class="dl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>받기</span></a></li></ul><a class="pack" href="symmetry-art-files.zip" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>전체 받기 <small>ZIP · 556 KB</small></a></div></details>
+</div></header>
+<main>
+<section id="intro"><div class="wrap cover"><div>
+<h2><span class="num">01</span>전체 설명</h2>
+<h1>평면 대칭 작품</h1>
+<p class="meta">수학 · 미술<span>·</span>평면 작품 6점</p>
+<p class="lead">나비의 양쪽 날개와 바람개비의 네 날개는 어떤 점이 다를까요? 여섯 작품을 바닥에 그린 뒤 하늘에서 내려다보며 접어서 겹치는 무늬와 돌려서 겹치는 무늬를 찾아보세요.</p>
+<a class="jump" href="#how">코드 사용법 바로 보기 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+</div><figure><button type="button" class="photo" data-photo="patterns.webp" data-caption="위쪽 세 작품과 아래쪽 세 작품 · 건축 코드에 맞춘 도안" aria-label="위쪽 세 작품과 아래쪽 세 작품 · 건축 코드에 맞춘 도안 크게 보기" style="aspect-ratio:1.4970"><img fetchpriority="high" src="patterns.webp" style="width:102.041%;left:-1.020%;top:-17.778%" width="1340" height="1083" alt="위쪽 세 작품과 아래쪽 세 작품 · 건축 코드에 맞춘 도안"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>위쪽 세 작품과 아래쪽 세 작품 · 건축 코드에 맞춘 도안</figcaption></figure></div></section>
+<section class="wrap parts" id="parts"><h2><span class="num">02</span>부분별 설명</h2>
+<p class="intro">작품 번호에 맞는 촬영 명령을 입력하면 작품 위로 이동합니다. 좌우의 색과 모양을 비교할 때는 테두리까지 포함해 칸 수를 세어 보세요.</p>
+<section class="part"><div><span class="partno">1~2번</span><h3>나비와 꽃병</h3><p><code>shot1</code>로 나비의 더듬이 사이를 내려다보세요. 양쪽 날개의 분홍색 점은 몸통에서 몇 칸씩 떨어져 있나요? <code>shot2</code>로 꽃병을 보고 양쪽 꽃의 높이와 색도 비교해 보세요. 두 작품판 모두 30×30칸입니다.</p></div><figure><button type="button" class="photo" data-photo="butterfly.webp" data-caption="나비 날개의 좌우 무늬 · 게임 화면" aria-label="나비 날개의 좌우 무늬 · 게임 화면 크게 보기" style="aspect-ratio:1.1489"><img loading="lazy" src="butterfly.webp" style="width:100.000%;left:0.000%;top:0.000%" width="540" height="470" alt="나비 날개의 좌우 무늬 · 게임 화면"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>나비 날개의 좌우 무늬 · 게임 화면</figcaption></figure></section>
+<section class="part"><div><span class="partno">3~4번</span><h3>작은 집과 두 물고기</h3><p><code>shot3</code>의 집은 20×20칸입니다. 지붕과 현관을 따로 살피면 어느 부분이 대칭일까요? <code>shot4</code>에서는 25×25칸 안의 물고기 두 마리가 서로 반대 방향을 봅니다. 한 마리를 돌려 다른 한 마리와 겹쳐 보세요.</p></div><figure><button type="button" class="photo" data-photo="patterns.webp" data-caption="6개 도안과 각 작품의 촬영 명령" aria-label="6개 도안과 각 작품의 촬영 명령 크게 보기" style="aspect-ratio:1.2373"><img loading="lazy" src="patterns.webp" style="width:100.000%;left:0.000%;top:0.000%" width="1340" height="1083" alt="6개 도안과 각 작품의 촬영 명령"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>6개 도안과 각 작품의 촬영 명령</figcaption></figure></section>
+<section class="part"><div><span class="partno">5~6번</span><h3>바람개비와 팔잎 꽃</h3><p><code>shot5</code>로 20×20칸 바람개비를 보고 날개 한 장을 90° 돌려 옆 날개와 비교하세요. <code>shot6</code>의 팔잎 꽃은 25×25칸입니다. 꽃잎 끝의 다른 색 블록까지 겹치는지 살펴보세요.</p></div><figure><button type="button" class="photo" data-photo="pinwheel.webp" data-caption="네 방향으로 반복되는 바람개비 날개 · 게임 화면" aria-label="네 방향으로 반복되는 바람개비 날개 · 게임 화면 크게 보기" style="aspect-ratio:1.0233"><img loading="lazy" src="pinwheel.webp" style="width:100.000%;left:0.000%;top:0.000%" width="440" height="430" alt="네 방향으로 반복되는 바람개비 날개 · 게임 화면"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></span></button><figcaption>네 방향으로 반복되는 바람개비 날개 · 게임 화면</figcaption></figure></section>
+</section>
+<section id="how"><div class="wrap how">
+<h2><span class="num">03</span>코드와 월드 사용 방법</h2>
+<ol><li><h3>새 평지 준비하기</h3><p>Minecraft Education에서 건축 권한과 치트를 허용한 새 크리에이티브 평지 월드를 여세요. 기존 건물이 사라질 수 있으니 빈 월드에서 시작하세요.</p></li>
+<li><h3>코드 복사하기</h3><p>지면에 서서 C 키를 누르고 ‘MakeCode → 새 프로젝트 → Python’을 선택하세요. 아래에서 코드를 복사해 새 편집기의 기본 내용을 모두 지우고 붙여 넣으세요. 오른쪽 위 첨부파일에서 TXT로 내려받을 수도 있어요.</p><div class="copies"><button type="button" class="copy" data-copy="code-0" aria-label="여섯 작품 건축 코드 복사"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>코드 복사</button></div></li>
+<li><h3>채팅으로 건축 시작하기</h3><p>편집기에서 실행(▶)을 누르고 게임으로 돌아오세요. 준비 메시지가 뜨면 T 키로 채팅을 열고 <code>draw</code>를 입력하세요. 앞에 슬래시(/)를 붙이지 않습니다.</p></li>
+<li><h3>완성된 월드 둘러보기</h3><p>여섯 작품이 모두 그려지면 크리에이티브 비행을 켜고 <code>shot1</code>부터 <code>shot6</code> 중 하나를 입력하세요. <code>higher</code>와 <code>lower</code>로 높이를 다섯 블록씩 조절할 수 있습니다.</p></li></ol>
+<p class="note"><strong>수업 팁</strong>촬영 명령은 시점을 옮겨 줍니다. 채팅창을 닫고 기기의 화면 캡처 기능으로 사진을 찍으세요. 중앙으로 돌아가려면 <code>center</code>를 입력하세요.</p>
+<button id="get-files" type="button"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-9.3 9.3a6 6 0 0 1-8.5-8.5L13 2a4 4 0 1 1 5.7 5.7l-9.4 9.4a2 2 0 1 1-2.8-2.8l8.3-8.2"/></svg>첨부파일 열기</button>
+</div></section>
+</main>
+<footer class="wrap"><a href="../../index.html?category=minecraft#library"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>마인크래프트 목록</a><a href="#top">맨 위로 <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></footer>
+<dialog id="viewer" aria-label="그림 크게 보기"><form method="dialog"><button aria-label="닫기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button></form><img alt=""><p id="caption"></p></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="text/plain" id="code-0"># ============================================================
+# 2D 대칭 작품 — 20x20 / 25x25 / 30x30 각각 두 개, 개별 촬영용
+# Minecraft Education > C > MakeCode > Python
+# 여섯 작품을 전부 포함한 파일 하나입니다. 외부 파일은 필요 없습니다.
+#
+# 새 크리에이티브 평지의 지면에서 실행(▶) 후 채팅에 draw 입력.
+# draw 한 번으로 전부 그립니다. build도 같은 명령입니다.
+#
+# 위쪽: 1 나비 30x30 / 2 꽃병 30x30 / 3 작은 집 20x20
+# 아래: 4 두 물고기 25x25 / 5 바람개비 20x20 / 6 팔잎 꽃 25x25
+# 크기는 흰 바탕과 테두리까지 포함한 작품판의 가로·세로입니다.
+# 판 중심 간격은 약 110블록, 판 가장자리 사이 빈 간격은 최소 80블록입니다.
+#
+# 촬영: 크리에이티브 비행을 켠 뒤 shot1~shot6 중 하나 입력.
+# 해당 작품 중심 위로 이동하여 아래를 향합니다. 채팅창을 닫고 촬영하세요.
+# higher: 5블록 더 위 / lower: 5블록 더 아래 (마지막 선택 작품 기준).
+# 20/25/30칸 작품의 기본 촬영 높이는 지면 위 30/38/45블록입니다.
+# 시야각·화면 비율에 따라 높이를 조절하세요. 자동 스크린샷 기능은 아닙니다.
+#
+# 그림/테두리/배경은 모두 같은 높이의 평면 바닥입니다.
+# draw는 기준점 X -132..131, Z -89..88의 바닥을 교체하고
+# 위 12칸을 비웁니다. 전체 배치 영역은 264x178입니다.
+# 기존 80칸 버전과 같은 기준점에서 실행하면 이전 배치도 이 범위에서 지워집니다.
+# 다른 건축물을 보존하려면 새 빈 장소나 새 월드를 사용하세요.
+#
+# draw/build 전체 / shot1~shot6 개별 촬영 / higher/lower 높이
+# view 전체 공중뷰 / center 지상 중앙 / stop 중단 / here 새 기준점
+# 작품을 만든 뒤 코드 실행을 껐다 켜면 기준점이 초기화됩니다.
+# 곡선과 가는 선은 작은 블록 격자에 맞춰 단순화했습니다.
+# ============================================================
+
+LOAD_DELAY = 500
+SIZES = [30, 30, 20, 25, 20, 25]
+NAMES = ["나비", "꽃병", "작은 집", "두 물고기", "바람개비", "팔잎 꽃"]
+KEYS = ".TRYGNCP"
+MATERIALS = [WHITE_CONCRETE, CYAN_CONCRETE, PINK_CONCRETE,
+             YELLOW_CONCRETE, GREEN_CONCRETE, CYAN_TERRACOTTA,
+             SANDSTONE, PINK_WOOL]
+ox = 0
+oy = 0
+oz = 0
+origin_ready = False
+finished = False
+busy = False
+cancelled = False
+failed = False
+camera_x = 10000
+camera_z = 10000
+selected = -1
+photo_height = 30
+
+PICTURES = [
+    # 01_butterfly 30x30
+    [
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        ".......TT............TT.......",
+        "......TTTTT..N..N..TTTTT......",
+        ".....TTTTTTTNNNNNNTTTTTTT.....",
+        ".....TTTRTTTT.NN.TTTTRTTT.....",
+        "....TTTRRRTTTNNNNTTTRRRTTT....",
+        "....TTTRRRTTTTNNTTTTRRRTTT....",
+        "....TTTTRTTTTTNNTTTTTRTTTT....",
+        "....TTTTTTTTTTNNTTTTTTTTTT....",
+        ".....TTTTTTTTTNNTTTTTTTTT.....",
+        ".....TTTTTTTTYNNYTTTTTTTT.....",
+        ".......TYYYYYYNNYYYYYYT.......",
+        ".......YYYYYYYNNYYYYYYY.......",
+        "......YYYRRYYYNNYYYRRYYY......",
+        "......YYYYYYYYNNYYYYYYYY......",
+        ".......YYYYYY.NN.YYYYYY.......",
+        ".......YYYYY......YYYYY.......",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+    ],
+    # 02_flowers 30x30
+    [
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............YY..............",
+        "............YYYYYY............",
+        ".............YYYY.............",
+        "..........R..YYYY..R..........",
+        "........RRRRR.YY.RRRRR........",
+        "........RRRRR.GG.RRRRR........",
+        ".........RRR..GG..RRR.........",
+        "..........GGG.GG.GGG..........",
+        "...........GGGGGGGG...........",
+        "............GGGGGG............",
+        ".............GGGG.............",
+        "..........TTTTTTTTTT..........",
+        "..........TTTTTTTTTT..........",
+        "..........TTTTTTTTTT..........",
+        "...........CCCCCCCC...........",
+        "...........TTTTTTTT...........",
+        "...........TTTTTTTT...........",
+        "............TTTTTT............",
+        ".............TTTT.............",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+        "..............................",
+    ],
+    # 03_house 20x20
+    [
+        "....................",
+        "....................",
+        "....................",
+        ".........NN.........",
+        "........NNNN........",
+        ".......NNTTNN.......",
+        "......NNTTTTNN......",
+        ".....NNTTCCTTNN.....",
+        "....NNTTTTTTTTNN....",
+        "....NTYYYYYYYYTN....",
+        ".....YYYYYYYYYY.....",
+        ".....YYNYYYYNYY.....",
+        ".....YYYYRRYYYY.....",
+        ".....YYYYRRYYYY.....",
+        ".....YYYYRRYYYY.....",
+        ".....YYYYRRYYYY.....",
+        "....................",
+        "....................",
+        "....................",
+        "....................",
+    ],
+    # 04_fish 25x25
+    [
+        ".........................",
+        ".........................",
+        ".........................",
+        ".........................",
+        "............Y............",
+        ".........TTTTTT..........",
+        "....RR..TTTTTTTT.........",
+        "....RRRTTTTTTTNTT........",
+        "....RRRTTTTYTTTTT........",
+        "....RR..TTTTTTTT.........",
+        "..........TTTT...........",
+        ".........................",
+        "............R............",
+        ".........................",
+        "...........TTTT..........",
+        ".........TTTTTTTT..RR....",
+        "........TTTTTYTTTTRRR....",
+        "........TTNTTTTTTTRRR....",
+        ".........TTTTTTTT..RR....",
+        "..........TTTTTT.........",
+        "............Y............",
+        ".........................",
+        ".........................",
+        ".........................",
+        ".........................",
+    ],
+    # 05_pinwheel 20x20
+    [
+        "....................",
+        "....................",
+        "....................",
+        "..........T.........",
+        ".......T..TT........",
+        "......TTY.TTTT......",
+        ".....TTTYYTTTTT.....",
+        ".....TTTTYTTTTTT....",
+        "....TTTTTYTTTYY.....",
+        "...TTTTTTRRYYY......",
+        "......YYYRRTTTTTT...",
+        ".....YYTTTYTTTTT....",
+        "....TTTTTTYTTTT.....",
+        ".....TTTTTYYTTT.....",
+        "......TTTT.YTT......",
+        "........TT..T.......",
+        ".........T..........",
+        "....................",
+        "....................",
+        "....................",
+    ],
+    # 06_flower 25x25
+    [
+        ".........................",
+        ".........................",
+        ".........................",
+        ".........................",
+        "...........PPP...........",
+        "...........PPP...........",
+        "......PPP..PCP..PPP......",
+        "......PPPPPPPPPPPPP......",
+        "......PPCPPPPPPPCPP......",
+        ".......PPPPPPPPPPP.......",
+        ".......PPPPYYYPPPP.......",
+        "....PPPPPPYYYYYPPPPPP....",
+        "....PPCPPPYYRYYPPPCPP....",
+        "....PPPPPPYYYYYPPPPPP....",
+        ".......PPPPYYYPPPP.......",
+        ".......PPPPPPPPPPP.......",
+        "......PPCPPPPPPPCPP......",
+        "......PPPPPPPPPPPPP......",
+        "......PPP..PCP..PPP......",
+        "...........PPP...........",
+        "...........PPP...........",
+        ".........................",
+        ".........................",
+        ".........................",
+        ".........................",
+    ],
+]
+
+
+
+def point(x, y, z):
+    return world(ox + x, oy + y, oz + z)
+
+
+def set_origin():
+    global ox, oy, oz, origin_ready, finished, selected, camera_x, camera_z
+    p = player.position()
+    ox = Math.floor(p.get_value(Axis.X))
+    oy = Math.floor(p.get_value(Axis.Y)) - 1
+    oz = Math.floor(p.get_value(Axis.Z))
+    origin_ready = False
+    finished = False
+    selected = -1
+    if oy < -63 or oy > 199:
+        player.say("지면에 서서 다시 실행하세요. 기준 지면 높이는 -63~199입니다.")
+        return
+    origin_ready = True
+    camera_x = 10000
+    camera_z = 10000
+    player.say("중앙 기준점: " + str(ox) + ", " + str(oy) + ", " + str(oz))
+
+
+def load_area(x, z):
+    global camera_x, camera_z
+    if abs(camera_x - x) > 24 or abs(camera_z - z) > 24:
+        player.teleport(point(x, 32, z))
+        camera_x = x
+        camera_z = z
+        loops.pause(LOAD_DELAY)
+
+
+def already_matches(material, x1, y1, z1, x2, y2, z2):
+    mx = Math.floor((x1 + x2) / 2)
+    my = Math.floor((y1 + y2) / 2)
+    mz = Math.floor((z1 + z2) / 2)
+    return blocks.test_for_block(material, point(x1, y1, z1)) and blocks.test_for_block(material, point(x2, y2, z2)) and blocks.test_for_block(material, point(mx, my, mz))
+
+
+def fill_box(material, x1, y1, z1, x2, y2, z2):
+    global cancelled, failed, camera_x, camera_z
+    if cancelled:
+        return
+    xa = min(x1, x2)
+    xb = max(x1, x2)
+    ya = min(y1, y2)
+    yb = max(y1, y2)
+    za = min(z1, z2)
+    zb = max(z1, z2)
+    for xx in range(xa, xb + 1, 32):
+        for zz in range(za, zb + 1, 32):
+            if cancelled:
+                return
+            xe = min(xx + 31, xb)
+            ze = min(zz + 31, zb)
+            mx = Math.floor((xx + xe) / 2)
+            mz = Math.floor((zz + ze) / 2)
+            load_area(mx, mz)
+            for yy in range(ya, yb + 1, 16):
+                if cancelled:
+                    return
+                ye = min(yy + 15, yb)
+                ok = blocks.fill(material, point(xx, yy, zz), point(xe, ye, ze), FillOperation.REPLACE)
+                if cancelled:
+                    return
+                if not ok:
+                    ok = already_matches(material, xx, yy, zz, xe, ye, ze)
+                if not ok:
+                    player.teleport(point(mx, 32, mz))
+                    camera_x = mx
+                    camera_z = mz
+                    loops.pause(1200)
+                    if cancelled:
+                        return
+                    ok = blocks.fill(material, point(xx, yy, zz), point(xe, ye, ze), FillOperation.REPLACE)
+                    if not ok:
+                        ok = already_matches(material, xx, yy, zz, xe, ye, ze)
+                    if not ok:
+                        cancelled = True
+                        failed = True
+                        player.say("배치 실패. 건축 권한 / 구역 로딩을 확인하세요.")
+                        player.say("좌표: " + str(ox + xx) + ", " + str(oy + yy) + ", " + str(oz + zz))
+                        return
+
+
+def material_for(code):
+    for i in range(len(KEYS)):
+        if KEYS[i] == code:
+            return MATERIALS[i]
+    return WHITE_CONCRETE
+
+
+
+def start_x(number):
+    return -110 + (number % 3) * 110 - Math.floor(SIZES[number] / 2)
+
+
+def start_z(number):
+    return -55 + Math.floor(number / 3) * 110 - Math.floor(SIZES[number] / 2)
+
+
+def draw_picture(number):
+    size = SIZES[number]
+    sx = start_x(number)
+    sz = start_z(number)
+    player.say(str(number + 1) + "/6 " + NAMES[number] + " " + str(size) + "x" + str(size))
+    fill_box(WHITE_CONCRETE, sx, 0, sz, sx + size - 1, 0, sz + size - 1)
+    for z in range(size):
+        if cancelled:
+            return
+        start = 0
+        code = PICTURES[number][z][0]
+        for x in range(1, size + 1):
+            next_code = "!"
+            if x < size:
+                next_code = PICTURES[number][z][x]
+            if next_code != code:
+                if code != ".":
+                    fill_box(material_for(code), sx + start, 0, sz + z, sx + x - 1, 0, sz + z)
+                start = x
+                code = next_code
+    fill_box(GRAY_CONCRETE, sx, 0, sz, sx + size - 1, 0, sz)
+    fill_box(GRAY_CONCRETE, sx, 0, sz + size - 1, sx + size - 1, 0, sz + size - 1)
+    fill_box(GRAY_CONCRETE, sx, 0, sz, sx, 0, sz + size - 1)
+    fill_box(GRAY_CONCRETE, sx + size - 1, 0, sz, sx + size - 1, 0, sz + size - 1)
+
+
+def draw_all():
+    global busy, cancelled, failed, finished, selected, camera_x, camera_z
+    if busy:
+        player.say("이미 그리는 중입니다. 중단하려면 stop을 입력하세요.")
+        return
+    if not origin_ready:
+        set_origin()
+    if not origin_ready:
+        return
+    busy = True
+    cancelled = False
+    failed = False
+    finished = False
+    selected = -1
+    camera_x = 10000
+    camera_z = 10000
+    player.say("작은 작품 6개와 촬영용 넓은 간격을 준비합니다.")
+    fill_box(AIR, -132, 1, -89, 131, 12, 88)
+    fill_box(STONE, -132, -1, -89, 131, -1, 88)
+    fill_box(LIGHT_GRAY_CONCRETE, -132, 0, -89, 131, 0, 88)
+    for number in range(6):
+        if cancelled:
+            break
+        draw_picture(number)
+    busy = False
+    if cancelled:
+        if not failed:
+            player.say("중단했습니다. draw로 같은 위치에 다시 그립니다.")
+        return
+    finished = True
+    player.teleport(point(0, 2, 0))
+    player.say("완료! 20/25/30칸 각각 2개. 작품 사이 최소 80블록입니다.")
+    player.say("비행을 켜고 shot1~shot6을 입력하세요. higher/lower로 높이를 조절합니다.")
+
+
+def move_camera():
+    if busy or not finished or selected < 0:
+        return
+    cx = start_x(selected) + SIZES[selected] / 2
+    cz = start_z(selected) + SIZES[selected] / 2
+    player.teleport(point(cx, photo_height, cz))
+    # 현재 사용자(@s)만 이동. 180도 방향, 수직 아래 90도로 촬영 자세를 맞춥니다.
+    command = "tp @s " + str(ox + cx) + " " + str(oy + photo_height) + " " + str(oz + cz) + " 180 90"
+    ok = player.execute(command)
+    if not ok:
+        player.say("촬영 위치로 이동했습니다. 시선 회전 권한이 없으면 직접 아래를 보세요.")
+    player.say("shot" + str(selected + 1) + " " + NAMES[selected] + " / 높이 " + str(photo_height))
+
+
+def shot(number):
+    global selected, photo_height
+    if busy:
+        player.say("그리기가 끝난 뒤 촬영하세요.")
+        return
+    if not origin_ready or not finished:
+        player.say("먼저 지면에서 draw로 작품을 그려 주세요.")
+        return
+    selected = number
+    photo_height = Math.floor(SIZES[number] * 1.5 + 0.5)
+    move_camera()
+
+
+def on_draw():
+    draw_all()
+player.on_chat("draw", on_draw)
+
+def on_build():
+    draw_all()
+player.on_chat("build", on_build)
+
+def on_shot1():
+    shot(0)
+player.on_chat("shot1", on_shot1)
+
+def on_shot2():
+    shot(1)
+player.on_chat("shot2", on_shot2)
+
+def on_shot3():
+    shot(2)
+player.on_chat("shot3", on_shot3)
+
+def on_shot4():
+    shot(3)
+player.on_chat("shot4", on_shot4)
+
+def on_shot5():
+    shot(4)
+player.on_chat("shot5", on_shot5)
+
+def on_shot6():
+    shot(5)
+player.on_chat("shot6", on_shot6)
+
+def on_higher():
+    global photo_height
+    if not busy and finished and selected >= 0:
+        photo_height = min(70, photo_height + 5)
+        move_camera()
+player.on_chat("higher", on_higher)
+
+def on_lower():
+    global photo_height
+    if not busy and finished and selected >= 0:
+        photo_height = max(SIZES[selected], photo_height - 5)
+        move_camera()
+player.on_chat("lower", on_lower)
+
+def on_stop():
+    global cancelled
+    if busy:
+        cancelled = True
+        player.say("중단 요청을 받았습니다.")
+player.on_chat("stop", on_stop)
+
+def on_here():
+    if busy:
+        player.say("그리는 중에는 기준점을 바꿀 수 없습니다.")
+        return
+    set_origin()
+player.on_chat("here", on_here)
+
+def on_view():
+    if origin_ready and not busy:
+        player.teleport(point(0, 120, 0))
+        player.say("전체 배치 확인용입니다. 개별 캡처는 shot1~shot6을 사용하세요.")
+player.on_chat("view", on_view)
+
+def on_center():
+    if origin_ready and not busy:
+        player.teleport(point(0, 2, 0))
+player.on_chat("center", on_center)
+
+def on_help():
+    player.say("draw: 6개 모두 / shot1 나비30 / shot2 꽃병30 / shot3 집20")
+    player.say("shot4 물고기25 / shot5 바람개비20 / shot6 팔잎꽃25")
+    player.say("higher/lower 촬영 높이 / view 전체 / center 중앙 / stop 중단 / here 기준점")
+player.on_chat("help", on_help)
+
+player.say("소형 작품 6개 준비 완료. 지면에서 draw 입력 후 shot1~shot6으로 촬영하세요.")
+</script>
+</body>
+</html>

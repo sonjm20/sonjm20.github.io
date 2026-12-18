@@ -54,10 +54,20 @@
     apply();
   }
   const normalize = value => value.toLowerCase().replace(/\s+/g,'');
-  function resourceLink(parent, title, [label,url]) {
+  function resourceLink(parent, title, [label,url], sameTab = false) {
     const a = add(parent,'a','',label);
     a.href = location.protocol === 'file:' && !url.includes('://') && url.endsWith('/') ? url+'index.html' : url;
-    if (/\.(mcworld|zip)$/i.test(url)) {
+    if (sameTab) {
+      a.setAttribute('aria-label', title+' '+label);
+      a.addEventListener('click', () => {
+        try {
+          history.replaceState({ ...history.state, library: {
+            category, onlySaved, tags:[...tags], term:$('q').value,
+            expanded:!$('options').hidden, scroll:$('cats').scrollLeft, y:scrollY
+          }}, '');
+        } catch {}
+      });
+    } else if (/\.(mcworld|zip)$/i.test(url)) {
       a.download = '';
       a.setAttribute('aria-label',title+' '+label+' 다운로드');
     } else {
@@ -97,11 +107,13 @@
     const meta = add(body,'div','meta');
     (m.chips || []).slice(0,3).forEach(t => add(meta,'span','',t));
     const actions = add(body,'div','actions');
-    for(const link of m.links || []) {
+    if (m.page) {
+      icon(resourceLink(actions,m.title,['월드 살펴보기',m.page],true),'right');
+    } else for(const link of m.links || []) {
       const a = resourceLink(actions,m.title,link);
       icon(a,a.hasAttribute('download') ? 'download' : 'external');
     }
-    if (m.help?.length || m.more?.length) {
+    if (!m.page && (m.help?.length || m.more?.length)) {
       const help = add(body,'details','instructions');
       const summary = add(help,'summary','','사용 방법');
       summary.setAttribute('aria-label',m.title+' 사용 방법');
@@ -237,6 +249,19 @@
     links[1].classList.toggle('current',video);
   }
   addEventListener('scroll',section,{passive:true});
+  const start = new URLSearchParams(location.search).get('category');
+  if(categories.some(c=>c.id===start)) category=start;
+  const last = history.state?.library;
+  if(last && performance.getEntriesByType('navigation')[0]?.type==='back_forward'){
+    if(categories.some(c=>c.id===last.category)) category=last.category;
+    onlySaved=last.onlySaved;
+    $('q').value=last.term;
+    last.tags.forEach(t=>tags.add(t));
+    $('options').hidden=!last.expanded;
+    $('filter').setAttribute('aria-expanded',String(last.expanded));
+    $('cats').scrollLeft=last.scroll;
+    requestAnimationFrame(()=>scrollTo({top:last.y,behavior:'instant'}));
+  }
   section();
   apply();
 })();

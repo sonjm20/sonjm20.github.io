@@ -11,6 +11,7 @@
 //   시간   10분, 1차시, 2차시 이상
 //   주제   AI·디지털, 세계와 문화, 수학 이야기, 발명·메이커, 환경
 // links   [버튼 글자, 주소]. 첫 번째가 주 버튼
+// page    설명 페이지가 있는 자료는 같은 탭에서 이 경로로 이동합니다.
 // help    (선택) '사용 방법'에 접어 둘 순서. more는 그 아래에 붙는 추가 링크
 // stack   여러 자료를 묶은 카드면 true
 
@@ -73,6 +74,8 @@ window.MATERIALS = [
   {
     cat: "minecraft",
     title: "시간의 협곡 탐사대",
+    page: "minecraft/canyon/",
+    image: "minecraft/canyon/camp.webp",
     desc: "퇴적층, 화석, 습곡, 단층, 협곡까지 여덟 곳을 탐사하는 월드. 학생 기록지와 40분 수업안이 있습니다.",
     status: "pc",
     chips: ["과학", "지층과 지형", "1차시"],
@@ -83,6 +86,8 @@ window.MATERIALS = [
   {
     cat: "minecraft",
     title: "신비한 대칭나라",
+    page: "minecraft/symmetry-kingdom/",
+    image: "minecraft/symmetry-kingdom/plaza.webp",
     desc: "두 궁전과 도형 광장을 돌며 안내자 여덟 명의 대칭 퀴즈를 푸는 맵",
     status: "pc",
     chips: ["수학", "대칭", "퀴즈"],
@@ -93,6 +98,7 @@ window.MATERIALS = [
   {
     cat: "minecraft",
     title: "대칭 탐험 3종",
+    page: "minecraft/symmetry-trio/",
     desc: "선대칭, 점대칭, 회전대칭 무늬의 빈 곳을 채우는 맵 세 가지",
     status: "pc",
     chips: ["수학", "5~6학년", "1차시"],
@@ -104,6 +110,8 @@ window.MATERIALS = [
   {
     cat: "minecraft",
     title: "평면 대칭 작품",
+    page: "minecraft/symmetry-art/",
+    image: "minecraft/symmetry-art/butterfly.webp",
     desc: "나비, 꽃병, 집, 물고기, 바람개비, 꽃을 바닥에 그리는 코드와 도안",
     status: "pc",
     chips: ["수학", "대칭", "도안"],
@@ -114,6 +122,8 @@ window.MATERIALS = [
   {
     cat: "minecraft",
     title: "경복궁",
+    page: "minecraft/gyeongbokgung/",
+    image: "minecraft/gyeongbokgung/palace.webp",
     desc: "광화문부터 근정전, 경회루까지 자동으로 짓는 코드",
     status: "pc",
     chips: ["사회", "역사", "건축"],
@@ -124,6 +134,7 @@ window.MATERIALS = [
   {
     cat: "minecraft",
     title: "하나되는 세계",
+    page: "minecraft/one-world/",
     desc: "한국과 콜롬비아 국기를 담은 광장 둘레에 네 모둠이 건물을 짓는 맵",
     status: "pc",
     chips: ["사회", "국제교류", "모둠 활동"],
